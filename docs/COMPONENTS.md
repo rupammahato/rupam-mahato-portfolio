@@ -11,6 +11,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `entry-server` + prerender script | DOM (build time) | n/a | renders `App` | 2.11 | todo |
 | `Styleguide` (`styleguide.html` → `src/styleguide/Styleguide.tsx`, dev only, never built) | DOM | none | tokens now; assets and primitives as they land | 0.4 | done (grows each step) |
 | `SectionShell` | DOM | `id`, `title`, `children` | `ui` | 0.5 | todo |
+| `SiteNav` (sticky header + phone/tablet menu) | UI | none | `ui.sections` | 2.10a | todo |
 | `TechIcon` | UI | `slug`, `name`, `size?` | icon registry (`src/lib/icons.ts`, `glyphs.ts`) | 1.1 | todo |
 | `ScreenPlaceholder` | UI | `title` | `projects[].title` | 1.19 | todo |
 | `TechList` | UI | `slugs: string[]` | `skills` (slug → name) | 2.1 | todo |

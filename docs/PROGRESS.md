@@ -2,6 +2,13 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Plan update: phones and tablets (D15)
+- You asked whether phones and tablets were considered. They partly were (DOM-first sections, hero video on phones, fluid type, touch flip, mobile Lighthouse target), but there were gaps. Added to BUILD_PLAN.md:
+  - **Device classes** (new section after the palette): phone → fast DOM version + hero video, no 3D downloaded; tablet → 3D at medium quality with tap instead of hover; laptop/desktop → everything. Detected at runtime and re-checked on rotation (step 3.1).
+  - **Responsive rules** for every UI step: mobile-first, no horizontal scroll from 320 px, `svh` heights, notch safe areas, 44 px touch targets, nothing hover-only, phone-sized images. A **RESPONSIVE check** list of 7 viewport sizes, plus testing on your real phone with `npm run dev -- --host`.
+  - **New steps:** 2.10a section navigation (sticky header, menu on phones/tablets); 11.10 real-device pass. Steps changed: 0.5 (viewport/safe areas), 1.30–1.32 (800 px screenshot variants), 2.7 (scrollable tabs on phones), 3.1, 3.11, 12.1, 12.2.
+- Need from you: nothing now; your phone (and a tablet if you have one) for step 11.10.
+
 ## 2026-12-11 · Step 0.4: Design tokens (noir theme)
 - `src/index.css`: Tailwind v4 `@theme` with the Gotham Noir palette (Tailwind's default colours removed, so only our 11 exist), the three font families, fluid `text-display` / `text-title` / `text-kicker`, `section` and `gutter` spacing, `max-w-content`, card/control radius, card/signal shadows, `ease-noir` easings; plain vars for durations (zeroed under reduced motion) and z-layers; base styles (dark colour-scheme, underlined fog links, Signal-yellow focus ring and selection).
 - Fonts self-hosted in `public/fonts/` with their OFL licences: Montserrat 37.9 KB, Inter 48.4 KB (both preloaded), JetBrains Mono 40.4 KB (not preloaded; budget raised 40 → 45 KB).

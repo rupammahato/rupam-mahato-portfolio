@@ -32,6 +32,7 @@ Standard checks, referenced below as **CHECK**: `npm run lint` passes, `npm run 
 | D9 | Theatre.js cave fly-through. | Dropped; a GSAP camera tween does the cave entry. | 4.6 |
 | D10 | Fonts (simple and readable, from Google Fonts). | **Montserrat** (headings; the Google Fonts cousin of the Gotham typeface), **Inter** (body and UI), **JetBrains Mono** (stats, Batcomputer and dossier labels only). All OFL variable fonts, one latin-subset woff2 each, self-hosted in `public/fonts/`, no font package. | 0.4 |
 | D14 | Colour scheme. | **Gotham Noir**, see the palette table below. | 0.4 onward |
+| D15 | Phones, tablets and laptops get what? | **Three device classes** (table below): phones get the fast DOM version + hero video; tablets get the 3D at medium quality with tap instead of hover; laptops/desktops get everything. | 0.5, 2.x, 3.1 onward |
 | D11 | Production URL. | **https://rupam-mahato-portfolio.vercel.app/** (Vercel project `rupam-mahato-portfolio`): canonical URL, OG tags, sitemap, launch check. | 0.5, 11.8, 12.x |
 | D12 | How 3D sections share WebGL. | **One canvas per section, mounted only while in view** (at most 2 live contexts; each scene keeps its own post-FX). | 3.1 onward |
 | D13 | Linter: you asked for ESLint, but `typescript-eslint` doesn't support TypeScript 7 (which the Vite template ships). | **oxlint** (the Vite template default; same React/TS rule coverage). Swap to ESLint later by pinning TypeScript to 6.0 if you prefer. | all |
@@ -57,6 +58,25 @@ Contrast is measured with the WCAG formula. Body text needs ≥ 4.5:1 and form-f
 | `evidence` | `#EF5B5F` | red string, "CLASSIFIED" stamps, error messages | 5.90 / 5.47 / 4.98 |
 
 Use: about 90% `night`/`surface` with `text`/`muted`, `signal` as the one loud accent, and `sodium`/`fog`/`evidence` sparingly. Brand logos keep their own colours.
+
+### Devices and responsiveness (D15)
+
+The site is mobile-first: CSS is written for a 360 px phone first, then widened. Device class is decided at runtime (in `src/lib/capability.ts`, step 3.1) and re-checked on resize and orientation change.
+
+| Class | How it's detected | Gets |
+|---|---|---|
+| **Phone** | shorter screen side < 600 px, or Save-Data on, or no WebGL2 | DOM version of every section (Phase 2), hero video loop (11.5), native scroll (no Lenis), no custom cursor, no 3D chunks downloaded |
+| **Tablet** | touch-first (`pointer: coarse`) and shorter side ≥ 600 px | 3D sections at `medium` quality; every hover becomes a tap; camera idle drift only (no parallax); native scroll; no custom cursor |
+| **Laptop / desktop** | fine pointer, shorter side ≥ 600 px | everything at `high` quality, lowered automatically by `PerformanceMonitor` (11.3) if the frame rate drops |
+
+`prefers-reduced-motion` gives any class the DOM version with no animation. Content is identical in all three classes; only presentation changes.
+
+Rules for every step that changes what's on screen:
+- Mobile-first Tailwind with the default breakpoints (`sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536); fluid type and spacing tokens from 0.4.
+- No horizontal scrolling at any width from 320 px up. Full-height areas use `svh`/`dvh`, not `vh` (mobile browser toolbars). Notched phones: `viewport-fit=cover` plus `env(safe-area-inset-*)` padding.
+- Touch targets are at least 44 × 44 px. Nothing is hover-only: every hover reveal also works on tap and keyboard focus.
+- Images ship a phone-sized variant via `srcset`/`sizes`.
+- **RESPONSIVE check** (part of CHECK for these steps): DevTools device toolbar at 360×740, 390×844, 844×390 (phone landscape), 768×1024 and 1024×768 (tablet), 1280×800, 1920×1080. For real devices, run `npm run dev -- --host` and open the printed network URL on your phone or tablet (same Wi-Fi).
 
 ---
 
@@ -101,7 +121,7 @@ Use: about 90% `night`/`surface` with `text`/`muted`, `signal` as the one loud a
 ### Step 0.5: Base layout
 - Status: [ ] todo
 - Goal: The site shell: root layout, metadata from data, skip link, and empty landmark sections in PLAN.md §3 order.
-- Builds: `index.html` (`lang`, dark `color-scheme`, `%PLACEHOLDERS%` for title/description), a small `transformIndexHtml` plugin in `vite.config.ts` that fills them from `profile` (so metadata comes from data), `src/App.tsx` (skip link + sections `#hero #about #experience #projects #skills #trophies #rogues #contact` rendering headings from `ui`), `src/components/sections/SectionShell.tsx`.
+- Builds: `index.html` (`lang`, dark `color-scheme`, `theme-color` night, viewport with `viewport-fit=cover`, `%PLACEHOLDERS%` for title/description), safe-area padding on the page shell, a small `transformIndexHtml` plugin in `vite.config.ts` that fills them from `profile` (so metadata comes from data), `src/App.tsx` (skip link + sections `#hero #about #experience #projects #skills #trophies #rogues #contact` rendering headings from `ui`), `src/components/sections/SectionShell.tsx`.
 - Assets needed: fonts (0.4)
 - Depends on: 0.3, 0.4
 - Done when: the page shows 8 titled, empty sections on the noir background; Tab reaches the skip link first; `<title>` and description come from the data file.
@@ -381,7 +401,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 ### Step 1.30: Ingest screenshot: Consistent Hashing LB (awaiting user)
 - Status: [!] blocked: awaiting user asset
 - Goal: Real screenshot on the Batcomputer screen and project card.
-- Builds: `public/screens/consistent-hashing-lb.webp` (1600×1000, ≤ 250 KB), data `screenshot` confirmed.
+- Builds: `public/screens/consistent-hashing-lb.webp` (1600×1000, ≤ 250 KB) plus `-800.webp` (800×500, ≤ 80 KB) for phones via `srcset`, data `screenshot` confirmed.
 - Assets needed: screenshot from you (1600×1000 ideal)
 - Depends on: 2.6
 - Done when: the DOM card uses `<img>` with width/height, `loading="lazy"` and `decoding="async"`; the 3D screen (once 4.3 is done) shows it; the placeholder is used only for projects still missing a screenshot.
@@ -390,7 +410,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 ### Step 1.31: Ingest screenshot: Megalith Website (awaiting user)
 - Status: [!] blocked: awaiting user asset
 - Goal: As 1.30, for Megalith.
-- Builds: `public/screens/megalith-website.webp`
+- Builds: `public/screens/megalith-website.webp` + `-800.webp`
 - Assets needed: screenshot from you
 - Depends on: 2.6
 - Done when: as 1.30.
@@ -399,7 +419,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 ### Step 1.32: Ingest screenshot: Membition Chatbot (awaiting user)
 - Status: [!] blocked: awaiting user asset
 - Goal: As 1.30, for Membition.
-- Builds: `public/screens/membition-chatbot.webp`
+- Builds: `public/screens/membition-chatbot.webp` + `-800.webp`
 - Assets needed: screenshot from you
 - Depends on: 2.6
 - Done when: as 1.30.
@@ -480,7 +500,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - Builds: `src/components/sections/Skills.tsx` (WAI-ARIA tablist with arrow-key navigation; tooltip via CSS `:hover`/`:focus-visible`; `aria-label` on each logo)
 - Assets needed: all icons and glyphs (1.1–1.13)
 - Depends on: 2.1, 1.13
-- Done when: all 9 categories and every skill render as logos with no visible text labels; arrow keys switch tabs; a screen reader announces skill names.
+- Done when: all 9 categories and every skill render as logos with no visible text labels; arrow keys switch tabs; a screen reader announces skill names; on phones the tab strip scrolls sideways (snap) instead of wrapping into a wall of tabs, and tapping a logo shows its name.
 - How to verify: Skills section: mouse over logos, then Tab and arrow keys through the tabs; CHECK.
 
 ### Step 2.8: Trophy Room (DOM)
@@ -510,12 +530,21 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - Done when: TODO email and résumés show placeholders; form fields have labels and autocomplete; the "Light the Signal" button is present (animation comes in 9.1).
 - How to verify: Footer; Tab through every control; CHECK.
 
+### Step 2.10a: Section navigation
+- Status: [ ] todo
+- Goal: A slim sticky header that lets visitors jump between the 8 sections: inline links on laptops, a menu button on phones and tablets.
+- Builds: `src/components/ui/SiteNav.tsx` (links from `ui.sections`; the phone menu is a native `<dialog>`/disclosure with focus trap and Esc to close; current section highlighted via IntersectionObserver; hides on scroll down and returns on scroll up; safe-area aware)
+- Assets needed: emblem (1.14) as the home link
+- Depends on: 2.10, 1.14
+- Done when: every section is reachable in one tap or click from anywhere; the menu button and links are ≥ 44 px targets; the header never covers a section heading after a jump (`scroll-margin-top`); it works with JS off (plain anchor links, menu shown as a list).
+- How to verify: RESPONSIVE check; open and close the menu with tap, keyboard and Esc; JavaScript disabled; CHECK.
+
 ### Step 2.11: Prerender to static HTML
 - Status: [ ] todo
 - Goal: Bake the DOM version of every section into `dist/index.html` at build time, so the page has real content before (and without) JavaScript (D1).
 - Builds: `src/entry-server.tsx` (`renderToString(<App />)` from `react-dom/server`), `scripts/prerender.ts` (injects the HTML into `dist/index.html`), `src/main.tsx` switched to `hydrateRoot`; `build` script becomes `tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.ts`. No new dependencies (this is Vite's documented SSR/prerender pattern).
 - Assets needed: none
-- Depends on: 2.2–2.10
+- Depends on: 2.2–2.10a
 - Done when: `dist/index.html` contains every section's text; hydration produces no mismatch warnings in the console; `dist-ssr/` is git-ignored and not deployed.
 - How to verify: `npm run build`, then `grep -c "<section" dist/index.html` prints 8; `npm run preview` with JavaScript disabled shows all content; CHECK.
 
@@ -526,7 +555,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - Assets needed: none
 - Depends on: 2.11
 - Done when: there is no horizontal scroll at 360 px; all sections are readable with JS disabled (except the tab and flip interactions, which degrade to showing everything); keyboard-only navigation reaches everything; Lighthouse accessibility ≥ 95.
-- How to verify: DevTools at 360/768/1280/1920; Settings → Disable JavaScript and reload; `npx lighthouse http://localhost:4173 --only-categories=accessibility --view` (after `npm run build && npm run preview`).
+- How to verify: RESPONSIVE check (including phone landscape); Settings → Disable JavaScript and reload; `npx lighthouse http://localhost:4173 --only-categories=accessibility --view` (after `npm run build && npm run preview`).
 
 ---
 
@@ -535,7 +564,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 ### Step 3.1: 3D foundation
 - Status: [ ] todo
 - Goal: The shared plumbing: capability detection, UI store, and a lazily mounted canvas behind the DOM hero.
-- Builds: `src/store/useUI.ts` (Zustand: `quality: 'high'|'medium'|'low'`, `reducedMotion`, `webgl`, `sound`, `section`), `src/lib/capability.ts` (WebGL2 check, `prefers-reduced-motion`, coarse pointer / narrow screen), `src/components/canvas/shared/LazyCanvas.tsx` (`React.lazy` + `<Suspense>`; renders nothing on the first (hydration) render, then mounts only when capable and in view via IntersectionObserver, and unmounts off-screen), `src/components/canvas/GothamHero/HeroCanvas.tsx` (empty scene, night background).
+- Builds: `src/store/useUI.ts` (Zustand: `quality: 'high'|'medium'|'low'`, `reducedMotion`, `webgl`, `sound`, `section`), `src/lib/capability.ts` (device class per the D15 table: phone / tablet / desktop from screen size, pointer type, Save-Data and WebGL2; plus `prefers-reduced-motion`; re-evaluated on resize/orientation change), `src/components/canvas/shared/LazyCanvas.tsx` (`React.lazy` + `<Suspense>`; renders nothing on the first (hydration) render, then mounts only when capable and in view via IntersectionObserver, and unmounts off-screen), `src/components/canvas/GothamHero/HeroCanvas.tsx` (empty scene, night background).
 - Assets needed: none
 - Depends on: 2.2, 0.1
 - Done when: desktop shows a dark canvas behind the hero text; mobile, reduced-motion and no-WebGL show only the DOM hero; three.js is **not** in the initial JS chunk.
@@ -629,7 +658,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - Assets needed: none
 - Depends on: 3.9
 - Done when: motion is smooth and damped with no jitter, and is off under reduced motion; the figure and signal stay framed at every aspect ratio from 4:3 to 21:9.
-- How to verify: hero on desktop, move the mouse and resize the window; CHECK.
+- How to verify: hero on desktop, move the mouse and resize the window; tablet emulation shows idle drift only; CHECK.
 
 ### Step 3.12: Hero text overlay
 - Status: [ ] todo
@@ -1050,6 +1079,15 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - Done when: desktop Performance ≥ 80 (PLAN §5), Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 95; mobile Performance ≥ 70; scores recorded in PROGRESS.md.
 - How to verify: `npm run build && npm run preview`, then `npx lighthouse http://localhost:4173 --preset=desktop --view` and the mobile default.
 
+### Step 11.10: Real-device pass (phones and tablets)
+- Status: [ ] todo
+- Goal: Test the finished site on real hardware, not just emulation.
+- Builds: fixes only
+- Assets needed: your phone (and a tablet if you have one)
+- Depends on: 11.9
+- Done when: on a real phone, every section is readable and tappable in portrait and landscape, with no 3D chunk downloaded and smooth native scrolling; on a tablet, the 3D sections run smoothly at medium quality and every hover effect works by tap; rotating the device mid-page doesn't break layout or scroll position.
+- How to verify: `npm run build && npm run preview -- --host`, open the network URL on each device; RESPONSIVE check list.
+
 ---
 
 ## Phase 12: Launch
@@ -1059,7 +1097,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - Goal: Every TODO in the data is filled or consciously left as a placeholder.
 - Builds: `src/data/portfolio.ts` updates from your inputs; PLAN.md Decisions and Open items updated
 - Assets needed: everything still marked "awaiting user" in ASSETS.md
-- Depends on: 11.9
+- Depends on: 11.10
 - Done when: `node scripts/list-todos.ts` prints nothing, or only items you approve shipping as placeholders.
 - How to verify: run the script; read through the site.
 
@@ -1070,7 +1108,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - Assets needed: none
 - Depends on: 12.1
 - Done when: the `rupam-mahato-portfolio` project builds the branch with the **Vite** preset (taken from `vercel.json`, so the project's Next.js setting for `main` is untouched); the preview URL loads; `/api/stats/*`, live stats and the form work there. (The second project, `rupam-portfolio`, will also build previews; that's harmless.)
-- How to verify: the Vercel dashboard deployment for `dark-knight-v2`; open the preview URL on desktop and phone.
+- How to verify: the Vercel dashboard deployment for `dark-knight-v2`; open the preview URL on desktop, phone and tablet.
 
 ### Step 12.3: Your review
 - Status: [ ] todo
