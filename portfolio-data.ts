@@ -1,0 +1,354 @@
+// src/data/portfolio.ts
+// Single source of truth for all site content.
+// Extracted from Rupam_Mahato_IIT_Kharagpur_Tech.pdf + _Product.pdf (Dec 2026).
+// TODO fields are marked — fill before launch.
+
+export const profile = {
+  name: "Rupam Mahato",
+  alias: "DarkKnight",
+  roles: [
+    "Full Stack Developer",
+    "Backend & AI Engineer",
+    "Founding Engineer",
+    "Aspiring Product Manager",
+  ],
+  // Draft one-liner (approve or edit)
+  oneLiner:
+    "I build the backend, the AI and the product behind it, from RAG pipelines and SLA engines to the unit economics that keep them alive.",
+  location: "Jamshedpur · IIT Kharagpur",
+  email: "TODO@example.com", // TODO
+  resumes: {
+    tech: "/resume/Rupam_Mahato_Tech.pdf",
+    product: "/resume/Rupam_Mahato_Product.pdf",
+  },
+};
+
+export const education = [
+  {
+    year: "2027",
+    degree:
+      "Dual Degree (5Y): B.Tech (Hons.) Civil Engineering + M.Tech Environmental Engineering & Management",
+    institute: "IIT Kharagpur",
+    score: "CGPA 6.40 / 10",
+  },
+  { year: "2022", degree: "AISSCE (Class XII)", institute: "DAV Public School, Bistupur, Jamshedpur", score: "95%" },
+  { year: "2020", degree: "AISSE (Class X)", institute: "DAV Public School, Bistupur, Jamshedpur", score: "93.6%" },
+];
+
+export const coursework = {
+  computerScience: ["Data Structures & Algorithms", "OOP", "Databases", "Operating Systems"],
+  mathematics: [
+    "Advanced Calculus",
+    "Linear Algebra, Numerical & Complex Analysis",
+    "Non-Linear Programming",
+    "Probability & Statistics",
+  ],
+};
+
+// ---------- Experience (Case Files) ----------
+export type CaseFile = {
+  id: string;
+  company: string;
+  role: string;
+  period: string;
+  type: "internship" | "founding";
+  objective: string;
+  bullets: string[];
+  productAngle?: string[]; // extra product-flavoured bullets (from Product resume)
+  stack: string[]; // icon slugs (see skills)
+  headlineStat?: { value: string; label: string };
+};
+
+export const experience: CaseFile[] = [
+  {
+    id: "neosophical",
+    company: "Neosophical Labs",
+    role: "Full Stack Developer Intern",
+    period: "May 2026 – Jul 2026",
+    type: "internship",
+    objective:
+      "Shipped agentic marketing digests plus SLA tracking, payroll journal reporting & HMRC fixes on a UK bureau platform.",
+    bullets: [
+      "Shipped a Telegram bot orchestrating Codex & Hermes agents into daily GA4, Ads & Meta digests of user cohorts, now steering ad spend.",
+      "Built a UK payroll bureau SLA engine from scratch: task state machine, working-day-aware nightly scan, tiered alert escalation, audit trail.",
+      "Audited the engine behind every payslip against a 30-section BRD & HMRC rules, fixing four pro-rata, rounding & back-pay defects.",
+    ],
+    stack: ["typescript", "nodedotjs", "telegram", "googleanalytics", "googleads", "meta", "openai"],
+    headlineStat: { value: "30-section", label: "BRD audited" },
+  },
+  {
+    id: "datsol",
+    company: "Datsol Solutions | Posterity Consulting",
+    role: "Full Stack Developer Intern",
+    period: "Nov 2025 – May 2026",
+    type: "internship",
+    objective:
+      "Sole author of the hiring pipeline & org-hierarchy access control, plus MindMap analytics, on a 360-feedback HR platform.",
+    bullets: [
+      "Solely built the hiring module across both repos: token-gated portal, signed expiring links, scoped rate limiters & its Sheets sync.",
+      "Built the BFS org-hierarchy resolver gating 13 routes across 4 modules, walking polymorphic manager refs by ObjectId, object or email.",
+      "Parsed nested Excel IF/AND formulas into scoring intervals behind a 10-min OneDrive sync, plotted on a hand-rolled D3 treemap.",
+    ],
+    stack: ["nodedotjs", "express", "mongodb", "react", "d3", "googlesheets"],
+    headlineStat: { value: "13", label: "routes gated" },
+  },
+  {
+    id: "10x",
+    company: "10X Analysts",
+    role: "Backend Engineering Intern",
+    period: "May 2025 – Jul 2025",
+    type: "internship",
+    objective:
+      "Backend & AI-platform work on a multi-tenant LLM equity-research product: RAG corpus APIs & the FastAPI/Next.js proxy layer.",
+    bullets: [
+      "Owned the knowledge-base APIs backing a pgvector RAG corpus, routing uploads to a Cloud Tasks worker for async chunking & embedding.",
+      "Isolated each tenant's RAG corpus behind an owner/public/shared access model gating retrieval & Neo4j knowledge-graph reads per user.",
+      "Rebuilt cross-origin session auth across all 95 endpoints of a LlamaIndex/OpenAI service by deriving NextAuth's HKDF key to decrypt JWEs.",
+    ],
+    stack: ["fastapi", "python", "nextdotjs", "postgresql", "neo4j", "googlecloud", "openai"],
+    headlineStat: { value: "95", label: "endpoints secured" },
+  },
+  {
+    id: "zyke",
+    company: "Zyke — Automate Social Media Content",
+    role: "Founding Engineer",
+    period: "Oct 2024 – Jan 2025",
+    type: "founding",
+    objective: "Built an AI content engine that turns live trends into on-brand posts.",
+    bullets: [
+      "Metered per-request AI spend across 7 providers, modeling each pricing scheme so a generation debits a USD balance at $0.05 a post.",
+      "Turned one live trend into 3 ideas, 9 posts and 13 images in 4 minutes: trends ranked per brand voice by o1-mini, then FLUX 1.1 Pro at 4x.",
+      "Built the async onboarding crawler that learned 4 brand voices from a URL alone: semaphore-bounded concurrency, Retry-After backoff.",
+    ],
+    productAngle: [
+      "Held unit cost to $0.05 a generation to protect gross margin.",
+      "Cut onboarding to a single URL, with no setup form for new users.",
+      "Ran paid image generation only on ideas that matched the brand.",
+    ],
+    stack: ["python", "openai", "fastapi", "postgresql"],
+    headlineStat: { value: "4 min", label: "trend → 9 posts" },
+  },
+];
+
+// ---------- Projects (Batcomputer) ----------
+export type Project = {
+  id: string;
+  title: string;
+  context: string;
+  period: string;
+  tagline: string;
+  bullets: string[];
+  stats: { value: string; label: string }[];
+  stack: string[];
+  screenshot: string; // /screens/<id>.webp
+  live?: string;
+  github?: string;
+};
+
+export const projects: Project[] = [
+  {
+    id: "consistent-hashing-lb",
+    title: "Consistent Hashing Load Balancer",
+    context: "Self-Project",
+    period: "May 2026 – Jun 2026",
+    tagline: "A load balancer built from scratch on a consistent-hash ring, with health checks and replicas.",
+    bullets: [
+      "Diagnosed a proxy regression by benchmarking direct vs proxied load: one keep-alive agent cut latency 2,459ms → 1.6ms, errors 3.7% → 0.",
+      "Engineered the ring from scratch: 32-bit MD5 keyspace, O(log R) binary-search lookup, remapping 19.66% of keys on failure vs ~80% naive.",
+      "Evicted backends after 3 failed health polls & re-added on recovery; ran 2 coordinator-free LB replicas behind nginx via Docker Compose.",
+    ],
+    stats: [
+      { value: "1.6ms", label: "latency (from 2,459ms)" },
+      { value: "19.66%", label: "keys remapped on failure" },
+      { value: "0%", label: "errors (from 3.7%)" },
+    ],
+    stack: ["nodedotjs", "docker", "nginx"],
+    screenshot: "/screens/consistent-hashing-lb.webp", // TODO
+    github: "TODO",
+  },
+  {
+    id: "megalith-website",
+    title: "Megalith Website",
+    context: "IIT Kharagpur",
+    period: "Nov 2024 – Mar 2025",
+    tagline: "The official site for India's largest civil engineering technical fest.",
+    bullets: [
+      "Launched a Next.js/TypeScript site: 42.7% YoY user growth, 5K+ concurrent users, 99.2% uptime.",
+      "Engineered JWT/bcrypt role-based auth gating admin & organizer routes, swapping in jose where Edge runtime blocks Node crypto.",
+      "Built a Recharts admin dashboard on Mongo aggregations to automate Razorpay orders, pdf-lib certificates and Nodemailer mail delivery.",
+    ],
+    stats: [
+      { value: "5K+", label: "concurrent users" },
+      { value: "99.2%", label: "uptime" },
+      { value: "+42.7%", label: "YoY users" },
+    ],
+    stack: ["nextdotjs", "typescript", "mongodb", "jsonwebtokens", "razorpay"],
+    screenshot: "/screens/megalith-website.webp", // TODO
+    live: "TODO",
+    github: "TODO",
+  },
+  {
+    id: "membition-chatbot",
+    title: "Membition Chatbot",
+    context: "NGO Platform",
+    period: "Aug 2024 – Sep 2024",
+    tagline: "Takes a nonprofit from an intake form and one PDF to a live hosted chatbot.",
+    bullets: [
+      "Shipped a 3-service platform taking a nonprofit from a 7-step intake form and one PDF to a live hosted chatbot in a single request.",
+      "Gave every nonprofit its own Pinecone index, chunking PDFs at 2,000 chars with 100 overlap, upserting embeddings in batches of 100.",
+      "Scoped the gpt-4o-mini prompt to nonprofit context with 13 rules, refusing off-topic queries with each org's own fallback message.",
+    ],
+    stats: [
+      { value: "1", label: "request to go live" },
+      { value: "13", label: "guardrail rules" },
+      { value: "3", label: "services" },
+    ],
+    stack: ["python", "openai", "pinecone", "langchain"],
+    screenshot: "/screens/membition-chatbot.webp", // TODO
+    live: "TODO",
+    github: "TODO",
+  },
+];
+
+// ---------- Skills (Utility Belt) — union of Tech + Product resumes ----------
+// slug = Simple Icons slug where available; verify at build, fall back to Devicon/react-icons.
+export const skills: Record<string, { name: string; slug: string }[]> = {
+  Languages: [
+    { name: "Python", slug: "python" },
+    { name: "C++", slug: "cplusplus" },
+    { name: "JavaScript", slug: "javascript" },
+    { name: "TypeScript", slug: "typescript" },
+    { name: "SQL", slug: "sql" }, // no brand logo → custom glyph
+  ],
+  Frontend: [
+    { name: "Next.js", slug: "nextdotjs" },
+    { name: "React", slug: "react" },
+    { name: "Redux", slug: "redux" },
+    { name: "Tailwind CSS", slug: "tailwindcss" },
+    { name: "D3.js", slug: "d3" },
+    { name: "Recharts", slug: "recharts" }, // no brand logo → custom glyph
+  ],
+  Backend: [
+    { name: "Node.js", slug: "nodedotjs" },
+    { name: "Express", slug: "express" },
+    { name: "FastAPI", slug: "fastapi" },
+    { name: "Django", slug: "django" },
+    { name: "Flask", slug: "flask" },
+    { name: "REST APIs", slug: "openapiinitiative" },
+  ],
+  Databases: [
+    { name: "PostgreSQL", slug: "postgresql" },
+    { name: "MongoDB", slug: "mongodb" },
+    { name: "pgvector", slug: "postgresql" },
+    { name: "Pinecone", slug: "pinecone" }, // check availability
+    { name: "Neo4j", slug: "neo4j" },
+  ],
+  "Cloud & DevOps": [
+    { name: "AWS", slug: "amazonwebservices" }, // use Devicon
+    { name: "GCP", slug: "googlecloud" },
+    { name: "Docker", slug: "docker" },
+    { name: "Nginx", slug: "nginx" },
+    { name: "GitHub Actions", slug: "githubactions" },
+  ],
+  "AI / ML": [
+    { name: "OpenAI API", slug: "openai" },
+    { name: "LangChain", slug: "langchain" },
+    { name: "LangGraph", slug: "langgraph" },
+    { name: "LlamaIndex", slug: "llamaindex" }, // check availability
+    { name: "RAG", slug: "rag" }, // concept → custom glyph
+  ],
+  "Data & Analytics": [
+    { name: "pandas", slug: "pandas" },
+    { name: "NumPy", slug: "numpy" },
+    { name: "Excel", slug: "microsoftexcel" }, // use Devicon
+    { name: "PostHog", slug: "posthog" },
+    { name: "Google Analytics 4", slug: "googleanalytics" },
+    { name: "Microsoft Clarity", slug: "microsoftclarity" }, // check availability
+    { name: "Google Ads", slug: "googleads" },
+    { name: "Meta Ads", slug: "meta" },
+  ],
+  "Product & Design": [
+    { name: "Figma", slug: "figma" },
+    { name: "Notion", slug: "notion" },
+    { name: "Wireframing", slug: "wireframing" }, // concept → custom glyph
+    { name: "User Flows", slug: "userflows" }, // concept → custom glyph
+    { name: "BRD Authoring", slug: "brd" }, // concept → custom glyph
+    { name: "Requirements Traceability", slug: "traceability" }, // concept → custom glyph
+    { name: "Unit-Economics Modeling", slug: "uniteconomics" }, // concept → custom glyph
+  ],
+  "Tools & Auth": [
+    { name: "Git", slug: "git" },
+    { name: "Postman", slug: "postman" },
+    { name: "JWT", slug: "jsonwebtokens" },
+    { name: "OAuth 2.0", slug: "oauth" }, // custom glyph
+    { name: "bcrypt", slug: "bcrypt" }, // custom glyph
+  ],
+};
+
+// ---------- Trophy Room ----------
+export const trophies = [
+  {
+    id: "megalith",
+    title: "Megalith, IIT Kharagpur",
+    role: "Steering Committee Member · Core Team Head",
+    period: "Jun 2023 – Apr 2026",
+    story: "India's largest civil engineering technical fest.",
+    bullets: [
+      "Directed a 65+ member team running college outreach across 14 states, lifting participation 130% YoY across 90+ colleges.",
+      "Managed INR 2.1M in sponsorship, logistics and marketing across 11+ events and workshops.",
+    ],
+    stats: [
+      { value: "65+", label: "team" },
+      { value: "₹2.1M", label: "budget" },
+      { value: "+130%", label: "YoY" },
+      { value: "14", label: "states" },
+    ],
+  },
+  {
+    id: "dataquest",
+    title: "DataQuest — National Data Science Hackathon",
+    role: "Founder & Lead",
+    period: "Megalith",
+    story: "Took a new format from proposal to a nationwide hackathon and opened a data-science track at a civil engineering fest.",
+    bullets: ["150+ colleges, 1,400+ submissions, 45K+ student reach in its first edition."],
+    stats: [
+      { value: "150+", label: "colleges" },
+      { value: "1,400+", label: "submissions" },
+      { value: "45K+", label: "reach" },
+    ],
+  },
+  {
+    id: "iitb-action-plan",
+    title: "IIT Bombay Action Plan 2024",
+    role: "Finalist",
+    period: "2024",
+    story: "Pitched a social innovation business model to a panel of industry investors.",
+    bullets: [],
+    stats: [],
+  },
+  {
+    id: "hero-colabs",
+    title: "Hero CoLabs Design Challenge 5.0",
+    role: "2nd Runner-Up",
+    period: "",
+    story: "Placed among 4,734 registrants for high-fidelity prototyping and design execution.",
+    bullets: [],
+    stats: [{ value: "4,734", label: "registrants" }],
+  },
+];
+
+// ---------- Rogues Gallery ----------
+export const profiles = [
+  { platform: "GitHub", villain: "Joker", handle: "rupammahato", url: "https://github.com/rupammahato", slug: "github" },
+  { platform: "LeetCode", villain: "Riddler", handle: "DarkKnight_05", url: "https://leetcode.com/u/DarkKnight_05/", slug: "leetcode" },
+  { platform: "Codeforces", villain: "Two-Face", handle: "DarkKnight05", url: "https://codeforces.com/profile/DarkKnight05", slug: "codeforces" },
+  { platform: "LinkedIn", villain: "Penguin", handle: "TODO", url: "TODO", slug: "linkedin" }, // icon via react-icons/Devicon
+];
+
+// ---------- Hero / About counters ----------
+export const counters = [
+  { value: 3, suffix: "", label: "Internships" },
+  { value: 1, suffix: "", label: "Startup (Founding Engineer)" },
+  { value: 90, suffix: "+", label: "Colleges reached (Megalith)" },
+  { value: 45, suffix: "K+", label: "Students reached (DataQuest)" },
+];
