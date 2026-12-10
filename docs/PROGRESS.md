@@ -2,6 +2,15 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 0.3: Data file and TODO helper
+- `git mv portfolio-data.ts src/data/portfolio.ts` (history kept). Added types `Trophy`, `Profile`, `Counter`.
+- New fields: `profile.contactForm: "TODO"` (Formspree endpoint). `profile.resumes.*` set to `"TODO"` (the old PDF paths pointed at files that don't exist; you'll send links).
+- New **DRAFT** exports for your approval: `about` (Wayne-mode intro + 4 Batman-mode lines, written only from facts already in the file) and `ui` (skip link, 8 section titles/kickers, placeholder labels). Later steps add their own UI copy, also marked DRAFT.
+- `src/lib/todo.ts`: `isTodo()`. Rule: a "TODO" value shows a placeholder; an absent optional field (e.g. Consistent Hashing has no `live`) is just not shown.
+- `scripts/list-todos.ts`: lists TODO values and missing local asset files; exits 1 while any remain (launch gate). Currently 14 items (see below). Scripts are now typechecked (`tsconfig.node.json`).
+- Typecheck, lint and build pass.
+- **Need from you:** approve or edit the DRAFT `about` and `ui` text in `src/data/portfolio.ts` (any time before Phase 2).
+
 ## 2026-12-11 · Step 0.2: Folder structure and boilerplate removal
 - Created the PLAN.md §6 layout with `.gitkeep` placeholders: `src/{data,store,lib,shaders}`, `src/components/{canvas/{GothamHero,Batmobile,Batcomputer,UtilityBelt,TrophyRoom,shared},sections,ui}`, `api/`, `public/{models,textures,screens,audio,icons,fonts}`.
 - Removed the Vite demo: `src/App.css`, `src/assets/*`, `public/icons.svg`, `public/favicon.svg` and its `<link>`, demo markup (App now renders an empty `<main>`), template styles (`src/index.css` is just the Tailwind import). README replaced with a short project readme.
@@ -37,8 +46,10 @@ Newest first. One entry per step: date · step · what changed · what I need fr
 - Commit: `chore: reset repo for dark-knight v2`.
 
 ## Open TODOs from the data file
+Run `node scripts/list-todos.ts` for the live list. As of step 0.3 (14):
 - `profile.email`: contact email
-- `profiles[LinkedIn].handle` / `.url`
-- `projects[*].github` (all 3), `projects[*].live` (Megalith, Membition)
-- `projects[*].screenshot`: 3 screenshots
-- `profile.resumes`: you'll provide links
+- `profile.contactForm`: Formspree endpoint
+- `profile.resumes.tech` / `.product`: résumé links
+- `profiles[3]` (LinkedIn): `handle`, `url`
+- `projects[*].github` (all 3), `projects[1].live` (Megalith), `projects[2].live` (Membition)
+- `projects[*].screenshot`: 3 screenshot files missing from `public/screens/`

@@ -81,12 +81,12 @@ Use: about 90% `night`/`surface` with `text`/`muted`, `signal` as the one loud a
 - How to verify: `git ls-files src public` and a quick look at http://localhost:5173 (blank page, no Vite/React logos); CHECK.
 
 ### Step 0.3: Data file and TODO helper
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Move the content into `src/data/portfolio.ts` with history preserved, and add the placeholder logic for `TODO` values.
 - Builds: `git mv portfolio-data.ts src/data/portfolio.ts`; explicit types for `trophies`, `profiles`, `counters`; `ui` and `about` exports drafted per D7; `profile.contactForm: "TODO"` (Formspree endpoint, D2); `src/lib/todo.ts` (`isTodo(value)`); `scripts/list-todos.ts` (prints every `TODO` path in the data).
 - Assets needed: none
 - Depends on: 0.2
-- Done when: the data typechecks; `isTodo` treats `"TODO"`, `"TODO@example.com"` and missing optional links as TODO; the script lists all current TODOs (email, LinkedIn, 3 screenshots, project links); drafts are marked `// DRAFT`.
+- Done when: the data typechecks; `isTodo` treats `"TODO"` and `"TODO@example.com"` as TODO, while an absent optional field (e.g. no `live` link) is simply not rendered; the script lists all current TODOs (email, contact form, résumés, LinkedIn, project links) plus local asset paths whose file is missing (3 screenshots); drafts are marked `// DRAFT`.
 - How to verify: `node scripts/list-todos.ts` prints the TODO list; `npx tsc --noEmit`; CHECK.
 
 ### Step 0.4: Design tokens (noir theme)

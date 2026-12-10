@@ -1,7 +1,9 @@
 // src/data/portfolio.ts
 // Single source of truth for all site content.
 // Extracted from Rupam_Mahato_IIT_Kharagpur_Tech.pdf + _Product.pdf (Dec 2026).
-// TODO fields are marked — fill before launch.
+// TODO fields are marked — fill before launch. A value of "TODO" renders a placeholder;
+// an optional field that is absent (e.g. no `live` link) is simply not shown.
+// `node scripts/list-todos.ts` lists every remaining TODO.
 
 export const profile = {
   name: "Rupam Mahato",
@@ -17,9 +19,49 @@ export const profile = {
     "I build the backend, the AI and the product behind it, from RAG pipelines and SLA engines to the unit economics that keep them alive.",
   location: "Jamshedpur · IIT Kharagpur",
   email: "TODO@example.com", // TODO
+  contactForm: "TODO", // TODO: Formspree endpoint, e.g. https://formspree.io/f/<id> (step 9.2)
   resumes: {
-    tech: "/resume/Rupam_Mahato_Tech.pdf",
-    product: "/resume/Rupam_Mahato_Product.pdf",
+    tech: "TODO", // TODO: résumé link (step 1.33)
+    product: "TODO", // TODO: résumé link (step 1.33)
+  },
+};
+
+// ---------- About (Wayne File) ----------
+// DRAFT: written only from facts elsewhere in this file. Approve or edit.
+export const about = {
+  wayne: {
+    label: "Bruce Wayne",
+    intro:
+      "Dual-degree student at IIT Kharagpur, from Jamshedpur. I build full-stack products, backend systems and AI pipelines, and I care about the product decisions behind them.",
+  },
+  batman: {
+    label: "Batman",
+    intro: [
+      "An engineer with a product brain: backends, RAG pipelines, SLA engines, and the unit economics that keep them alive.",
+      "Founding engineer at Zyke, where one live trend became 9 posts in 4 minutes at $0.05 a generation.",
+      "Led Megalith's 65+ member core team across 14 states and 90+ colleges, and founded DataQuest along the way.",
+      "After dark: competitive programming as DarkKnight05 on Codeforces and DarkKnight_05 on LeetCode.",
+    ],
+  },
+};
+
+// ---------- UI copy ----------
+// DRAFT: section titles and shared labels. Later steps add their own keys here, also marked DRAFT.
+export const ui = {
+  skipLink: "Skip to content",
+  sections: {
+    hero: { title: "Gotham Rooftop", kicker: "Home" },
+    about: { title: "The Wayne File", kicker: "About" },
+    experience: { title: "Case Files", kicker: "Experience" },
+    projects: { title: "The Batcomputer", kicker: "Projects" },
+    skills: { title: "Utility Belt", kicker: "Skills" },
+    trophies: { title: "Trophy Room", kicker: "Leadership & Achievements" },
+    rogues: { title: "Rogues Gallery", kicker: "Profiles" },
+    contact: { title: "Light the Signal", kicker: "Contact" },
+  },
+  placeholder: {
+    redacted: "Classified",
+    screenReader: "Not yet available",
   },
 };
 
@@ -286,7 +328,17 @@ export const skills: Record<string, { name: string; slug: string }[]> = {
 };
 
 // ---------- Trophy Room ----------
-export const trophies = [
+export type Trophy = {
+  id: string;
+  title: string;
+  role: string;
+  period: string; // may be "" (hidden)
+  story: string;
+  bullets: string[];
+  stats: { value: string; label: string }[];
+};
+
+export const trophies: Trophy[] = [
   {
     id: "megalith",
     title: "Megalith, IIT Kharagpur",
@@ -338,7 +390,15 @@ export const trophies = [
 ];
 
 // ---------- Rogues Gallery ----------
-export const profiles = [
+export type Profile = {
+  platform: string;
+  villain: string;
+  handle: string;
+  url: string;
+  slug: string;
+};
+
+export const profiles: Profile[] = [
   { platform: "GitHub", villain: "Joker", handle: "rupammahato", url: "https://github.com/rupammahato", slug: "github" },
   { platform: "LeetCode", villain: "Riddler", handle: "DarkKnight_05", url: "https://leetcode.com/u/DarkKnight_05/", slug: "leetcode" },
   { platform: "Codeforces", villain: "Two-Face", handle: "DarkKnight05", url: "https://codeforces.com/profile/DarkKnight05", slug: "codeforces" },
@@ -346,7 +406,9 @@ export const profiles = [
 ];
 
 // ---------- Hero / About counters ----------
-export const counters = [
+export type Counter = { value: number; suffix: string; label: string };
+
+export const counters: Counter[] = [
   { value: 3, suffix: "", label: "Internships" },
   { value: 1, suffix: "", label: "Startup (Founding Engineer)" },
   { value: 90, suffix: "+", label: "Colleges reached (Megalith)" },
