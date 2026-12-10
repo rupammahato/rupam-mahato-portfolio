@@ -1,0 +1,97 @@
+# Components
+
+One row per component. Type: **3D canvas** (R3F, client-only, lazy) · **DOM** (section or section part, server-rendered where possible) · **UI** (shared building block). Status mirrors BUILD_PLAN.md.
+
+## App shell and shared
+
+| Name | Type | Props | Data it reads | Built in step | Status |
+|---|---|---|---|---|---|
+| `RootLayout` (`src/app/layout.tsx`) | DOM | `children` | `profile` (metadata) | 0.5 | todo |
+| `Page` (`src/app/page.tsx`) | DOM | none | `ui` (section titles) | 0.5 | todo |
+| `Styleguide` (`src/app/styleguide/page.tsx`, dev only) | DOM | none | everything (preview) | 0.4 | todo |
+| `SectionShell` | DOM | `id`, `title`, `children` | `ui` | 0.5 | todo |
+| `TechIcon` | UI | `slug`, `name`, `size?` | icon registry (`src/lib/icons.ts`, `glyphs.ts`) | 1.1 | todo |
+| `ScreenPlaceholder` | UI | `title` | `projects[].title` | 1.19 | todo |
+| `TechList` | UI | `slugs: string[]` | `skills` (slug → name) | 2.1 | todo |
+| `StatBlock` | UI | `value`, `label` | `*.stats`, `headlineStat` | 2.1 | todo |
+| `Placeholder` | UI | `value`, `kind?` | any TODO value | 2.1 | todo |
+| `ExternalLink` | UI | `href`, `children` | URLs in data | 2.1 | todo |
+| `StatCounter` | UI | `value`, `suffix`, `label` | `counters` | 2.3 | todo |
+| `WantedPoster` | UI | `profile`, `stats?` | `profiles` | 2.9 | todo |
+| `ContactForm` | UI | none | `ui`, `profile.email` | 2.10, 9.2 | todo |
+| `ContributionGraph` | UI | `weeks` | GitHub stats | 8.5 | todo |
+| `Sparkline` | UI | `points` | Codeforces rating history | 8.5 | todo |
+| `Loader` | UI | none | `ui.boot` | 10.1 | todo |
+| `SmoothScroll` | UI | `children` | `useUI.reducedMotion` | 10.2 | todo |
+| `SoundToggle` | UI | none | `useUI.sound` | 10.4 | todo |
+| `KonamiEgg` | UI | none | `ui.easterEgg` | 10.6 | todo |
+| `useUI` store (`src/store/useUI.ts`) | UI (state) | n/a | n/a | 3.1 | todo |
+| `LazyCanvas` | 3D canvas (wrapper) | `scene: () => import(...)`, `className` | `useUI` (quality, webgl) | 3.1, 11.3 | todo |
+
+## DOM sections (content-first, also the fallback)
+
+| Name | Type | Props | Data it reads | Built in step | Status |
+|---|---|---|---|---|---|
+| `Hero` | DOM | none | `profile` | 2.2, 3.12 | todo |
+| `WayneFile` | DOM | none | `profile`, `education`, `coursework`, `about`, `counters`, `profiles` | 2.3, 8.1 | todo |
+| `CaseFileCard` | DOM | `caseFile`, `variant?` | `experience[]` | 2.4 | todo |
+| `CaseFiles` (evidence board) | DOM | none | `experience` | 2.5, 5.5 | todo |
+| `ProjectCard` | DOM | `project` | `projects[]` | 2.6 | todo |
+| `Projects` | DOM | none | `projects` | 2.6, 4.6 | todo |
+| `ProjectPanel` | DOM | `project`, `onClose` | `projects[]` | 4.5 | todo |
+| `Skills` | DOM | none | `skills` | 2.7, 6.2, 6.4 | todo |
+| `TrophyCard` | DOM | `trophy` | `trophies[]` | 2.8 | todo |
+| `TrophyRoom` | DOM | none | `trophies` | 2.8, 7.3 | todo |
+| `RoguesGallery` | DOM (server, streams stats) | none | `profiles`, live stats | 2.9, 8.5 | todo |
+| `Footer` | DOM | none | `profile`, `profiles`, `ui`, `credits` | 2.10, 9.1, 9.3 | todo |
+
+## 3D: Gotham Hero
+
+| Name | Type | Props | Data it reads | Built in step | Status |
+|---|---|---|---|---|---|
+| `HeroCanvas` | 3D canvas | none | `useUI` | 3.1 | todo |
+| `City` | 3D canvas | `count?`, `seed?` | `useUI.quality` | 3.2, 3.3 | todo |
+| `CloudDeck` | 3D canvas | none | cloud sprite | 3.4 | todo |
+| `Rain` | 3D canvas | `count?` | `useUI.quality` | 3.5 | todo |
+| `BatSignal` | 3D canvas | none | gobo texture | 3.6 | todo |
+| `Searchlights` | 3D canvas | none | none | 3.7 | todo |
+| `PostFX` | 3D canvas | none | `useUI.quality` | 3.8 | todo |
+| `Rooftop` | 3D canvas | none | none | 3.9 | todo |
+| `FigurePlaceholder` → `Figure` | 3D canvas | none | none (GLB when supplied) | 1.20, 3.9, 1.24 | todo |
+| `Lightning` | 3D canvas | `onStrike?` | `useUI.reducedMotion` | 3.10 | todo |
+| `CameraRig` | 3D canvas | none | `useUI.reducedMotion` | 3.11 | todo |
+
+## 3D: Batcomputer (Projects)
+
+| Name | Type | Props | Data it reads | Built in step | Status |
+|---|---|---|---|---|---|
+| `BatcomputerCanvas` | 3D canvas | `onSelect` | `projects` | 4.1, 4.6 | todo |
+| `CaveBackdrop` | 3D canvas | none | none | 4.1 | todo |
+| `MonitorWall` | 3D canvas | `projects`, `selectedId` | `projects` | 4.2 | todo |
+| `Monitor` | 3D canvas | `project`, `active` | `projects[]` (screenshot/title) | 4.2, 4.3 | todo |
+| `BatcomputerControls` | 3D canvas | `selectedId` | none | 4.4 | todo |
+
+## 3D: Batmobile road (Experience)
+
+| Name | Type | Props | Data it reads | Built in step | Status |
+|---|---|---|---|---|---|
+| `RoadCanvas` | 3D canvas | `progress` | `experience` (checkpoint count/type) | 5.1–5.4 | todo |
+| `Road` | 3D canvas | `curve` | none | 5.1 | todo |
+| `BatmobilePlaceholder` → `Batmobile` | 3D canvas | none | none (GLB when supplied) | 1.21, 5.2, 1.25 | todo |
+
+## 3D: Utility Belt (Skills)
+
+| Name | Type | Props | Data it reads | Built in step | Status |
+|---|---|---|---|---|---|
+| `BeltCanvas` | 3D canvas | none | `skills`, `useUI.activeCategory` | 6.1 | todo |
+| `Belt` | 3D canvas | `categories` | `skills` keys | 6.1 | todo |
+| `Pouch` | 3D canvas | `category`, `open`, `onSelect` | `skills[category]` | 6.1, 6.2 | todo |
+| `LogoChip` | 3D canvas | `slug`, `name` | icon registry | 6.3 | todo |
+
+## 3D: Trophy Room
+
+| Name | Type | Props | Data it reads | Built in step | Status |
+|---|---|---|---|---|---|
+| `TrophyCanvas` | 3D canvas | `onSelect` | `trophies` | 7.1, 7.3 | todo |
+| `DisplayCase` | 3D canvas | `trophy`, `lit` | `trophies[]` | 7.1, 7.3 | todo |
+| `Trophy` | 3D canvas | `kind` | `trophies[].kind` | 7.2 | todo |

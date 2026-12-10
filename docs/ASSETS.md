@@ -1,0 +1,90 @@
+# Assets
+
+One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (stand-in shipped) · `awaiting user` (you supply the file) · `skipped`.
+"Procedural" means it is generated in code at runtime and no file ships. Size budgets are for what the browser downloads (gzip for code, file size for binaries).
+
+## Fonts
+
+| Name | Used in | Source | License | File path | Size budget | Status |
+|---|---|---|---|---|---|---|
+| Big Shoulders Display (display) | headings, hero name | Google Fonts via `next/font` (self-hosted at build) | OFL 1.1 | `src/app/fonts.ts` | ≤ 40 KB woff2 (latin, 2 weights) | todo (0.4) |
+| IBM Plex Sans (body) | all body text | Google Fonts via `next/font` | OFL 1.1 | `src/app/fonts.ts` | ≤ 60 KB woff2 (latin, 2 weights) | todo (0.4) |
+| IBM Plex Mono (mono) | Batcomputer, dossier, loader | Google Fonts via `next/font` | OFL 1.1 | `src/app/fonts.ts` | ≤ 30 KB woff2 (latin, 1 weight) | todo (0.4) |
+
+## Brand and emblem
+
+| Name | Used in | Source | License | File path | Size budget | Status |
+|---|---|---|---|---|---|---|
+| Original bat emblem | Bat-Signal gobo, favicon, loader, cursor, buckle, footer | original (designed in 1.14), not the DC logo | own | `src/lib/emblem.ts`, `public/emblem.svg` | ≤ 2 KB | todo (1.14) |
+| Favicon / app icon | browser tab, home screen | generated from emblem | own | `src/app/icon.svg`, `src/app/apple-icon.tsx` | ≤ 3 KB svg | todo (1.15) |
+| Bat cursor | desktop cursor | original, from emblem | own | `public/cursor/bat.svg` | ≤ 1.5 KB | todo (1.16) |
+| OG / social image | link previews | generated in code (`next/og`) | own | `src/app/opengraph-image.tsx` | ≤ 150 KB png | todo (11.8) |
+
+## Tech logos and glyphs
+
+| Name | Used in | Source | License | File path | Size budget | Status |
+|---|---|---|---|---|---|---|
+| Brand logos (Python, TS, React, Next.js, Node, Docker, …) | Skills, case files, projects, Rogues | `simple-icons` npm (per-icon imports) | CC0 1.0 (brand marks remain their owners') | `node_modules/simple-icons` | ≤ 1 KB per icon used | todo (1.1) |
+| Devicon fallbacks: AWS, Microsoft Excel, LinkedIn (final list from audit) | Skills, Rogues (LinkedIn) | Devicon, individual SVGs | MIT | `public/icons/devicon/*.svg` | ≤ 4 KB each | todo (1.2) |
+| Glyph: SQL | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.3) |
+| Glyph: Recharts | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.4) |
+| Glyph: RAG | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.5) |
+| Glyph: Wireframing | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.6) |
+| Glyph: User Flows | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.7) |
+| Glyph: BRD Authoring | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.8) |
+| Glyph: Requirements Traceability | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.9) |
+| Glyph: Unit-Economics Modeling | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.10) |
+| Glyph: OAuth 2.0 | Skills | original (skipped if a brand icon exists) | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.11) |
+| Glyph: bcrypt | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.12) |
+| Extra glyphs for unresolved brand slugs (candidates: openai, pinecone, llamaindex, langgraph, microsoftclarity) | Skills, case files | original, added after the 1.1 audit | own | `src/lib/glyphs.ts` | ≤ 1 KB each | todo (1.13) |
+
+## Procedural textures and shaders (code, no files)
+
+| Name | Used in | Source | License | File path | Size budget | Status |
+|---|---|---|---|---|---|---|
+| Signal gobo texture | Bat-Signal projection | procedural (canvas from emblem) | own | `src/lib/textures/gobo.ts` | 0 KB shipped · 512² GPU | todo (1.17) |
+| Cloud sprite | hero cloud deck | procedural (canvas noise), replaces drei's CDN texture | own | `src/lib/textures/cloud.ts` | 0 KB shipped · 256² GPU | todo (1.18) |
+| Project screen placeholder | Batcomputer screens, project cards | procedural (canvas + DOM twin) | own | `src/lib/textures/screenPlaceholder.ts`, `src/components/ui/ScreenPlaceholder.tsx` | 0 KB shipped | todo (1.19) |
+| City skyline (instanced) | hero, road backdrop | procedural | own | `src/components/canvas/GothamHero/City.tsx` | ≤ 3 KB code | todo (3.2) |
+| Window shader | city | procedural GLSL | own | `src/shaders/windows.ts` | ≤ 3 KB | todo (3.3) |
+| Fog + cloud deck | hero | procedural (`FogExp2` + drei `<Clouds>`) | own / MIT (drei) | `src/components/canvas/GothamHero/CloudDeck.tsx` | ≤ 2 KB code | todo (3.4) |
+| Rain streaks | hero | procedural GLSL, instanced | own | `src/shaders/rain.ts` | ≤ 2 KB | todo (3.5) |
+| Signal beam | hero | drei volumetric `SpotLight` | MIT (drei) | `src/components/canvas/GothamHero/BatSignal.tsx` | ≤ 2 KB code | todo (3.6) |
+| Searchlight cones | hero | procedural, additive meshes | own | `src/components/canvas/GothamHero/Searchlights.tsx` | ≤ 1 KB | todo (3.7) |
+| Rooftop & ledge | hero | procedural primitives | own | `src/components/canvas/GothamHero/Rooftop.tsx` | ≤ 2 KB | todo (3.9) |
+| Cape wind shader | figure cape | procedural GLSL | own | `src/shaders/cape.ts` | ≤ 1 KB | todo (3.9) |
+| CRT/scanline shader | Batcomputer screens | procedural GLSL | own | `src/shaders/crt.ts` | ≤ 2 KB | todo (4.3) |
+| Batcave rock & stalactites | Batcomputer | procedural, instanced | own | `src/components/canvas/Batcomputer/CaveBackdrop.tsx` | ≤ 2 KB | todo (4.1) |
+| Road + lane-line shader | Experience road | procedural (curve + GLSL) | own | `src/shaders/road.ts` | ≤ 2 KB | todo (5.1) |
+| Utility belt + pouches | Skills | procedural primitives | own | `src/components/canvas/UtilityBelt/*` | ≤ 3 KB | todo (6.1) |
+| Display cases + trophies | Trophy Room | procedural primitives, fake glass | own | `src/components/canvas/TrophyRoom/*` | ≤ 3 KB | todo (7.1, 7.2) |
+| Wanted-poster placeholder | Rogues Gallery | original CSS/SVG design | own | `src/components/ui/WantedPoster.tsx` | ≤ 2 KB | todo (2.9) |
+
+## Audio (procedural, D6)
+
+| Name | Used in | Source | License | File path | Size budget | Status |
+|---|---|---|---|---|---|---|
+| Rain ambience | sound toggle | procedural Web Audio | own | `src/lib/audio/rain.ts` | 0 KB shipped | todo (1.22) |
+| Thunder | lightning sync | procedural Web Audio | own | `src/lib/audio/thunder.ts` | 0 KB shipped | todo (1.23) |
+
+## Video
+
+| Name | Used in | Source | License | File path | Size budget | Status |
+|---|---|---|---|---|---|---|
+| Hero loop (mobile / reduced motion) | hero fallback | captured from our own procedural scene | own | `public/video/hero-loop.webm`, `.mp4` | ≤ 2.5 MB each | todo (11.5) |
+| Hero poster frame | hero fallback, LCP image on mobile | frame from the same capture | own | `public/video/hero-poster.webp` | ≤ 120 KB | todo (11.5) |
+
+## Awaiting user (placeholders ship until supplied)
+
+| Name | Used in | Source | License | File path | Size budget | Status |
+|---|---|---|---|---|---|---|
+| Caped figure model | hero ledge | **you**: licensed GLB (CC-BY / Sketchfab Free Standard, no game rips) | to record | `public/models/figure.glb` | ≤ 1.5 MB (meshopt + webp) | placeholder (1.20) → awaiting user (1.24) |
+| Batmobile model | Experience road | **you**: licensed GLB | to record | `public/models/batmobile.glb` | ≤ 2 MB | placeholder (1.21) → awaiting user (1.25) |
+| Joker poster art | Rogues: GitHub | **you**: licensed or original art | to record | `public/posters/joker.webp` | ≤ 150 KB (800×1100) | placeholder (2.9) → awaiting user (1.26) |
+| Riddler poster art | Rogues: LeetCode | **you** | to record | `public/posters/riddler.webp` | ≤ 150 KB | placeholder (2.9) → awaiting user (1.27) |
+| Two-Face poster art | Rogues: Codeforces | **you** | to record | `public/posters/two-face.webp` | ≤ 150 KB | placeholder (2.9) → awaiting user (1.28) |
+| Penguin poster art | Rogues: LinkedIn | **you** | to record | `public/posters/penguin.webp` | ≤ 150 KB | placeholder (2.9) → awaiting user (1.29) |
+| Screenshot: Consistent Hashing LB | Batcomputer, project card | **you** (1600×1000) | own | `public/screens/consistent-hashing-lb.webp` | ≤ 250 KB | placeholder (1.19) → awaiting user (1.30) |
+| Screenshot: Megalith Website | Batcomputer, project card | **you** | own | `public/screens/megalith-website.webp` | ≤ 250 KB | placeholder (1.19) → awaiting user (1.31) |
+| Screenshot: Membition Chatbot | Batcomputer, project card | **you** | own | `public/screens/membition-chatbot.webp` | ≤ 250 KB | placeholder (1.19) → awaiting user (1.32) |
+| Résumé links (Tech, Product) | footer | **you**: URLs | own | `profile.resumes` in data | n/a (external) | awaiting user (1.33) |
