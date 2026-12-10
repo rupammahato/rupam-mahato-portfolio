@@ -2,6 +2,13 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 0.2: Folder structure and boilerplate removal
+- Created the PLAN.md §6 layout with `.gitkeep` placeholders: `src/{data,store,lib,shaders}`, `src/components/{canvas/{GothamHero,Batmobile,Batcomputer,UtilityBelt,TrophyRoom,shared},sections,ui}`, `api/`, `public/{models,textures,screens,audio,icons,fonts}`.
+- Removed the Vite demo: `src/App.css`, `src/assets/*`, `public/icons.svg`, `public/favicon.svg` and its `<link>`, demo markup (App now renders an empty `<main>`), template styles (`src/index.css` is just the Tailwind import). README replaced with a short project readme.
+- Known until later steps: the tab title still says "vite-scaffold" (step 0.5 fills it from data), and there's no favicon (step 1.15).
+- Lint and build pass; dev server serves a blank page. Bundle is now 68.45 KB gzip (React only).
+- Need from you: nothing.
+
 ## 2026-12-11 · Step 0.1: Install dependencies
 - Runtime: three 0.187.0, @react-three/fiber 9.8.2, @react-three/drei 10.7.9, @react-three/postprocessing 3.2.2, postprocessing 6.39.6, gsap 3.15.1, lenis 1.3.30, zustand 5.1.0, react-icons 5.7.0, simple-icons 16.40.0. Dev: @types/three 0.187.0.
 - Peer ranges checked: R3F needs React < 19.4 (we have 19.3.1); postprocessing needs three < 0.188 (we have 0.187). **Don't bump three to 0.188 until postprocessing widens its range.**

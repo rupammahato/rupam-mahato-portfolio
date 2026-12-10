@@ -72,7 +72,7 @@ Use: about 90% `night`/`surface` with `text`/`muted`, `signal` as the one loud a
 - How to verify: `npm ls three @react-three/fiber @react-three/drei @react-three/postprocessing gsap lenis zustand react-icons simple-icons` shows no `UNMET`/`invalid`; CHECK.
 
 ### Step 0.2: Folder structure and boilerplate removal
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Create the PLAN.md §6 layout and remove the create-vite demo content.
 - Builds: `src/{data,store,lib,shaders}/`, `src/components/{canvas/{GothamHero,Batmobile,Batcomputer,UtilityBelt,TrophyRoom,shared},sections,ui}/`, `api/` (Vercel functions, Phase 8), `public/{models,textures,screens,audio,icons,fonts}/` (`.gitkeep` in empty ones); delete `src/App.css`, `src/assets/*`, `public/icons.svg`, the template `favicon.svg` and demo markup in `src/App.tsx`; replace `README.md` with a 10-line project readme.
 - Assets needed: none
