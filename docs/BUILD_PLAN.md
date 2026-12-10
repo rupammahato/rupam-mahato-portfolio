@@ -30,10 +30,33 @@ Standard checks, referenced below as **CHECK**: `npm run lint` passes, `npm run 
 | D7 | UI copy and the About "Batman mode" text aren't in the data file. | Add `ui` and `about` exports to `portfolio.ts` with drafts marked `// DRAFT`, for your approval. | 0.3, 2.x |
 | D8 | Skill tabs: PLAN §4.5 has 8 names; the data has 9 keys. | Use the **data file keys**. | 2.7, 6.x |
 | D9 | Theatre.js cave fly-through. | Dropped; a GSAP camera tween does the cave entry. | 4.6 |
-| D10 | Fonts. | **Big Shoulders Display** (display), **IBM Plex Sans** (body), **IBM Plex Mono** (mono). OFL woff2 files self-hosted in `public/fonts/`, no font package. | 0.4 |
+| D10 | Fonts (simple and readable, from Google Fonts). | **Montserrat** (headings; the Google Fonts cousin of the Gotham typeface), **Inter** (body and UI), **JetBrains Mono** (stats, Batcomputer and dossier labels only). All OFL variable fonts, one latin-subset woff2 each, self-hosted in `public/fonts/`, no font package. | 0.4 |
+| D14 | Colour scheme. | **Gotham Noir**, see the palette table below. | 0.4 onward |
 | D11 | Production URL. | **https://rupam-mahato-portfolio.vercel.app/** (Vercel project `rupam-mahato-portfolio`): canonical URL, OG tags, sitemap, launch check. | 0.5, 11.8, 12.x |
 | D12 | How 3D sections share WebGL. | **One canvas per section, mounted only while in view** (at most 2 live contexts; each scene keeps its own post-FX). | 3.1 onward |
 | D13 | Linter: you asked for ESLint, but `typescript-eslint` doesn't support TypeScript 7 (which the Vite template ships). | **oxlint** (the Vite template default; same React/TS rule coverage). Swap to ESLint later by pinning TypeScript to 6.0 if you prefer. | all |
+
+---
+
+### Palette: Gotham Noir (D14)
+
+Contrast is measured with the WCAG formula. Body text needs ≥ 4.5:1 and form-field borders ≥ 3:1. Every text colour passes on all three backgrounds.
+
+| Token | Hex | Role | Contrast on night / surface / raised |
+|---|---|---|---|
+| `night` | `#0A0C10` | page background, sky | n/a |
+| `surface` | `#12161D` | cards, sections | n/a |
+| `raised` | `#1A1F28` | hover states, panels, popovers | n/a |
+| `line` | `#2A313C` | decorative dividers and card edges only | decorative |
+| `control` | `#677180` | form-field and toggle borders | 3.96 / 3.67 / 3.35 |
+| `text` | `#E8EAED` | primary text | 16.24 / 15.04 / 13.71 |
+| `muted` | `#9AA3AF` | secondary text, dates, captions | 7.67 / 7.11 / 6.48 |
+| `signal` | `#F5C518` | primary accent: Bat-Signal, CTAs, focus ring, key numbers (text on it uses `night`, 12.01) | 12.01 / 11.12 / 10.14 |
+| `sodium` | `#FFB347` | warm accent: lit windows, street lamps, stat highlights | 10.99 / 10.18 / 9.28 |
+| `fog` | `#7FA7C9` | cool accent: links (always underlined), fog, rain, cold rim light | 7.71 / 7.14 / 6.51 |
+| `evidence` | `#EF5B5F` | red string, "CLASSIFIED" stamps, error messages | 5.90 / 5.47 / 4.98 |
+
+Use: about 90% `night`/`surface` with `text`/`muted`, `signal` as the one loud accent, and `sodium`/`fog`/`evidence` sparingly. Brand logos keep their own colours.
 
 ---
 
@@ -70,9 +93,9 @@ Standard checks, referenced below as **CHECK**: `npm run lint` passes, `npm run 
 - Status: [ ] todo
 - Goal: Define colors, type, spacing, radii, shadows, motion and z-layers once, as Tailwind v4 `@theme` tokens.
 - Builds: `src/index.css` (`@theme` block + `@font-face` rules, `font-display: swap`, preload of the display font in `index.html`); `public/fonts/*.woff2` (latin subset); `styleguide.html` + `src/styleguide/main.tsx` (dev-only token/asset gallery: Vite serves it in dev, and it is not a build input so it never ships).
-- Assets needed: fonts Big Shoulders Display, IBM Plex Sans, IBM Plex Mono (Google Fonts, OFL; woff2 files downloaded once and committed with their `OFL.txt`)
+- Assets needed: fonts Montserrat, Inter, JetBrains Mono (Google Fonts, OFL; variable woff2, latin subset, downloaded once and committed with their `OFL.txt`)
 - Depends on: 0.2
-- Done when: palette tokens exist (night `#07080a`, asphalt, steel greys, sodium window amber, Signal yellow, evidence-string red, fog blue-grey) and every text/background pair used passes WCAG AA (contrast ratios listed on the styleguide); a type scale, spacing scale and motion durations/easings exist; the styleguide renders all of them.
+- Done when: the Gotham Noir palette tokens (above) exist exactly as listed, with contrast ratios shown on the styleguide; a type scale, spacing scale and motion durations/easings exist; the styleguide renders all of them.
 - How to verify: open http://localhost:5173/styleguide.html; check swatches, contrast labels and the three font samples; `npm run build`, then confirm `dist/` has no `styleguide.html`; CHECK.
 
 ### Step 0.5: Base layout

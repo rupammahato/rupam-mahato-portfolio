@@ -146,7 +146,7 @@ Batman, the bat emblem and villains are DC/Warner Bros. IP. Personal non-commerc
 - 2026-12-11: Added Trophy Room section for leadership & competitions.
 - 2026-12-11: Framework = Vite (React + TS, Tailwind v4, oxlint), content prerendered into index.html at build; hosted on Vercel (`vercel.json` framework: vite). Production URL https://rupam-mahato-portfolio.vercel.app/.
 - 2026-12-11: Contact via Formspree. Live stats via our own Vercel functions (`api/stats/*`, CDN-cached hourly), not a community proxy; optional `GITHUB_TOKEN` for the contribution graph.
-- 2026-12-11: Experience road driven by GSAP ScrollTrigger (not drei ScrollControls). Theatre.js dropped. Sound is procedural Web Audio. Skill tabs use the data file's 9 keys. Fonts: Big Shoulders Display / IBM Plex Sans / IBM Plex Mono. One lazily mounted canvas per 3D section. Full list: docs/BUILD_PLAN.md "Decisions".
+- 2026-12-11: Experience road driven by GSAP ScrollTrigger (not drei ScrollControls). Theatre.js dropped. Sound is procedural Web Audio. Skill tabs use the data file's 9 keys. Fonts: Montserrat (headings) / Inter (body) / JetBrains Mono (data). Palette "Gotham Noir": night #0A0C10, surface #12161D, raised #1A1F28, text #E8EAED, muted #9AA3AF, signal #F5C518, sodium #FFB347, fog #7FA7C9, evidence #EF5B5F (table in docs/BUILD_PLAN.md). One lazily mounted canvas per 3D section. Full list: docs/BUILD_PLAN.md "Decisions".
 
 ## 10. Open items (need from Rupam)
 - [ ] Email to show in footer / contact form

@@ -7,9 +7,9 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 
 | Name | Used in | Source | License | File path | Size budget | Status |
 |---|---|---|---|---|---|---|
-| Big Shoulders Display (display) | headings, hero name | Google Fonts, woff2 self-hosted | OFL 1.1 | `public/fonts/` + `@font-face` in `src/index.css` | ≤ 40 KB woff2 (latin, 2 weights) | todo (0.4) |
-| IBM Plex Sans (body) | all body text | Google Fonts, woff2 self-hosted | OFL 1.1 | `public/fonts/` | ≤ 60 KB woff2 (latin, 2 weights) | todo (0.4) |
-| IBM Plex Mono (mono) | Batcomputer, dossier, loader | Google Fonts, woff2 self-hosted | OFL 1.1 | `public/fonts/` | ≤ 30 KB woff2 (latin, 1 weight) | todo (0.4) |
+| Montserrat (headings) | headings, hero name | Google Fonts, variable woff2 self-hosted | OFL 1.1 | `public/fonts/` + `@font-face` in `src/index.css` | ≤ 45 KB (latin, variable) | todo (0.4) |
+| Inter (body/UI) | all body and UI text | Google Fonts, variable woff2 self-hosted | OFL 1.1 | `public/fonts/` | ≤ 50 KB (latin, variable) | todo (0.4) |
+| JetBrains Mono (mono) | stats, Batcomputer, dossier labels, loader | Google Fonts, variable woff2 self-hosted | OFL 1.1 | `public/fonts/` | ≤ 40 KB (latin, variable) | todo (0.4) |
 
 ## Brand and emblem
 
