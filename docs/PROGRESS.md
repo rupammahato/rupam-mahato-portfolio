@@ -2,8 +2,15 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Switched to Vite, decisions resolved
+- Replaced the Next.js scaffold with Vite 8 + React 19.3 + TypeScript 7 + Tailwind v4 (`@tailwindcss/vite`). Lint is oxlint (template default) because `typescript-eslint` doesn't support TS 7 yet (D13). Build and lint pass.
+- Added `vercel.json` (`"framework": "vite"`), so this branch builds as Vite on Vercel while `main` keeps its Next.js setting until the merge.
+- All decisions D1–D13 resolved with the recommendations; production URL https://rupam-mahato-portfolio.vercel.app/. Plan updated: Vite-specific steps (fonts, styleguide, favicon, OG image, SEO), new step 2.11 "Prerender to static HTML" (audit is now 2.12), stats via Vercel functions in `api/`.
+- Commit: `chore: switch scaffold from Next.js to Vite`.
+- **Need from you (later, not blocking Phase 0):** Formspree form ID (step 9.2); optional read-only GitHub token (step 8.2).
+
 ## 2026-12-11 · Part 2: build plan written
-- Added `docs/BUILD_PLAN.md` (108 steps across Phases 0–12), `docs/ASSETS.md`, `docs/COMPONENTS.md` and this log.
+- Added `docs/BUILD_PLAN.md` (108 steps across Phases 0–12; 109 after the Vite switch), `docs/ASSETS.md`, `docs/COMPONENTS.md` and this log.
 - **Need from you:** answers to decisions D1–D12 at the top of BUILD_PLAN.md (or "go" to accept the recommendations), then "go".
 
 ## 2026-12-11 · Part 1: repo reset

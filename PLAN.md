@@ -144,6 +144,9 @@ Batman, the bat emblem and villains are DC/Warner Bros. IP. Personal non-commerc
 - 2026-12-11: Headline includes product management alongside technical roles.
 - 2026-12-11: Skills = union of Tech + Product resumes.
 - 2026-12-11: Added Trophy Room section for leadership & competitions.
+- 2026-12-11: Framework = Vite (React + TS, Tailwind v4, oxlint), content prerendered into index.html at build; hosted on Vercel (`vercel.json` framework: vite). Production URL https://rupam-mahato-portfolio.vercel.app/.
+- 2026-12-11: Contact via Formspree. Live stats via our own Vercel functions (`api/stats/*`, CDN-cached hourly), not a community proxy; optional `GITHUB_TOKEN` for the contribution graph.
+- 2026-12-11: Experience road driven by GSAP ScrollTrigger (not drei ScrollControls). Theatre.js dropped. Sound is procedural Web Audio. Skill tabs use the data file's 9 keys. Fonts: Big Shoulders Display / IBM Plex Sans / IBM Plex Mono. One lazily mounted canvas per 3D section. Full list: docs/BUILD_PLAN.md "Decisions".
 
 ## 10. Open items (need from Rupam)
 - [ ] Email to show in footer / contact form
@@ -152,4 +155,6 @@ Batman, the bat emblem and villains are DC/Warner Bros. IP. Personal non-commerc
 - [ ] Screenshots of each project (1600×1000 ideal)
 - [ ] Choice of 3D figure / Batmobile / villain art (or go with stylized originals)
 - [ ] Approve headline + one-liner (see portfolio-data.ts)
-- [ ] Domain name preference
+- [x] Domain name preference: https://rupam-mahato-portfolio.vercel.app/
+- [ ] Formspree form ID (contact form)
+- [ ] Optional: read-only GitHub token for the contribution graph (set in Vercel, never in the repo)

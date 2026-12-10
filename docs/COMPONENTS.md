@@ -1,14 +1,15 @@
 # Components
 
-One row per component. Type: **3D canvas** (R3F, client-only, lazy) · **DOM** (section or section part, server-rendered where possible) · **UI** (shared building block). Status mirrors BUILD_PLAN.md.
+One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydration) · **DOM** (section or section part, prerendered into `index.html`) · **UI** (shared building block). Status mirrors BUILD_PLAN.md.
 
 ## App shell and shared
 
 | Name | Type | Props | Data it reads | Built in step | Status |
 |---|---|---|---|---|---|
-| `RootLayout` (`src/app/layout.tsx`) | DOM | `children` | `profile` (metadata) | 0.5 | todo |
-| `Page` (`src/app/page.tsx`) | DOM | none | `ui` (section titles) | 0.5 | todo |
-| `Styleguide` (`src/app/styleguide/page.tsx`, dev only) | DOM | none | everything (preview) | 0.4 | todo |
+| `index.html` + meta plugin (`vite.config.ts`) | DOM | n/a | `profile` (title, description, OG, JSON-LD) | 0.5, 11.8 | todo |
+| `App` (`src/App.tsx`) | DOM | none | `ui` (section titles) | 0.5 | todo |
+| `entry-server` + prerender script | DOM (build time) | n/a | renders `App` | 2.11 | todo |
+| `Styleguide` (`styleguide.html`, dev only, never built) | DOM | none | everything (preview) | 0.4 | todo |
 | `SectionShell` | DOM | `id`, `title`, `children` | `ui` | 0.5 | todo |
 | `TechIcon` | UI | `slug`, `name`, `size?` | icon registry (`src/lib/icons.ts`, `glyphs.ts`) | 1.1 | todo |
 | `ScreenPlaceholder` | UI | `title` | `projects[].title` | 1.19 | todo |
@@ -18,7 +19,7 @@ One row per component. Type: **3D canvas** (R3F, client-only, lazy) · **DOM** (
 | `ExternalLink` | UI | `href`, `children` | URLs in data | 2.1 | todo |
 | `StatCounter` | UI | `value`, `suffix`, `label` | `counters` | 2.3 | todo |
 | `WantedPoster` | UI | `profile`, `stats?` | `profiles` | 2.9 | todo |
-| `ContactForm` | UI | none | `ui`, `profile.email` | 2.10, 9.2 | todo |
+| `ContactForm` | UI | none | `ui`, `profile.email`, `profile.contactForm` | 2.10, 9.2 | todo |
 | `ContributionGraph` | UI | `weeks` | GitHub stats | 8.5 | todo |
 | `Sparkline` | UI | `points` | Codeforces rating history | 8.5 | todo |
 | `Loader` | UI | none | `ui.boot` | 10.1 | todo |
@@ -42,7 +43,7 @@ One row per component. Type: **3D canvas** (R3F, client-only, lazy) · **DOM** (
 | `Skills` | DOM | none | `skills` | 2.7, 6.2, 6.4 | todo |
 | `TrophyCard` | DOM | `trophy` | `trophies[]` | 2.8 | todo |
 | `TrophyRoom` | DOM | none | `trophies` | 2.8, 7.3 | todo |
-| `RoguesGallery` | DOM (server, streams stats) | none | `profiles`, live stats | 2.9, 8.5 | todo |
+| `RoguesGallery` | DOM (stats fetched from `/api/stats/*` after hydration) | none | `profiles`, live stats | 2.9, 8.5 | todo |
 | `Footer` | DOM | none | `profile`, `profiles`, `ui`, `credits` | 2.10, 9.1, 9.3 | todo |
 
 ## 3D: Gotham Hero

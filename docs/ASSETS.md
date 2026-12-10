@@ -7,18 +7,18 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 
 | Name | Used in | Source | License | File path | Size budget | Status |
 |---|---|---|---|---|---|---|
-| Big Shoulders Display (display) | headings, hero name | Google Fonts via `next/font` (self-hosted at build) | OFL 1.1 | `src/app/fonts.ts` | ≤ 40 KB woff2 (latin, 2 weights) | todo (0.4) |
-| IBM Plex Sans (body) | all body text | Google Fonts via `next/font` | OFL 1.1 | `src/app/fonts.ts` | ≤ 60 KB woff2 (latin, 2 weights) | todo (0.4) |
-| IBM Plex Mono (mono) | Batcomputer, dossier, loader | Google Fonts via `next/font` | OFL 1.1 | `src/app/fonts.ts` | ≤ 30 KB woff2 (latin, 1 weight) | todo (0.4) |
+| Big Shoulders Display (display) | headings, hero name | Google Fonts, woff2 self-hosted | OFL 1.1 | `public/fonts/` + `@font-face` in `src/index.css` | ≤ 40 KB woff2 (latin, 2 weights) | todo (0.4) |
+| IBM Plex Sans (body) | all body text | Google Fonts, woff2 self-hosted | OFL 1.1 | `public/fonts/` | ≤ 60 KB woff2 (latin, 2 weights) | todo (0.4) |
+| IBM Plex Mono (mono) | Batcomputer, dossier, loader | Google Fonts, woff2 self-hosted | OFL 1.1 | `public/fonts/` | ≤ 30 KB woff2 (latin, 1 weight) | todo (0.4) |
 
 ## Brand and emblem
 
 | Name | Used in | Source | License | File path | Size budget | Status |
 |---|---|---|---|---|---|---|
 | Original bat emblem | Bat-Signal gobo, favicon, loader, cursor, buckle, footer | original (designed in 1.14), not the DC logo | own | `src/lib/emblem.ts`, `public/emblem.svg` | ≤ 2 KB | todo (1.14) |
-| Favicon / app icon | browser tab, home screen | generated from emblem | own | `src/app/icon.svg`, `src/app/apple-icon.tsx` | ≤ 3 KB svg | todo (1.15) |
+| Favicon / app icon | browser tab, home screen | generated from emblem (PNG exported from the styleguide) | own | `public/favicon.svg`, `public/apple-touch-icon.png` | ≤ 3 KB svg, ≤ 10 KB png | todo (1.15) |
 | Bat cursor | desktop cursor | original, from emblem | own | `public/cursor/bat.svg` | ≤ 1.5 KB | todo (1.16) |
-| OG / social image | link previews | generated in code (`next/og`) | own | `src/app/opengraph-image.tsx` | ≤ 150 KB png | todo (11.8) |
+| OG / social image | link previews | made by us (emblem + name, exported from the styleguide canvas) | own | `public/og.png` (1200×630) | ≤ 150 KB | todo (11.8) |
 
 ## Tech logos and glyphs
 

@@ -4,38 +4,36 @@ Source of truth: [`PLAN.md`](../PLAN.md) (design) and `src/data/portfolio.ts` (c
 Companion docs: [`ASSETS.md`](ASSETS.md) · [`COMPONENTS.md`](COMPONENTS.md) · [`PROGRESS.md`](PROGRESS.md)
 
 Branch: `dark-knight-v2` (from `main` @ `7ee2c1a`, old site tagged `v1-old-portfolio`). `main` is not touched until Phase 12.
-Stack: Next.js 16.5 (App Router, Turbopack, `cacheComponents` on), React 19.3, TypeScript, Tailwind v4, ESLint, npm. Hosting: Vercel (Git integration).
+Stack: Vite 8, React 19.3, TypeScript 7, Tailwind v4 (`@tailwindcss/vite`), oxlint, npm. Hosting: Vercel (Git integration; `vercel.json` pins the framework preset to Vite). Production URL: https://rupam-mahato-portfolio.vercel.app/
 
 ## How to use this plan
 
 - One step at a time. After each step: tick its status here and in ASSETS.md / COMPONENTS.md, add a PROGRESS.md entry, commit as `step X.Y: <name>`, run `npm run lint && npm run build`, then summarize and wait for **"next"**.
 - Status legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked (awaiting user asset or decision).
 - Steps marked **awaiting user** can be done out of order as soon as the file arrives (after their dependencies).
-- Before writing code that uses a Next.js API, read the matching guide in `node_modules/next/dist/docs/` (this Next version differs from older docs).
 - Content comes only from `src/data/portfolio.ts`. A value of `"TODO"` renders a tasteful placeholder (step 0.3 helper) and is listed in PROGRESS.md.
-- Every R3F canvas is a client component loaded with `next/dynamic({ ssr: false })` **from inside a client wrapper** (Next 16 rejects `ssr: false` in Server Components). The DOM version of every section stays in the HTML.
+- Every R3F canvas is its own `React.lazy` chunk inside `<Suspense>`, so three.js never sits in the initial bundle. The first render is always the DOM version (it must match the prerendered HTML from 2.11); capability checks run in an effect and only then swap in 3D. The DOM content of every section stays in the HTML.
 - No libraries beyond the Phase 0 list without asking. Dev-only CLIs run through `npx` (not added to `package.json`) unless agreed.
 
-Standard checks, referenced below as **CHECK**: `npm run lint` passes, `npm run build` passes, `npm run dev` serves http://localhost:3000 with no console errors.
+Standard checks, referenced below as **CHECK**: `npm run lint` passes, `npm run build` passes (typecheck + Vite build + prerender once 2.11 exists), `npm run dev` serves http://localhost:5173 with no console errors. Production checks use `npm run build && npm run preview` (http://localhost:4173).
 
-## Decisions needed before "go"
+## Decisions (resolved 2026-12-11)
 
-These came up while planning: places where PLAN.md is ambiguous or conflicts with Next.js. Each has a recommendation; the steps below assume the recommendation until you say otherwise.
-
-| # | Question | Recommendation | Affects |
+| # | Question | Decision | Affects |
 |---|---|---|---|
-| D1 | PLAN.md §2 says Vite; you asked to keep Next.js. | Next.js (already scaffolded). I'll note it in PLAN.md's Decisions log. | all |
+| D1 | Framework: Next.js or Vite (PLAN.md §2)? | **Vite**. One scroll-driven page where the 3D is the experience; the only server needs are small Vercel functions. Content is prerendered into `index.html` at build (2.11) so it works without JS. | all |
 | D2 | Contact form: EmailJS or Formspree? | **Formspree**: a plain HTML `<form>` POST that works without JS and needs no SDK. You provide the form ID. | 9.2 |
-| D3 | Live stats: PLAN says a client-side community LeetCode proxy. With Next we can fetch server-side (no CORS, no third-party proxy, cached hourly with `use cache`). | **Server-side fetch** for GitHub, Codeforces and LeetCode, with an "offline" fallback card on failure. | 8.2–8.5 |
-| D4 | GitHub's green contribution graph is only in the GraphQL API, which needs a token. | A read-only fine-grained token stored as a Vercel env var (`GITHUB_TOKEN`), never in the repo. Without it: repos, stars and followers only, and no graph. | 8.2 |
-| D5 | Experience road: drei `ScrollControls` makes its own scroll container, which fights Lenis + GSAP page scroll. | Drive the Batmobile from **GSAP ScrollTrigger** progress on a pinned section. | 5.2 |
-| D6 | Ambient rain/thunder sound: you'd supply royalty-free recordings, or I'd synthesize them in code. | **Procedural Web Audio** (0 KB of files, fully original). Swap in recordings later if you prefer. | 1.22, 1.23, 10.4 |
-| D7 | UI copy (section titles, button labels, loader boot lines) and the About "Batman mode" text don't exist in the data file, and components may not hardcode text. | Add `ui` and `about` exports to `portfolio.ts` with my drafts marked `// DRAFT`, for your approval. | 0.3, 2.x |
-| D8 | Skill tabs: PLAN §4.5 names 8 categories; the data file has 9 different keys. | Use the **data file keys** (content source of truth). | 2.7, 6.x |
-| D9 | Theatre.js cave fly-through (PLAN §4.4, optional) isn't in the dependency list. | Drop it; a GSAP camera tween does the cave entry. | 4.6 |
-| D10 | Fonts (all OFL, self-hosted via `next/font`). | Display **Big Shoulders Display**, body **IBM Plex Sans**, mono **IBM Plex Mono** (Batcomputer/dossier text). | 0.4 |
-| D11 | Which custom domain, and which of the two Vercel projects (`rupam-mahato-portfolio`, `rupam-portfolio`) serves it? | Needed for `metadataBase`, canonical URL, OG tags and the launch check. | 11.8, 12.x |
-| D12 | How 3D sections share WebGL: one global canvas (drei `View`) or one canvas per section? | **One canvas per section, mounted only while in view**, so at most 2 contexts are live and each scene keeps its own post-FX. | 3.1 onward |
+| D3 | Live stats: client-side community proxy, or our own? | **Vercel serverless functions** in `api/` fetch GitHub, Codeforces and LeetCode, cached at the CDN for an hour (`Cache-Control: s-maxage=3600, stale-while-revalidate`). No third-party proxy. "Offline" fallback card on failure. | 8.2–8.5 |
+| D4 | GitHub contribution graph needs a token (GraphQL). | Read-only fine-grained token as a Vercel env var `GITHUB_TOKEN` (no `VITE_` prefix, so it never reaches the browser). Without it: repos, stars and followers only, and no graph. | 8.2 |
+| D5 | Experience road: drei `ScrollControls` fights Lenis + GSAP page scroll. | **GSAP ScrollTrigger** progress on a pinned section drives the Batmobile. | 5.2 |
+| D6 | Ambient rain/thunder sound. | **Procedural Web Audio** (0 KB of files, fully original). | 1.22, 1.23, 10.4 |
+| D7 | UI copy and the About "Batman mode" text aren't in the data file. | Add `ui` and `about` exports to `portfolio.ts` with drafts marked `// DRAFT`, for your approval. | 0.3, 2.x |
+| D8 | Skill tabs: PLAN §4.5 has 8 names; the data has 9 keys. | Use the **data file keys**. | 2.7, 6.x |
+| D9 | Theatre.js cave fly-through. | Dropped; a GSAP camera tween does the cave entry. | 4.6 |
+| D10 | Fonts. | **Big Shoulders Display** (display), **IBM Plex Sans** (body), **IBM Plex Mono** (mono). OFL woff2 files self-hosted in `public/fonts/`, no font package. | 0.4 |
+| D11 | Production URL. | **https://rupam-mahato-portfolio.vercel.app/** (Vercel project `rupam-mahato-portfolio`): canonical URL, OG tags, sitemap, launch check. | 0.5, 11.8, 12.x |
+| D12 | How 3D sections share WebGL. | **One canvas per section, mounted only while in view** (at most 2 live contexts; each scene keeps its own post-FX). | 3.1 onward |
+| D13 | Linter: you asked for ESLint, but `typescript-eslint` doesn't support TypeScript 7 (which the Vite template ships). | **oxlint** (the Vite template default; same React/TS rule coverage). Swap to ESLint later by pinning TypeScript to 6.0 if you prefer. | all |
 
 ---
 
@@ -43,7 +41,7 @@ These came up while planning: places where PLAN.md is ambiguous or conflicts wit
 
 ### Step 0.1: Install dependencies
 - Status: [ ] todo
-- Goal: Add the approved runtime libraries at versions compatible with React 19.3 / Next 16.5.
+- Goal: Add the approved runtime libraries at versions compatible with React 19.3 and TypeScript 7.
 - Builds: `package.json`, `package-lock.json`. Runtime: `three`, `@react-three/fiber`, `@react-three/drei`, `@react-three/postprocessing`, `postprocessing`, `gsap`, `lenis`, `zustand`, `react-icons`, `simple-icons`. Dev: `@types/three`.
 - Assets needed: none
 - Depends on: none
@@ -52,17 +50,17 @@ These came up while planning: places where PLAN.md is ambiguous or conflicts wit
 
 ### Step 0.2: Folder structure and boilerplate removal
 - Status: [ ] todo
-- Goal: Create the PLAN.md §6 layout (adapted to App Router) and remove create-next-app demo content.
-- Builds: `src/{data,store,lib,shaders}/`, `src/components/{canvas/{GothamHero,Batmobile,Batcomputer,UtilityBelt,TrophyRoom,shared},sections,ui}/`, `public/{models,textures,screens,audio,icons}/` (`.gitkeep` in empty ones); delete `public/{file,globe,next,vercel,window}.svg`, demo markup in `src/app/page.tsx`, default `README.md` content (replaced with a 10-line project readme).
+- Goal: Create the PLAN.md §6 layout and remove the create-vite demo content.
+- Builds: `src/{data,store,lib,shaders}/`, `src/components/{canvas/{GothamHero,Batmobile,Batcomputer,UtilityBelt,TrophyRoom,shared},sections,ui}/`, `api/` (Vercel functions, Phase 8), `public/{models,textures,screens,audio,icons,fonts}/` (`.gitkeep` in empty ones); delete `src/App.css`, `src/assets/*`, `public/icons.svg`, the template `favicon.svg` and demo markup in `src/App.tsx`; replace `README.md` with a 10-line project readme.
 - Assets needed: none
 - Depends on: 0.1
 - Done when: the tree matches the list above; the home page renders an empty `<main>`; no demo assets remain.
-- How to verify: `git ls-files src public` and a quick look at http://localhost:3000 (blank page, no Next logo); CHECK.
+- How to verify: `git ls-files src public` and a quick look at http://localhost:5173 (blank page, no Vite/React logos); CHECK.
 
 ### Step 0.3: Data file and TODO helper
 - Status: [ ] todo
 - Goal: Move the content into `src/data/portfolio.ts` with history preserved, and add the placeholder logic for `TODO` values.
-- Builds: `git mv portfolio-data.ts src/data/portfolio.ts`; explicit types for `trophies`, `profiles`, `counters`; `ui` and `about` exports drafted per D7; `src/lib/todo.ts` (`isTodo(value)`); `scripts/list-todos.ts` (prints every `TODO` path in the data).
+- Builds: `git mv portfolio-data.ts src/data/portfolio.ts`; explicit types for `trophies`, `profiles`, `counters`; `ui` and `about` exports drafted per D7; `profile.contactForm: "TODO"` (Formspree endpoint, D2); `src/lib/todo.ts` (`isTodo(value)`); `scripts/list-todos.ts` (prints every `TODO` path in the data).
 - Assets needed: none
 - Depends on: 0.2
 - Done when: the data typechecks; `isTodo` treats `"TODO"`, `"TODO@example.com"` and missing optional links as TODO; the script lists all current TODOs (email, LinkedIn, 3 screenshots, project links); drafts are marked `// DRAFT`.
@@ -71,20 +69,20 @@ These came up while planning: places where PLAN.md is ambiguous or conflicts wit
 ### Step 0.4: Design tokens (noir theme)
 - Status: [ ] todo
 - Goal: Define colors, type, spacing, radii, shadows, motion and z-layers once, as Tailwind v4 `@theme` tokens.
-- Builds: `src/app/globals.css` (`@theme` block); fonts via `next/font/google` in `src/app/fonts.ts` (D10); `src/app/styleguide/page.tsx` (dev-only token/asset gallery; `notFound()` in production, `noindex`).
-- Assets needed: fonts Big Shoulders Display, IBM Plex Sans, IBM Plex Mono (Google Fonts, OFL; self-hosted at build by `next/font`)
+- Builds: `src/index.css` (`@theme` block + `@font-face` rules, `font-display: swap`, preload of the display font in `index.html`); `public/fonts/*.woff2` (latin subset); `styleguide.html` + `src/styleguide/main.tsx` (dev-only token/asset gallery: Vite serves it in dev, and it is not a build input so it never ships).
+- Assets needed: fonts Big Shoulders Display, IBM Plex Sans, IBM Plex Mono (Google Fonts, OFL; woff2 files downloaded once and committed with their `OFL.txt`)
 - Depends on: 0.2
 - Done when: palette tokens exist (night `#07080a`, asphalt, steel greys, sodium window amber, Signal yellow, evidence-string red, fog blue-grey) and every text/background pair used passes WCAG AA (contrast ratios listed on the styleguide); a type scale, spacing scale and motion durations/easings exist; the styleguide renders all of them.
-- How to verify: open http://localhost:3000/styleguide; check swatches, contrast labels and the three font samples; `npm run build && npm start`, then `/styleguide` returns 404; CHECK.
+- How to verify: open http://localhost:5173/styleguide.html; check swatches, contrast labels and the three font samples; `npm run build`, then confirm `dist/` has no `styleguide.html`; CHECK.
 
 ### Step 0.5: Base layout
 - Status: [ ] todo
 - Goal: The site shell: root layout, metadata from data, skip link, and empty landmark sections in PLAN.md §3 order.
-- Builds: `src/app/layout.tsx` (fonts, `lang`, base metadata from `profile`, dark `color-scheme`, skip link), `src/app/page.tsx` (sections `#hero #about #experience #projects #skills #trophies #rogues #contact` rendering headings from `ui`), `src/components/sections/SectionShell.tsx`.
+- Builds: `index.html` (`lang`, dark `color-scheme`, `%PLACEHOLDERS%` for title/description), a small `transformIndexHtml` plugin in `vite.config.ts` that fills them from `profile` (so metadata comes from data), `src/App.tsx` (skip link + sections `#hero #about #experience #projects #skills #trophies #rogues #contact` rendering headings from `ui`), `src/components/sections/SectionShell.tsx`.
 - Assets needed: fonts (0.4)
 - Depends on: 0.3, 0.4
 - Done when: the page shows 8 titled, empty sections on the noir background; Tab reaches the skip link first; `<title>` and description come from the data file.
-- How to verify: http://localhost:3000, press Tab once (skip link appears), then view source (one `<h1>`, 8 `<section>`s with ids); CHECK.
+- How to verify: http://localhost:5173, press Tab once (skip link appears), then check the DevTools Elements panel (one `<h1>`, 8 `<section>`s with ids) and the tab title; CHECK.
 
 ---
 
@@ -95,11 +93,11 @@ Every asset gets its own step. Procedural 3D scene assets (city, windows, fog, c
 ### Step 1.1: TechIcon resolver and icon audit
 - Status: [ ] todo
 - Goal: One component that turns any skill/stack slug into a logo, plus a script that reports which slugs resolve where.
-- Builds: `src/lib/icons.ts` (slug → Simple Icons `si*` export → local Devicon SVG → custom glyph → monogram fallback), `src/components/ui/TechIcon.tsx` (inline SVG, brand color, `aria-label`/`title` = skill name), `scripts/audit-icons.ts`, icon grid on `/styleguide`.
+- Builds: `src/lib/icons.ts` (slug → Simple Icons `si*` export → local Devicon SVG → custom glyph → monogram fallback), `src/components/ui/TechIcon.tsx` (inline SVG, brand color, `aria-label`/`title` = skill name), `scripts/audit-icons.ts`, icon grid on `/styleguide.html`.
 - Assets needed: `simple-icons` package (CC0)
 - Depends on: 0.3, 0.4
 - Done when: the audit lists every slug used in `skills`, `experience[].stack`, `projects[].stack` and `profiles` with its source; any slug that resolves only to a monogram gets a new glyph step (1.13+) added to this plan before moving on.
-- How to verify: `node scripts/audit-icons.ts` (table: slug → source); `/styleguide` icon grid; CHECK.
+- How to verify: `node scripts/audit-icons.ts` (table: slug → source); `/styleguide.html` icon grid; CHECK.
 
 ### Step 1.2: Devicon fallback logos
 - Status: [ ] todo
@@ -108,9 +106,9 @@ Every asset gets its own step. Procedural 3D scene assets (city, windows, fog, c
 - Assets needed: Devicon SVGs (MIT, github.com/devicons/devicon), copied individually, not the whole package
 - Depends on: 1.1
 - Done when: the audit shows these slugs as `devicon`; each file is ≤ 4 KB; the license is noted in ASSETS.md.
-- How to verify: `node scripts/audit-icons.ts`; `/styleguide` icon grid shows real logos; CHECK.
+- How to verify: `node scripts/audit-icons.ts`; `/styleguide.html` icon grid shows real logos; CHECK.
 
-The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled path in the Simple Icons style, optical weight matched to neighbouring brand icons, one assigned noir-palette color, stored as `{ title, path, hex }` in `src/lib/glyphs.ts` so `TechIcon` treats them like Simple Icons. Each glyph is done when it reads clearly at 20 px and 48 px next to brand icons on `/styleguide`, and the audit shows it as `glyph`. To verify each one: `/styleguide`, "Glyphs" row at 20/32/48 px; CHECK.
+The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled path in the Simple Icons style, optical weight matched to neighbouring brand icons, one assigned noir-palette color, stored as `{ title, path, hex }` in `src/lib/glyphs.ts` so `TechIcon` treats them like Simple Icons. Each glyph is done when it reads clearly at 20 px and 48 px next to brand icons on `/styleguide.html`, and the audit shows it as `glyph`. To verify each one: `/styleguide.html`, "Glyphs" row at 20/32/48 px; CHECK.
 
 ### Step 1.3: Glyph: SQL
 - Status: [ ] todo
@@ -216,47 +214,47 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 ### Step 1.14: Original Bat-Signal emblem
 - Status: [ ] todo
 - Goal: Design an original bat silhouette (not the DC logo) used by the signal, favicon, loader and cursor.
-- Builds: `src/lib/emblem.ts` (SVG path + viewBox), `public/emblem.svg`, emblem panel on `/styleguide` (inside a yellow ellipse, as a gobo, and at 16 px).
+- Builds: `src/lib/emblem.ts` (SVG path + viewBox), `public/emblem.svg`, emblem panel on `/styleguide.html` (inside a yellow ellipse, as a gobo, and at 16 px).
 - Assets needed: none (original). Must not trace or approximate any official bat logo.
 - Depends on: 0.4
 - Done when: the silhouette reads as a bat at 16 px and at full screen; it is a single path ≤ 2 KB; you approve the shape.
-- How to verify: `/styleguide` emblem panel; your sign-off noted in PROGRESS.md; CHECK.
+- How to verify: `/styleguide.html` emblem panel; your sign-off noted in PROGRESS.md; CHECK.
 
 ### Step 1.15: Favicon and app icons
 - Status: [ ] todo
 - Goal: Replace the default favicon with icons built from the emblem.
-- Builds: `src/app/icon.svg`, `src/app/apple-icon.tsx` (generated with `next/og`); delete `src/app/favicon.ico`.
+- Builds: `public/favicon.svg` (emblem), `public/apple-touch-icon.png` (180×180, exported once from an "Export PNG" button on the styleguide via canvas, no tooling dependency), `<link>` tags in `index.html`.
 - Assets needed: emblem (1.14)
 - Depends on: 1.14
-- Done when: the browser tab shows the emblem; `/apple-icon` renders a 180×180 PNG; no `favicon.ico` 404 appears.
-- How to verify: look at the tab icon at http://localhost:3000, then open http://localhost:3000/apple-icon; CHECK.
+- Done when: the browser tab shows the emblem; `/apple-touch-icon.png` is a 180×180 PNG ≤ 10 KB; no `favicon.ico` 404 appears.
+- How to verify: look at the tab icon at http://localhost:5173, then open http://localhost:5173/apple-touch-icon.png; CHECK.
 
 ### Step 1.16: Bat cursor
 - Status: [ ] todo
 - Goal: A small original bat cursor (used in 10.5).
-- Builds: `public/cursor/bat.svg` (32×32, defined hotspot), plus a cursor preview area on `/styleguide`.
+- Builds: `public/cursor/bat.svg` (32×32, defined hotspot), plus a cursor preview area on `/styleguide.html`.
 - Assets needed: emblem (1.14)
 - Depends on: 1.14
 - Done when: the cursor is crisp on 1× and 2× screens, ≤ 1.5 KB, and visible on both dark and light (Signal-yellow) backgrounds.
-- How to verify: hover the `/styleguide` cursor preview area; CHECK.
+- How to verify: hover the `/styleguide.html` cursor preview area; CHECK.
 
 ### Step 1.17: Signal gobo texture (procedural)
 - Status: [ ] todo
 - Goal: The projection mask for the Bat-Signal spotlight, generated at runtime from the emblem path.
-- Builds: `src/lib/textures/gobo.ts` (`OffscreenCanvas`/`canvas` → `THREE.CanvasTexture`, 512²), preview on `/styleguide`.
+- Builds: `src/lib/textures/gobo.ts` (`OffscreenCanvas`/`canvas` → `THREE.CanvasTexture`, 512²), preview on `/styleguide.html`.
 - Assets needed: emblem (1.14)
 - Depends on: 1.14, 0.1
 - Done when: the texture shows a white ellipse with a black bat cut-out and a soft edge; it is generated once and cached; no file is shipped.
-- How to verify: `/styleguide` gobo preview; CHECK.
+- How to verify: `/styleguide.html` gobo preview; CHECK.
 
 ### Step 1.18: Cloud sprite texture (procedural)
 - Status: [ ] todo
 - Goal: Our own soft cloud puff so drei `<Clouds>` never loads its default texture from a CDN.
-- Builds: `src/lib/textures/cloud.ts` (noise-based radial puff, 256²), preview on `/styleguide`.
+- Builds: `src/lib/textures/cloud.ts` (noise-based radial puff, 256²), preview on `/styleguide.html`.
 - Assets needed: none (original)
 - Depends on: 0.1
 - Done when: the puff has no hard edges and tiles convincingly when layered (preview shows 20 overlapping sprites); there are no network requests to `githack`/`drei-assets`.
-- How to verify: `/styleguide` cloud preview; DevTools Network panel filtered for "cloud" is empty; CHECK.
+- How to verify: `/styleguide.html` cloud preview; DevTools Network panel filtered for "cloud" is empty; CHECK.
 
 ### Step 1.19: Project screen placeholder texture (procedural)
 - Status: [ ] todo
@@ -265,7 +263,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - Assets needed: none (original)
 - Depends on: 0.3, 0.4
 - Done when: each of the 3 projects gets a distinct placeholder with its title (from data); the DOM version and the texture look alike.
-- How to verify: `/styleguide` screen placeholders; CHECK.
+- How to verify: `/styleguide.html` screen placeholders; CHECK.
 
 ### Step 1.20: Figure placeholder (primitive)
 - Status: [ ] todo
@@ -274,7 +272,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - Assets needed: none (primitive); real model awaiting user (1.24)
 - Depends on: 0.1
 - Done when: it reads as a crouched caped silhouette at hero distance; it is ≤ 500 triangles; it is listed in ASSETS.md as "placeholder → awaiting user asset".
-- How to verify: `/styleguide` 3D preview slot (small canvas); CHECK.
+- How to verify: `/styleguide.html` 3D preview slot (small canvas); CHECK.
 
 ### Step 1.21: Batmobile placeholder (primitive)
 - Status: [ ] todo
@@ -283,7 +281,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - Assets needed: none (primitive); real model awaiting user (1.25)
 - Depends on: 0.1
 - Done when: it is recognisably a vehicle with a clear front and back; it is ≤ 800 triangles; the wheels are separate meshes (so they can spin).
-- How to verify: `/styleguide` 3D preview slot; CHECK.
+- How to verify: `/styleguide.html` 3D preview slot; CHECK.
 
 ### Step 1.22: Ambient rain sound (procedural)
 - Status: [ ] todo
@@ -292,7 +290,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - Assets needed: none (procedural)
 - Depends on: 0.1
 - Done when: it plays seamlessly with no audible loop point and no clipping; it fades in/out over about 600 ms; no `AudioContext` is created before a click.
-- How to verify: `/styleguide` "Play rain" button; DevTools console shows no autoplay warnings; CHECK.
+- How to verify: `/styleguide.html` "Play rain" button; DevTools console shows no autoplay warnings; CHECK.
 
 ### Step 1.23: Thunder sound (procedural)
 - Status: [ ] todo
@@ -301,7 +299,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - Assets needed: none (procedural)
 - Depends on: 1.22
 - Done when: 5 consecutive plays sound different; peak level is under the rain bed + 6 dB; there is no clipping.
-- How to verify: `/styleguide` "Thunder" button; CHECK.
+- How to verify: `/styleguide.html` "Thunder" button; CHECK.
 
 ### Step 1.24: Ingest figure model (awaiting user)
 - Status: [!] blocked: awaiting user asset
@@ -363,7 +361,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - Builds: `public/screens/consistent-hashing-lb.webp` (1600×1000, ≤ 250 KB), data `screenshot` confirmed.
 - Assets needed: screenshot from you (1600×1000 ideal)
 - Depends on: 2.6
-- Done when: the DOM card uses `next/image`; the 3D screen (once 4.3 is done) shows it; the placeholder is used only for projects still missing a screenshot.
+- Done when: the DOM card uses `<img>` with width/height, `loading="lazy"` and `decoding="async"`; the 3D screen (once 4.3 is done) shows it; the placeholder is used only for projects still missing a screenshot.
 - How to verify: Projects section, DOM and 3D; CHECK.
 
 ### Step 1.31: Ingest screenshot: Megalith Website (awaiting user)
@@ -405,8 +403,8 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - Builds: `src/components/ui/{TechList,StatBlock,Placeholder,ExternalLink}.tsx` (`Placeholder` renders TODO values as a redacted "CLASSIFIED" bar with screen-reader text "not yet available"; `ExternalLink` disables itself for TODO URLs).
 - Assets needed: TechIcon (1.1)
 - Depends on: 0.5, 1.1
-- Done when: each primitive is shown on `/styleguide` with real data, including a TODO example; they are keyboard and screen-reader sane.
-- How to verify: `/styleguide` primitives panel; Tab through the links; CHECK.
+- Done when: each primitive is shown on `/styleguide.html` with real data, including a TODO example; they are keyboard and screen-reader sane.
+- How to verify: `/styleguide.html` primitives panel; Tab through the links; CHECK.
 
 ### Step 2.2: Hero (DOM)
 - Status: [ ] todo
@@ -415,7 +413,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - Assets needed: emblem (1.14) for the CSS backdrop glow
 - Depends on: 2.1, 1.14
 - Done when: everything comes from `profile`; roles cycle with a CSS fade (static list under reduced motion); it fits a 360×640 screen without overflow; there is exactly one `<h1>`.
-- How to verify: http://localhost:3000 at widths 360/768/1280; toggle "Emulate prefers-reduced-motion" in DevTools Rendering; CHECK.
+- How to verify: http://localhost:5173 at widths 360/768/1280; toggle "Emulate prefers-reduced-motion" in DevTools Rendering; CHECK.
 
 ### Step 2.3: About: The Wayne File (DOM)
 - Status: [ ] todo
@@ -489,14 +487,23 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - Done when: TODO email and résumés show placeholders; form fields have labels and autocomplete; the "Light the Signal" button is present (animation comes in 9.1).
 - How to verify: Footer; Tab through every control; CHECK.
 
-### Step 2.11: DOM version audit
+### Step 2.11: Prerender to static HTML
+- Status: [ ] todo
+- Goal: Bake the DOM version of every section into `dist/index.html` at build time, so the page has real content before (and without) JavaScript (D1).
+- Builds: `src/entry-server.tsx` (`renderToString(<App />)` from `react-dom/server`), `scripts/prerender.ts` (injects the HTML into `dist/index.html`), `src/main.tsx` switched to `hydrateRoot`; `build` script becomes `tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.ts`. No new dependencies (this is Vite's documented SSR/prerender pattern).
+- Assets needed: none
+- Depends on: 2.2–2.10
+- Done when: `dist/index.html` contains every section's text; hydration produces no mismatch warnings in the console; `dist-ssr/` is git-ignored and not deployed.
+- How to verify: `npm run build`, then `grep -c "<section" dist/index.html` prints 8; `npm run preview` with JavaScript disabled shows all content; CHECK.
+
+### Step 2.12: DOM version audit
 - Status: [ ] todo
 - Goal: Confirm the full site works as plain HTML before any 3D lands.
 - Builds: fixes only
 - Assets needed: none
-- Depends on: 2.2–2.10
+- Depends on: 2.11
 - Done when: there is no horizontal scroll at 360 px; all sections are readable with JS disabled (except the tab and flip interactions, which degrade to showing everything); keyboard-only navigation reaches everything; Lighthouse accessibility ≥ 95.
-- How to verify: DevTools at 360/768/1280/1920; Settings → Disable JavaScript and reload; `npx lighthouse http://localhost:3000 --only-categories=accessibility --view` (after `npm run build && npm start`).
+- How to verify: DevTools at 360/768/1280/1920; Settings → Disable JavaScript and reload; `npx lighthouse http://localhost:4173 --only-categories=accessibility --view` (after `npm run build && npm run preview`).
 
 ---
 
@@ -505,7 +512,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 ### Step 3.1: 3D foundation
 - Status: [ ] todo
 - Goal: The shared plumbing: capability detection, UI store, and a lazily mounted canvas behind the DOM hero.
-- Builds: `src/store/useUI.ts` (Zustand: `quality: 'high'|'medium'|'low'`, `reducedMotion`, `webgl`, `sound`, `section`), `src/lib/capability.ts` (WebGL2 check, `prefers-reduced-motion`, coarse pointer / narrow screen), `src/components/canvas/shared/LazyCanvas.tsx` (client wrapper: `next/dynamic` with `ssr:false`, mounts only while in view via IntersectionObserver, unmounts off-screen), `src/components/canvas/GothamHero/HeroCanvas.tsx` (empty scene, night background).
+- Builds: `src/store/useUI.ts` (Zustand: `quality: 'high'|'medium'|'low'`, `reducedMotion`, `webgl`, `sound`, `section`), `src/lib/capability.ts` (WebGL2 check, `prefers-reduced-motion`, coarse pointer / narrow screen), `src/components/canvas/shared/LazyCanvas.tsx` (`React.lazy` + `<Suspense>`; renders nothing on the first (hydration) render, then mounts only when capable and in view via IntersectionObserver, and unmounts off-screen), `src/components/canvas/GothamHero/HeroCanvas.tsx` (empty scene, night background).
 - Assets needed: none
 - Depends on: 2.2, 0.1
 - Done when: desktop shows a dark canvas behind the hero text; mobile, reduced-motion and no-WebGL show only the DOM hero; three.js is **not** in the initial JS chunk.
@@ -604,7 +611,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 ### Step 3.12: Hero text overlay
 - Status: [ ] todo
 - Goal: The DOM hero becomes the overlay: SplitText name reveal, typewriter roles, one-liner and scroll cue.
-- Builds: `src/components/sections/Hero.tsx` (enhanced; GSAP SplitText + typewriter loaded client-side; the static DOM from 2.2 stays the SSR output)
+- Builds: `src/components/sections/Hero.tsx` (enhanced; GSAP SplitText + typewriter applied after hydration; the static DOM from 2.2 stays the prerendered output)
 - Assets needed: none
 - Depends on: 3.1, 2.2
 - Done when: the text is readable over every part of the scene (contrast scrim if needed); the animation plays once; screen readers get the plain name and roles (no per-letter spans read aloud); reduced motion shows the static version.
@@ -801,41 +808,41 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - Done when: the toggle animates in under 600 ms; reduced motion swaps instantly; all text stays selectable and readable by screen readers.
 - How to verify: About section, with and without reduced motion; CHECK.
 
-### Step 8.2: GitHub stats (server)
+### Step 8.2: Stats API plumbing and GitHub stats
 - Status: [ ] todo
-- Goal: Live GitHub numbers and the contribution graph, fetched server-side and cached (D3, D4).
-- Builds: `src/lib/stats/github.ts` (`'use cache'` + `cacheLife('hours')`; GraphQL contribution calendar when `GITHUB_TOKEN` is set, REST repos/stars/followers otherwise; typed result or `null`)
-- Assets needed: `GITHUB_TOKEN` env var from you (optional, read-only fine-grained token, local `.env.local` + Vercel)
+- Goal: The first Vercel function: live GitHub numbers and the contribution graph, fetched server-side and cached at the CDN (D3, D4).
+- Builds: `api/stats/github.ts` (Web-standard `GET(request) → Response` handler; GraphQL contribution calendar when `GITHUB_TOKEN` is set, REST repos/stars/followers otherwise; `Cache-Control: s-maxage=3600, stale-while-revalidate=86400`; typed JSON or `{ ok: false }`), a small dev/preview plugin in `vite.config.ts` that serves `api/*` from the same handlers locally (no Vercel CLI login needed), `src/lib/stats.ts` (typed client fetchers)
+- Assets needed: `GITHUB_TOKEN` env var from you (optional, read-only fine-grained token; local `.env.local` + Vercel; never `VITE_`-prefixed)
 - Depends on: 2.9
-- Done when: it returns data with and without the token; a network failure returns `null` (never throws into the page); there are no client-side calls to GitHub.
-- How to verify: `npm run dev`, then check a temporary dev log or `/styleguide` stats panel; disconnect the network and confirm the fallback; CHECK.
+- Done when: `/api/stats/github` returns data with and without the token; an upstream failure returns `{ ok: false }` with status 200 (the page never breaks); the token never appears in `dist/`.
+- How to verify: `npm run dev`, open http://localhost:5173/api/stats/github; `grep -r ghp_ dist` finds nothing after a build; CHECK.
 
-### Step 8.3: Codeforces stats (server)
+### Step 8.3: Codeforces stats function
 - Status: [ ] todo
 - Goal: Rating, max rating, rank and rating history (Two-Face's "swings") from the official API.
-- Builds: `src/lib/stats/codeforces.ts` (`user.info` + `user.rating`, cached hourly)
+- Builds: `api/stats/codeforces.ts` (`user.info` + `user.rating`, same caching and failure shape as 8.2)
 - Assets needed: none
-- Depends on: 2.9
-- Done when: handle `DarkKnight05` (from data) returns the current rating and a history array; failure returns `null`.
-- How to verify: `/styleguide` stats panel; CHECK.
+- Depends on: 8.2
+- Done when: handle `DarkKnight05` (read from data) returns the current rating and a history array; failure returns `{ ok: false }`.
+- How to verify: http://localhost:5173/api/stats/codeforces; CHECK.
 
-### Step 8.4: LeetCode stats (server)
+### Step 8.4: LeetCode stats function
 - Status: [ ] todo
 - Goal: Solved counts by difficulty and contest rating, fetched server-side from LeetCode's GraphQL endpoint (D3).
-- Builds: `src/lib/stats/leetcode.ts` (cached hourly; tolerant of schema changes, returning `null` on any surprise)
+- Builds: `api/stats/leetcode.ts` (same caching; tolerant of schema changes, returning `{ ok: false }` on any surprise)
 - Assets needed: none
-- Depends on: 2.9
-- Done when: handle `DarkKnight_05` returns easy/medium/hard solved counts; failure returns `null`.
-- How to verify: `/styleguide` stats panel; CHECK.
+- Depends on: 8.2
+- Done when: handle `DarkKnight_05` returns easy/medium/hard solved counts; failure returns `{ ok: false }`.
+- How to verify: http://localhost:5173/api/stats/leetcode; CHECK.
 
 ### Step 8.5: Rogues cards wired to live stats
 - Status: [ ] todo
 - Goal: The back of each poster shows live stats: a contribution mini-graph (Joker), solved puzzles (Riddler), a rating sparkline (Two-Face), and a profile link only (Penguin, LinkedIn has no public API).
-- Builds: `src/components/sections/RoguesGallery.tsx` (server component streaming stats in `<Suspense>` with skeleton backs), `src/components/ui/{ContributionGraph,Sparkline}.tsx` (inline SVG, no chart library)
+- Builds: `src/components/sections/RoguesGallery.tsx` (fetches `/api/stats/*` after hydration when the section nears the viewport; skeleton backs meanwhile), `src/components/ui/{ContributionGraph,Sparkline}.tsx` (inline SVG, no chart library)
 - Assets needed: none
-- Depends on: 8.2, 8.3, 8.4
-- Done when: the static shell prerenders and stats stream in; a failed source shows a "Signal lost" back with just the link; stats refresh at most hourly.
-- How to verify: `npm run build && npm start`, then the Rogues section; block `api.github.com` in DevTools to test the fallback; CHECK.
+- Depends on: 8.3, 8.4
+- Done when: the prerendered cards show handles and links without JS; stats load only when the section is near; a failed source shows a "Signal lost" back with just the link.
+- How to verify: `npm run build && npm run preview`, then the Rogues section; block `/api/stats/github` in DevTools to test the fallback; CHECK.
 
 ### Step 8.6: Poster tilt and flip polish
 - Status: [ ] todo
@@ -862,8 +869,8 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 ### Step 9.2: Contact form submission
 - Status: [ ] todo
 - Goal: Working submission through Formspree (D2) with good states.
-- Builds: `src/components/ui/ContactForm.tsx` (native POST to Formspree as the no-JS path; `fetch` enhancement with sending/success/error states, honeypot field, `aria-live` status), `NEXT_PUBLIC_FORMSPREE_ID` env var
-- Assets needed: Formspree form ID from you
+- Builds: `src/components/ui/ContactForm.tsx` (native POST to Formspree as the no-JS path; `fetch` enhancement with sending/success/error states, honeypot field, `aria-live` status); the Formspree endpoint lives in data as `profile.contactForm` (it is public in the HTML anyway, so no env var)
+- Assets needed: Formspree form ID from you (goes into `profile.contactForm`)
 - Depends on: 9.1
 - Done when: a test message arrives in your inbox; invalid input is blocked with clear messages; the error state offers the email address as a fallback.
 - How to verify: send a test message from `npm run dev`; submit empty and invalid fields; CHECK.
@@ -945,8 +952,8 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - Builds: fixes only (import narrowing, e.g. per-icon `simple-icons` imports and per-component drei imports)
 - Assets needed: none
 - Depends on: Phase 10
-- Done when: initial JS (without 3D) ≤ 150 KB gzip; each 3D section chunk ≤ 350 KB gzip including three; budgets recorded in PROGRESS.md. Uses Next's built-in analyzer if 16.5 ships one; otherwise I ask before adding `@next/bundle-analyzer`.
-- How to verify: `npm run build` route table plus the analyzer report.
+- Done when: initial JS (without 3D) ≤ 150 KB gzip; each 3D section chunk ≤ 350 KB gzip including three; budgets recorded in PROGRESS.md. Measured with `npx vite-bundle-visualizer` (run through npx, not added to `package.json`).
+- How to verify: `npm run build` chunk table plus `npx vite-bundle-visualizer`.
 
 ### Step 11.2: Model and texture compression pass
 - Status: [ ] todo
@@ -1005,11 +1012,11 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 ### Step 11.8: SEO and social tags
 - Status: [ ] todo
 - Goal: Search and link previews that show the real site.
-- Builds: `metadata` (title template, description, canonical, `metadataBase` from D11), `src/app/opengraph-image.tsx` (`next/og`, emblem + name), `src/app/sitemap.ts`, `src/app/robots.ts`, JSON-LD `Person` (from data)
-- Assets needed: OG image (generated in code)
+- Builds: `index.html` meta filled from data by the 0.5 plugin (description, canonical `https://rupam-mahato-portfolio.vercel.app/` per D11, Open Graph + Twitter tags, JSON-LD `Person`), `public/og.png` (1200×630, exported once from the styleguide canvas), `public/sitemap.xml`, `public/robots.txt`
+- Assets needed: OG image (made by us from the emblem and name)
 - Depends on: 11.7
-- Done when: `/opengraph-image`, `/sitemap.xml` and `/robots.txt` render; JSON-LD validates; `/styleguide` is excluded and 404s in production.
-- How to verify: open those URLs on `npm start`; paste the JSON-LD into validator.schema.org.
+- Done when: `/og.png`, `/sitemap.xml` and `/robots.txt` are served; all meta tags are present in the built `dist/index.html` (not injected by JS); JSON-LD validates; `styleguide.html` is not in `dist/`.
+- How to verify: `npm run build && npm run preview`, open those URLs; view source for the meta tags; paste the JSON-LD into validator.schema.org.
 
 ### Step 11.9: Lighthouse pass
 - Status: [ ] todo
@@ -1018,7 +1025,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - Assets needed: none
 - Depends on: 11.8
 - Done when: desktop Performance ≥ 80 (PLAN §5), Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 95; mobile Performance ≥ 70; scores recorded in PROGRESS.md.
-- How to verify: `npm run build && npm start`, then `npx lighthouse http://localhost:3000 --preset=desktop --view` and the mobile default.
+- How to verify: `npm run build && npm run preview`, then `npx lighthouse http://localhost:4173 --preset=desktop --view` and the mobile default.
 
 ---
 
@@ -1036,10 +1043,10 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 ### Step 12.2: Preview deployment
 - Status: [ ] todo
 - Goal: Push `dark-knight-v2` so Vercel builds a preview.
-- Builds: `git push -u origin dark-knight-v2`; env vars (`NEXT_PUBLIC_FORMSPREE_ID`, `GITHUB_TOKEN`) added to the Vercel project(s) for Preview and Production by you
+- Builds: `git push -u origin dark-knight-v2`; `GITHUB_TOKEN` env var added by you to the `rupam-mahato-portfolio` Vercel project for Preview and Production
 - Assets needed: none
 - Depends on: 12.1
-- Done when: the preview build succeeds on the Vercel project that serves your domain; the preview URL loads; live stats and the form work there.
+- Done when: the `rupam-mahato-portfolio` project builds the branch with the **Vite** preset (taken from `vercel.json`, so the project's Next.js setting for `main` is untouched); the preview URL loads; `/api/stats/*`, live stats and the form work there. (The second project, `rupam-portfolio`, will also build previews; that's harmless.)
 - How to verify: the Vercel dashboard deployment for `dark-knight-v2`; open the preview URL on desktop and phone.
 
 ### Step 12.3: Your review
@@ -1057,14 +1064,14 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - Builds: merge commit on `main`
 - Assets needed: none
 - Depends on: 12.3
-- Done when: `main` equals the approved preview commit; the Vercel production build succeeds.
+- Done when: `main` equals the approved preview commit; the Vercel production build succeeds as Vite with no dashboard change (the preset comes from `vercel.json`).
 - How to verify: the Vercel production deployment is green; `git log origin/main -1`.
 
-### Step 12.5: Verify the custom domain
+### Step 12.5: Verify production
 - Status: [ ] todo
 - Goal: Confirm the live domain serves v2 correctly, with a rollback ready.
 - Builds: none (checks only). Rollback is Vercel "Instant Rollback" to the previous production deployment, or redeploying tag `v1-old-portfolio`.
 - Assets needed: none
 - Depends on: 12.4
-- Done when: the custom domain loads v2 over HTTPS; OG preview renders in a link unfurl; the form delivers; stats load; Lighthouse on the live URL matches 11.9.
-- How to verify: open the domain in a private window; send a test message; check an OG debugger; run `npx lighthouse https://<domain> --preset=desktop`.
+- Done when: https://rupam-mahato-portfolio.vercel.app/ loads v2 over HTTPS; OG preview renders in a link unfurl; the form delivers; stats load; Lighthouse on the live URL matches 11.9.
+- How to verify: open https://rupam-mahato-portfolio.vercel.app/ in a private window; send a test message; check an OG debugger; run `npx lighthouse https://rupam-mahato-portfolio.vercel.app/ --preset=desktop`.
