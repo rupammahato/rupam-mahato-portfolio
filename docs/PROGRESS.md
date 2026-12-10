@@ -2,6 +2,15 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 0.1: Install dependencies
+- Runtime: three 0.187.0, @react-three/fiber 9.8.2, @react-three/drei 10.7.9, @react-three/postprocessing 3.2.2, postprocessing 6.39.6, gsap 3.15.1, lenis 1.3.30, zustand 5.1.0, react-icons 5.7.0, simple-icons 16.40.0. Dev: @types/three 0.187.0.
+- Peer ranges checked: R3F needs React < 19.4 (we have 19.3.1); postprocessing needs three < 0.188 (we have 0.187). **Don't bump three to 0.188 until postprocessing widens its range.**
+- Nothing imports them yet; the build output is byte-identical (same bundle hash). Lint and build pass.
+- Need from you: nothing.
+
+## 2026-12-11 · Palette and fonts decided
+- Colour scheme "Gotham Noir" (D14) with measured WCAG contrast; fonts Montserrat / Inter / JetBrains Mono (D10). Recorded in BUILD_PLAN.md, ASSETS.md and PLAN.md; applied in step 0.4.
+
 ## 2026-12-11 · Switched to Vite, decisions resolved
 - Replaced the Next.js scaffold with Vite 8 + React 19.3 + TypeScript 7 + Tailwind v4 (`@tailwindcss/vite`). Lint is oxlint (template default) because `typescript-eslint` doesn't support TS 7 yet (D13). Build and lint pass.
 - Added `vercel.json` (`"framework": "vite"`), so this branch builds as Vite on Vercel while `main` keeps its Next.js setting until the merge.

@@ -63,7 +63,7 @@ Use: about 90% `night`/`surface` with `text`/`muted`, `signal` as the one loud a
 ## Phase 0: Setup
 
 ### Step 0.1: Install dependencies
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Add the approved runtime libraries at versions compatible with React 19.3 and TypeScript 7.
 - Builds: `package.json`, `package-lock.json`. Runtime: `three`, `@react-three/fiber`, `@react-three/drei`, `@react-three/postprocessing`, `postprocessing`, `gsap`, `lenis`, `zustand`, `react-icons`, `simple-icons`. Dev: `@types/three`.
 - Assets needed: none
