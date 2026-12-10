@@ -119,7 +119,7 @@ Rules for every step that changes what's on screen:
 - How to verify: open http://localhost:5173/styleguide.html; check swatches, contrast labels and the three font samples; `npm run build`, then confirm `dist/` has no `styleguide.html`; CHECK.
 
 ### Step 0.5: Base layout
-- Status: [ ] todo
+- Status: [x] done
 - Goal: The site shell: root layout, metadata from data, skip link, and empty landmark sections in PLAN.md §3 order.
 - Builds: `index.html` (`lang`, dark `color-scheme`, `theme-color` night, viewport with `viewport-fit=cover`, `%PLACEHOLDERS%` for title/description), safe-area padding on the page shell, a small `transformIndexHtml` plugin in `vite.config.ts` that fills them from `profile` (so metadata comes from data), `src/App.tsx` (skip link + sections `#hero #about #experience #projects #skills #trophies #rogues #contact` rendering headings from `ui`), `src/components/sections/SectionShell.tsx`.
 - Assets needed: fonts (0.4)
@@ -545,7 +545,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - Builds: `src/entry-server.tsx` (`renderToString(<App />)` from `react-dom/server`), `scripts/prerender.ts` (injects the HTML into `dist/index.html`), `src/main.tsx` switched to `hydrateRoot`; `build` script becomes `tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.ts`. No new dependencies (this is Vite's documented SSR/prerender pattern).
 - Assets needed: none
 - Depends on: 2.2–2.10a
-- Done when: `dist/index.html` contains every section's text; hydration produces no mismatch warnings in the console; `dist-ssr/` is git-ignored and not deployed.
+- Done when: `dist/index.html` contains every section's text; hydration produces no mismatch warnings in the console; `dist-ssr/` is git-ignored and not deployed; opening a deep link such as `/#projects` lands on that section (it can't before this step, because the content renders after the browser tries the jump).
 - How to verify: `npm run build`, then `grep -c "<section" dist/index.html` prints 8; `npm run preview` with JavaScript disabled shows all content; CHECK.
 
 ### Step 2.12: DOM version audit

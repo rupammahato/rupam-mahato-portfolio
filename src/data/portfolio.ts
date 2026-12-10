@@ -48,6 +48,8 @@ export const about = {
 // ---------- UI copy ----------
 // DRAFT: section titles and shared labels. Later steps add their own keys here, also marked DRAFT.
 export const ui = {
+  // Browser tab and search-result title (keep under ~60 chars). The description is profile.oneLiner.
+  meta: { title: "Rupam Mahato | Full Stack & AI Engineer, Aspiring PM" },
   skipLink: "Skip to content",
   sections: {
     hero: { title: "Gotham Rooftop", kicker: "Home" },

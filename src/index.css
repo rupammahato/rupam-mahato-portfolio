@@ -94,6 +94,12 @@
   }
 }
 
+/* Horizontal page padding that also clears phone notches / rounded corners (viewport-fit=cover). */
+@utility px-safe {
+  padding-left: max(var(--spacing-gutter), env(safe-area-inset-left));
+  padding-right: max(var(--spacing-gutter), env(safe-area-inset-right));
+}
+
 /* ---------- Base ---------- */
 @layer base {
   html {

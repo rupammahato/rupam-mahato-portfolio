@@ -2,6 +2,15 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 0.5: Base layout
+- `index.html`: `viewport-fit=cover` (notches), dark `color-scheme` and `theme-color`, and `%SITE_TITLE%` / `%SITE_DESCRIPTION%`, filled at dev and build time by a small `site-meta` plugin in `vite.config.ts` from `ui.meta.title` and `profile.oneLiner` (HTML-escaped).
+- New DRAFT in data: `ui.meta.title` = "Rupam Mahato | Full Stack & AI Engineer, Aspiring PM" (all 4 roles would be too long for a search result).
+- `App.tsx`: skip link (first Tab stop) → `<main id="main">`; full-height hero (`min-h-svh`) with the single `<h1>` (your name); 7 sections via the new `SectionShell` (kicker + `<h2>`), in PLAN.md §3 order from `ui.sections`. `px-safe` utility keeps content clear of phone notches.
+- Verified: 8 `<section>`s, 1 `<h1>`, 7 `<h2>`, skip link first; screenshots at 360×740 (name wraps cleanly), 390×844 and 768×1024.
+- Known until step 2.11: opening a `/#section` link directly doesn't jump there yet (content renders after the browser tries). Prerendering fixes it; added to 2.11's done-when.
+- Lint, typecheck and build pass.
+- Need from you: approve or edit `ui.meta.title`.
+
 ## 2026-12-11 · Plan update: phones and tablets (D15)
 - You asked whether phones and tablets were considered. They partly were (DOM-first sections, hero video on phones, fluid type, touch flip, mobile Lighthouse target), but there were gaps. Added to BUILD_PLAN.md:
   - **Device classes** (new section after the palette): phone → fast DOM version + hero video, no 3D downloaded; tablet → 3D at medium quality with tap instead of hover; laptop/desktop → everything. Detected at runtime and re-checked on rotation (step 3.1).
