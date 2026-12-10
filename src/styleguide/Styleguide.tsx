@@ -1,0 +1,163 @@
+// Dev-only token and asset gallery (see main.tsx). Later steps add panels here.
+import type { ReactNode } from 'react'
+
+// Class names are written out in full so Tailwind generates them.
+const backgrounds = [
+  { name: 'night', cls: 'bg-night' },
+  { name: 'surface', cls: 'bg-surface' },
+  { name: 'raised', cls: 'bg-raised' },
+]
+const foregrounds = [
+  { name: 'text', cls: 'text-text', min: 4.5 },
+  { name: 'muted', cls: 'text-muted', min: 4.5 },
+  { name: 'signal', cls: 'text-signal', min: 4.5 },
+  { name: 'sodium', cls: 'text-sodium', min: 4.5 },
+  { name: 'fog', cls: 'text-fog', min: 4.5 },
+  { name: 'evidence', cls: 'text-evidence', min: 4.5 },
+  { name: 'control', cls: 'text-control', min: 3 },
+  { name: 'line', cls: 'text-line', min: 0 },
+]
+
+const token = (name: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(`--color-${name}`).trim()
+
+// WCAG 2.x relative luminance and contrast ratio for #rrggbb.
+const luminance = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const v = parseInt(hex.slice(i, i + 2), 16) / 255
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+const contrast = (a: string, b: string) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+  return (hi + 0.05) / (lo + 0.05)
+}
+
+function Panel({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="space-y-4 border-t border-line py-10">
+      <h2 className="text-kicker font-mono uppercase text-muted">{title}</h2>
+      {children}
+    </section>
+  )
+}
+
+function Palette() {
+  return (
+    <Panel title="Palette: Gotham Noir">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+        {[...backgrounds, ...foregrounds].map(({ name }) => (
+          <div key={name} className="rounded-card border border-line bg-surface p-2">
+            <div className="h-14 rounded-control border border-line" style={{ background: token(name) }} />
+            <p className="mt-2 text-sm">{name}</p>
+            <p className="font-mono text-xs text-muted">{token(name)}</p>
+          </div>
+        ))}
+      </div>
+      <div className="grid gap-3 md:grid-cols-3">
+        {backgrounds.map((bg) => (
+          <div key={bg.name} className={`${bg.cls} rounded-card border border-line p-4`}>
+            <p className="mb-3 font-mono text-xs text-muted">on {bg.name}</p>
+            <ul className="space-y-1">
+              {foregrounds.map((fg) => {
+                const ratio = contrast(token(fg.name), token(bg.name))
+                const pass = fg.min === 0 || ratio >= fg.min
+                return (
+                  <li key={fg.name} className="flex items-baseline justify-between gap-4">
+                    <span className={fg.cls}>{fg.name} sample text</span>
+                    <span className={`font-mono text-xs ${pass ? 'text-muted' : 'text-evidence'}`}>
+                      {ratio.toFixed(2)}
+                      {fg.min ? ` / ${fg.min}` : ' deco'}
+                      {pass ? '' : ' FAIL'}
+                    </span>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="flex flex-wrap gap-3">
+        <span className="rounded-control bg-signal px-4 py-2 font-semibold text-night">night on signal</span>
+        <span className="rounded-control border border-control px-4 py-2 text-muted">control border</span>
+        <a href="#palette">fog link</a>
+      </div>
+    </Panel>
+  )
+}
+
+function Typography() {
+  return (
+    <Panel title="Type">
+      <p className="text-kicker font-mono uppercase text-signal">Kicker / Projects</p>
+      <p className="font-display text-display">Rupam Mahato</p>
+      <p className="font-display text-title">The Batcomputer</p>
+      {(['text-xl', 'text-lg', 'text-base', 'text-sm'] as const).map((size) => (
+        <p key={size} className={`${size} max-w-prose`}>
+          <span className="font-mono text-xs text-muted">{size} · Inter </span>
+          Built a UK payroll bureau SLA engine from scratch: task state machine, working-day-aware nightly scan.
+        </p>
+      ))}
+      <p className="font-mono text-sm text-sodium">JetBrains Mono · 1.6ms latency · 19.66% keys remapped · 0123456789</p>
+      <div className="grid gap-2 sm:grid-cols-3">
+        {[
+          { label: 'Montserrat', cls: 'font-display' },
+          { label: 'Inter', cls: 'font-sans' },
+          { label: 'JetBrains Mono', cls: 'font-mono' },
+        ].map(({ label, cls }) => (
+          <div key={label} className={`${cls} rounded-card bg-surface p-4`}>
+            <p className="font-normal">{label} 400</p>
+            <p className="font-semibold">{label} 600</p>
+            <p className="font-extrabold">{label} 800</p>
+          </div>
+        ))}
+      </div>
+    </Panel>
+  )
+}
+
+function SpaceAndShape() {
+  return (
+    <Panel title="Spacing, radius, shadow, motion">
+      <div className="flex flex-wrap items-end gap-4">
+        {[1, 2, 4, 6, 8, 12, 16].map((n) => (
+          <div key={n} className="text-center">
+            <div className="bg-fog" style={{ width: `calc(var(--spacing) * ${n})`, height: `calc(var(--spacing) * ${n})` }} />
+            <p className="mt-1 font-mono text-xs text-muted">{n * 4}px</p>
+          </div>
+        ))}
+        <div className="text-center">
+          <div className="h-4 bg-sodium" style={{ width: 'var(--spacing-section)' }} />
+          <p className="mt-1 font-mono text-xs text-muted">section</p>
+        </div>
+        <div className="text-center">
+          <div className="h-4 bg-sodium" style={{ width: 'var(--spacing-gutter)' }} />
+          <p className="mt-1 font-mono text-xs text-muted">gutter</p>
+        </div>
+      </div>
+      <div className="flex flex-wrap gap-6">
+        <div className="rounded-card bg-surface p-6 shadow-card">card · radius-card · shadow-card</div>
+        <div className="rounded-control bg-raised p-6 shadow-signal">control · shadow-signal</div>
+        <button
+          type="button"
+          className="rounded-control bg-raised px-6 py-3 transition-transform duration-(--duration-base) ease-noir hover:-translate-y-1 hover:bg-signal hover:text-night"
+        >
+          Hover: ease-noir, duration-base
+        </button>
+      </div>
+    </Panel>
+  )
+}
+
+export default function Styleguide() {
+  return (
+    <main className="mx-auto max-w-content px-gutter py-12" id="palette">
+      <h1 className="text-title">Styleguide</h1>
+      <p className="text-muted">Dev only. Tokens live in src/index.css.</p>
+      <Palette />
+      <Typography />
+      <SpaceAndShape />
+    </main>
+  )
+}

@@ -7,9 +7,9 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 
 | Name | Used in | Source | License | File path | Size budget | Status |
 |---|---|---|---|---|---|---|
-| Montserrat (headings) | headings, hero name | Google Fonts, variable woff2 self-hosted | OFL 1.1 | `public/fonts/` + `@font-face` in `src/index.css` | ≤ 45 KB (latin, variable) | todo (0.4) |
-| Inter (body/UI) | all body and UI text | Google Fonts, variable woff2 self-hosted | OFL 1.1 | `public/fonts/` | ≤ 50 KB (latin, variable) | todo (0.4) |
-| JetBrains Mono (mono) | stats, Batcomputer, dossier labels, loader | Google Fonts, variable woff2 self-hosted | OFL 1.1 | `public/fonts/` | ≤ 40 KB (latin, variable) | todo (0.4) |
+| Montserrat (headings) | headings, hero name | Google Fonts, variable woff2 self-hosted | OFL 1.1 | `public/fonts/` + `@font-face` in `src/index.css` | ≤ 45 KB (latin, variable) · actual 37.9 KB | done (0.4) |
+| Inter (body/UI) | all body and UI text | Google Fonts, variable woff2 self-hosted | OFL 1.1 | `public/fonts/` | ≤ 50 KB (latin, variable) · actual 48.4 KB | done (0.4) |
+| JetBrains Mono (mono) | stats, Batcomputer, dossier labels, loader | Google Fonts, variable woff2 self-hosted | OFL 1.1 | `public/fonts/` | ≤ 45 KB (latin, variable; raised from 40, not preloaded) · actual 40.4 KB | done (0.4) |
 
 ## Brand and emblem
 

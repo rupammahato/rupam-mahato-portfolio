@@ -9,7 +9,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `index.html` + meta plugin (`vite.config.ts`) | DOM | n/a | `profile` (title, description, OG, JSON-LD) | 0.5, 11.8 | todo |
 | `App` (`src/App.tsx`) | DOM | none | `ui` (section titles) | 0.5 | todo |
 | `entry-server` + prerender script | DOM (build time) | n/a | renders `App` | 2.11 | todo |
-| `Styleguide` (`styleguide.html`, dev only, never built) | DOM | none | everything (preview) | 0.4 | todo |
+| `Styleguide` (`styleguide.html` → `src/styleguide/Styleguide.tsx`, dev only, never built) | DOM | none | tokens now; assets and primitives as they land | 0.4 | done (grows each step) |
 | `SectionShell` | DOM | `id`, `title`, `children` | `ui` | 0.5 | todo |
 | `TechIcon` | UI | `slug`, `name`, `size?` | icon registry (`src/lib/icons.ts`, `glyphs.ts`) | 1.1 | todo |
 | `ScreenPlaceholder` | UI | `title` | `projects[].title` | 1.19 | todo |

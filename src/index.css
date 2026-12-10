@@ -1,1 +1,126 @@
 @import "tailwindcss";
+
+/* ---------- Fonts (OFL, self-hosted, latin subset, variable weight) ---------- */
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/montserrat-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Design tokens: "Gotham Noir" (BUILD_PLAN.md, D14) ---------- */
+@theme {
+  /* Only our palette exists: no stray Tailwind default colors. */
+  --color-*: initial;
+  --color-night: #0a0c10;
+  --color-surface: #12161d;
+  --color-raised: #1a1f28;
+  --color-line: #2a313c;
+  --color-control: #677180;
+  --color-text: #e8eaed;
+  --color-muted: #9aa3af;
+  --color-signal: #f5c518;
+  --color-sodium: #ffb347;
+  --color-fog: #7fa7c9;
+  --color-evidence: #ef5b5f;
+
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* Fluid type for headings; body sizes use Tailwind's default scale (text-sm … text-xl). */
+  --text-display: clamp(2.5rem, 1.6rem + 4.5vw, 5.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 800;
+  --text-title: clamp(1.875rem, 1.4rem + 2.2vw, 3rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.01em;
+  --text-title--font-weight: 700;
+  --text-kicker: 0.75rem;
+  --text-kicker--line-height: 1rem;
+  --text-kicker--letter-spacing: 0.2em;
+
+  /* Spacing: Tailwind's 4px scale, plus section rhythm and content width. */
+  --spacing-section: clamp(4rem, 2.5rem + 6vw, 8rem);
+  --spacing-gutter: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);
+  --container-content: 72rem;
+
+  --radius-card: 0.5rem;
+  --radius-control: 0.375rem;
+
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 12px 32px rgb(0 0 0 / 0.45);
+  --shadow-signal: 0 0 0 1px rgb(245 197 24 / 0.4), 0 0 28px rgb(245 197 24 / 0.3);
+
+  --ease-noir: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-noir-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Motion durations and stacking layers (plain vars: use as duration-(--duration-base), z-(--z-overlay)). */
+:root {
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
+
+  --z-canvas: 0;
+  --z-content: 10;
+  --z-overlay: 40;
+  --z-loader: 50;
+  --z-cursor: 60;
+
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    background-color: var(--color-night);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    color: var(--color-fog);
+    text-decoration-line: underline;
+    text-underline-offset: 0.2em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background-color: var(--color-signal);
+    color: var(--color-night);
+  }
+}

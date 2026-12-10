@@ -2,6 +2,14 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 0.4: Design tokens (noir theme)
+- `src/index.css`: Tailwind v4 `@theme` with the Gotham Noir palette (Tailwind's default colours removed, so only our 11 exist), the three font families, fluid `text-display` / `text-title` / `text-kicker`, `section` and `gutter` spacing, `max-w-content`, card/control radius, card/signal shadows, `ease-noir` easings; plain vars for durations (zeroed under reduced motion) and z-layers; base styles (dark colour-scheme, underlined fog links, Signal-yellow focus ring and selection).
+- Fonts self-hosted in `public/fonts/` with their OFL licences: Montserrat 37.9 KB, Inter 48.4 KB (both preloaded), JetBrains Mono 40.4 KB (not preloaded; budget raised 40 → 45 KB).
+- Dev-only styleguide: `npm run dev`, then http://localhost:5173/styleguide.html. It shows swatches, live WCAG contrast per background (no FAIL), the type scale, weights, spacing, radius, shadow and motion. Confirmed not in `dist/`; I checked it with a headless Chrome screenshot.
+- Known, minor: production CSS also includes the styleguide's utility classes (well under 1 KB gzip) because Tailwind scans the whole project. Revisit in the 11.1 bundle audit.
+- Lint, typecheck and build pass.
+- Need from you: open the styleguide and tell me if you want any colour or font adjusted.
+
 ## 2026-12-11 · Step 0.3: Data file and TODO helper
 - `git mv portfolio-data.ts src/data/portfolio.ts` (history kept). Added types `Trophy`, `Profile`, `Counter`.
 - New fields: `profile.contactForm: "TODO"` (Formspree endpoint). `profile.resumes.*` set to `"TODO"` (the old PDF paths pointed at files that don't exist; you'll send links).

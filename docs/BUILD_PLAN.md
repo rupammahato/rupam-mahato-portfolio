@@ -90,9 +90,9 @@ Use: about 90% `night`/`surface` with `text`/`muted`, `signal` as the one loud a
 - How to verify: `node scripts/list-todos.ts` prints the TODO list; `npx tsc --noEmit`; CHECK.
 
 ### Step 0.4: Design tokens (noir theme)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Define colors, type, spacing, radii, shadows, motion and z-layers once, as Tailwind v4 `@theme` tokens.
-- Builds: `src/index.css` (`@theme` block + `@font-face` rules, `font-display: swap`, preload of the display font in `index.html`); `public/fonts/*.woff2` (latin subset); `styleguide.html` + `src/styleguide/main.tsx` (dev-only token/asset gallery: Vite serves it in dev, and it is not a build input so it never ships).
+- Builds: `src/index.css` (`@theme` block + `@font-face` rules, `font-display: swap`, preload of the display font in `index.html`); `public/fonts/*.woff2` (latin subset); `styleguide.html` + `src/styleguide/{main,Styleguide}.tsx` (dev-only token/asset gallery: Vite serves it in dev, and it is not a build input so it never ships).
 - Assets needed: fonts Montserrat, Inter, JetBrains Mono (Google Fonts, OFL; variable woff2, latin subset, downloaded once and committed with their `OFL.txt`)
 - Depends on: 0.2
 - Done when: the Gotham Noir palette tokens (above) exist exactly as listed, with contrast ratios shown on the styleguide; a type scale, spacing scale and motion durations/easings exist; the styleguide renders all of them.
