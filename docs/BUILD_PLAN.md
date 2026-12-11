@@ -632,7 +632,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: hero on desktop; CHECK.
 
 ### Step 3.8: Selective bloom and post-FX
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Glow only on windows, signal and beam, plus vignette and film grain.
 - Builds: `src/components/canvas/GothamHero/PostFX.tsx` (`@react-three/postprocessing` `EffectComposer`, `Selection`/`Select` bloom, `Vignette`, `Noise`); disabled on the `low` tier
 - Assets needed: none

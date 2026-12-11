@@ -5,6 +5,7 @@ import { useUI } from '../../../store/useUI.ts'
 import BatSignal from './BatSignal.tsx'
 import City from './City.tsx'
 import CloudDeck from './CloudDeck.tsx'
+import PostFX from './PostFX.tsx'
 import Rain from './Rain.tsx'
 import Searchlights from './Searchlights.tsx'
 import Sky, { FOG } from './Sky.tsx'
@@ -40,6 +41,7 @@ export default function HeroCanvas() {
         <planeGeometry args={[4000, 2000]} />
         <meshBasicMaterial color="#06080b" />
       </mesh>
+      <PostFX />
       {debug && <Stats />}
     </Canvas>
   )

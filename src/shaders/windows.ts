@@ -68,7 +68,7 @@ const fragment = /* glsl */ `
       float window = frame.x * frame.y * inFacade;
 
       vec3 tint = mix(uWarm, uCool, step(0.72, h2));
-      float bright = 0.55 + 1.1 * h3 * h3;
+      float bright = 0.7 + 2.2 * h3 * h3 * h3; // a few windows go well past 1.0 and bloom
       // About 3% of lit windows flicker: a fluorescent tube that drops out now and then.
       float flick = h3 > 0.97 ? step(0.25, hash(vec3(floor(uTime * (4.0 + 6.0 * h2)), id.xy))) : 1.0;
       vec3 glow = tint * bright * flick;

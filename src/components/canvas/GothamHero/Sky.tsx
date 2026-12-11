@@ -6,7 +6,7 @@ export const FOG = '#151a22'
 
 const uniforms = {
   uHorizon: { value: new Color(FOG) },
-  uGlow: { value: new Color('#221d1a') }, // sodium light pollution just above the skyline
+  uGlow: { value: new Color('#2e251d') }, // sodium light pollution just above the skyline
   uZenith: { value: new Color('#06080c') },
 }
 

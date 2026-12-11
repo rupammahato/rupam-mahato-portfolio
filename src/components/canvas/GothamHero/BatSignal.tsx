@@ -15,6 +15,7 @@ export const AIM = new Vector3(40, 146, -330) // centre of the projected emblem,
 const LENGTH = LAMP.distanceTo(AIM) + 40
 const ANGLE = 0.12 // half-angle: an emblem about 80 m across on the clouds
 const BEAM = '#fff1cc'
+const LENS = [5, 4.6, 3.8] as const // linear HDR, well above 1.0, so the lens blooms
 
 function Lamp() {
   // lookAt turns local +Z toward the aim; the inner group turns the cylinder's axis (local +Y) onto +Z.
@@ -34,7 +35,7 @@ function Lamp() {
       {/* lens: brighter than 1.0 so it blooms (3.8) */}
       <mesh position-y={0.74} rotation-x={-Math.PI / 2}>
         <circleGeometry args={[0.92, 32]} />
-        <meshBasicMaterial color={BEAM} toneMapped={false} fog={false} />
+        <meshBasicMaterial color={LENS} toneMapped={false} fog={false} />
       </mesh>
       </group>
     </group>
@@ -79,7 +80,7 @@ export default function BatSignal() {
         attenuation={LENGTH * 0.8}
         radiusTop={0.9}
         radiusBottom={Math.tan(ANGLE) * LENGTH}
-        opacity={0.5}
+        opacity={0.2}
       />
     </>
   )

@@ -2,6 +2,22 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 3.8: Selective bloom and post-FX
+- `src/components/canvas/GothamHero/PostFX.tsx`: `EffectComposer` in half float, MSAA ×4 on high and off on medium. The chain:
+  - `Bloom` (mipmap blur, luminance threshold 1.0, intensity 0.9);
+  - `ToneMapping` (ACES filmic), moved here because the composer turns the renderer's own tone mapping off;
+  - `Vignette` (offset 0.3, darkness 0.65);
+  - faint `Noise` grain (screen blend, 35%).
+- **Selective by brightness, not by `Selection`/`Select`:** only materials brighter than 1.0 in linear HDR bloom. Those are:
+  - lit windows (brightness now 0.7 + 2.2·h³, so a few per block go well past 1.0);
+  - the signal lens (#5, 4.6, 3.8 linear);
+  - the brightest part of the emblem on the clouds.
+  - Everything else (facades, sky, rain, searchlights, the beam) stays under 1.0 and never blooms. The result is the same as `Select` without its extra render passes. Recorded as a deviation from the plan's wording.
+- With tone mapping now at the end of the chain, the additive beam built up in HDR and flooded the frame, so its opacity went from 0.5 to 0.2. The horizon glow is a little warmer (#2E251D) so it survives the ACES curve.
+- The low tier renders no composer: with `?quality=low` the renderer's tone mapping is back on ACES (4), against off (0) on high.
+- Checked by screenshot at 1280×720: bright windows and the signal glow, and buildings and sky don't. The grain is barely visible.
+- Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 3.7: Distant searchlights
 - `src/components/canvas/GothamHero/Searchlights.tsx`: three open cones, 520 m long, standing 720–980 m out in the city. They are not lights: no shadows, no lighting cost.
   - One shared additive `ShaderMaterial`: brightest through the middle of each cone and soft at its edges (view-facing term), fading along its length. Cool white at 3.5% strength.
