@@ -2,6 +2,15 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.20: Figure placeholder (primitive)
+- `src/components/canvas/GothamHero/FigurePlaceholder.tsx`: the crouched caped figure from primitives. It has an extruded front silhouette (hunched shoulders rising above the neck, a cape flaring to a pointed hem, 0.55 m deep), a low-poly head set low and slightly forward, and two cowl ears. 184 triangles (budget 500). Flat near-black `meshStandardMaterial`, `userData.placeholder = true`, and a red "PLACEHOLDER" tag (drei `<Html>`) only when `import.meta.env.DEV`. It takes normal group props (`position`, `rotation`, `ref`) so 3.x can place it on the ledge.
+- `/styleguide.html`: new "3D placeholders" panel. A small R3F canvas shows the figure on a ledge against a lit sky colour and counts its triangles live. This is the first 3D canvas in the project; 1.21 adds the Batmobile placeholder to it.
+- Revised after the first render: it read as standing, so the shoulders now rise above the neck and the head sits lower and forward. That reads as a crouch.
+- Checked by screenshot with SwiftShader WebGL in headless Chrome (my own dev server on 5199, stopped afterwards). The site bundle is unchanged until 3.x uses it.
+- ASSETS.md lists it as "placeholder done → awaiting user asset (1.24)".
+- Lint, typecheck and build pass.
+- Need from you: nothing now. The real figure model (licensed GLB) is step 1.24.
+
 ## 2026-12-11 · Step 1.19: Project screen placeholder texture (procedural)
 - `src/lib/textures/screenPlaceholder.ts`: `screenPlaceholderTexture({ id, title })` draws a 1024×640 (16:10) canvas texture, cached per project. It has a `surface` background with scanlines, a red dot and "NO SIGNAL" top left, the project title in Montserrat 800 (wrapped and centred), a tilted signal-yellow "CLASSIFIED" stamp, and the project id bottom left. It redraws once the webfonts are ready, so the first frame may use a fallback font. The layout numbers live in the exported `screenLayout`.
 - `src/components/ui/ScreenPlaceholder.tsx`: the DOM twin for Phase 2, built from the same `screenLayout` numbers in container-query units so it scales like the texture. Screen readers hear "<title>: Not yet available".

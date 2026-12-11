@@ -314,7 +314,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: `/styleguide.html` screen placeholders; CHECK.
 
 ### Step 1.20: Figure placeholder (primitive)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: A clearly labeled stand-in for the caped figure on the ledge until you supply a licensed GLB.
 - Builds: `src/components/canvas/GothamHero/FigurePlaceholder.tsx` (extruded cowl/cape silhouette from primitives, flat dark material, `userData.placeholder = true`, small "PLACEHOLDER" tag visible in dev only).
 - Assets needed: none (primitive); real model awaiting user (1.24)
