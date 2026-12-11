@@ -650,7 +650,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: hero on desktop; CHECK.
 
 ### Step 3.10: Lightning
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Random lightning flashes that light the clouds and city, with a hook for thunder.
 - Builds: `src/components/canvas/GothamHero/Lightning.tsx` (random interval 8–20 s, ambient/hemisphere intensity spike, cloud emissive flash; emits a `lightning` event for 10.4)
 - Assets needed: none

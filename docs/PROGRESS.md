@@ -2,6 +2,21 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 3.10: Lightning
+- `src/components/canvas/GothamHero/Lightning.tsx`: a strike every 8–20 s (the first 3–8 s after load).
+  - Each strike is a double flicker: strike, dip, re-strike, decay, over 0.6 s.
+  - It drives a cold hemisphere light (peak 7) that lights the clouds, rooftop and figure, plus a shared `flash` uniform (`flash.ts`) in the window and sky shaders.
+  - Strength falls with a random distance. Each strike dispatches `lightning` on `window` with `{ distance }` for the thunder (10.4).
+  - Off under reduced motion. Dev builds expose `window.__lightning()` to trigger one.
+- Flash safety: two pulses 0.2 s apart, then at least 8 s of nothing, so never more than 2 flashes in any second (WCAG 2.3.1 allows 3).
+- Look: the sky and clouds flash cold and the city silhouettes against them. Windows keep their glow and walls barely change.
+  - The first try lit the facades grey, which read as staged. At these dark levels even +0.04 linear is a visible jump, so walls now get 1.2% and roofs 15%.
+- Checks:
+  - a triggered strike dispatched 1 `lightning` event;
+  - a frame trace caught the envelope (0.8 → 0.3);
+  - a screenshot with the flash held at peak shows lit clouds and sky with the skyline and figure in silhouette.
+- Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 3.9: Rooftop, ledge and figure placeholder
 - `src/components/canvas/GothamHero/Rooftop.tsx`, all primitives and near-black so it reads as silhouette:
   - the roof we stand on: eye 2 m above it, wet (low roughness, slightly metallic);

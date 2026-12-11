@@ -5,6 +5,7 @@ import { useUI } from '../../../store/useUI.ts'
 import BatSignal from './BatSignal.tsx'
 import City from './City.tsx'
 import CloudDeck from './CloudDeck.tsx'
+import Lightning from './Lightning.tsx'
 import PostFX from './PostFX.tsx'
 import Rain from './Rain.tsx'
 import Rooftop from './Rooftop.tsx'
@@ -32,6 +33,7 @@ export default function HeroCanvas() {
       <color attach="background" args={[FOG]} />
       <fogExp2 attach="fog" args={[FOG, 0.0021]} />
       <Sky />
+      <Lightning />
       <CloudDeck />
       <Rain />
       <Searchlights />

@@ -1,4 +1,5 @@
 import { Color, ShaderMaterial, UniformsLib, UniformsUtils } from 'three'
+import { flash } from '../components/canvas/GothamHero/flash.ts'
 
 // Facade shader for the City InstancedMesh (3.3). Every building face gets a grid of windows (one per 3 m bay and
 // 3.6 m floor) from its world position, so sizes are true to scale whatever the box size. Whether a window is lit,
@@ -31,6 +32,7 @@ const fragment = /* glsl */ `
   uniform vec3 uWarm;
   uniform vec3 uCool;
   uniform float uLit;
+  uniform float uFlash;
   varying vec3 vWorld;
   varying vec3 vNormal;
   varying float vSeed;
@@ -48,6 +50,8 @@ const fragment = /* glsl */ `
     float dist = length(vWorld - cameraPosition);
     // Facade base: near-night, a little lighter toward the top (sky glow), varied per building.
     vec3 color = uFacade * (0.7 + 0.6 * vSeed) * (0.75 + 0.35 * clamp(vWorld.y / 200.0, 0.0, 1.0));
+    // Lightning: roofs (facing the sky) catch it; walls facing us barely do, so the city silhouettes against the sky.
+    color += vec3(0.55, 0.62, 0.8) * uFlash * (0.012 + 0.15 * max(n.y, 0.0));
 
     if (abs(n.y) < 0.5) {
       float face = n.x > 0.5 ? 1.0 : n.x < -0.5 ? 2.0 : n.z > 0.5 ? 3.0 : 4.0;
@@ -89,7 +93,7 @@ const fragment = /* glsl */ `
 `
 
 export function windowsMaterial() {
-  return new ShaderMaterial({
+  const m = new ShaderMaterial({
     vertexShader: vertex,
     fragmentShader: fragment,
     fog: true,
@@ -104,4 +108,6 @@ export function windowsMaterial() {
       },
     ]),
   })
+  m.uniforms.uFlash = flash // shared object (UniformsUtils.merge would clone it)
+  return m
 }
