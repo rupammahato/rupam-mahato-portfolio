@@ -38,7 +38,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `Hero` | DOM | none | `profile`, `useUI.reducedMotion` | 2.2, 3.12 | done |
 | `WayneFile` | DOM | none | `profile`, `education`, `coursework`, `about`, `counters`, `profiles` | 2.3, 8.1 | done (DOM) |
 | `CaseFileCard` | DOM | `caseFile`, `variant?` | `experience[]` | 2.4 | done |
-| `CaseFiles` (evidence board) | DOM | none | `experience` | 2.5, 5.5 | done (DOM) |
+| `CaseFiles` (evidence board) | DOM | none | `experience` | 2.5, 5.5 | done (road on capable devices, evidence board otherwise) |
 | `ProjectCard` (+ exported `ProjectDetails`: `project`, `id`, `headingRef?`) | DOM | `project` | `projects[]` | 2.6, 4.5 | done |
 | `Projects` | DOM | none | `projects`, `ui.projects.open/back`, `useUI` | 2.6, 4.4, 4.6 | done (3D Batcomputer on capable devices, cards otherwise) |
 | `ProjectPanel` | DOM | `project`, `onClose`, `headingRef` | `projects[]`, `ui.projects.back` | 4.5 | done |

@@ -2,6 +2,19 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 5.5: Experience fallback switch
+- **The switch** (`CaseFiles`: `RoadDrive` on capable devices, `EvidenceBoard` otherwise, and the board in the prerender) was built in 5.3 to avoid duplicate card ids. This step verifies it.
+- Checks: prod preview, headless Chrome on the real GPU, scrolling the whole page in 600 px steps while recording every network request.
+
+  | Mode | WebGL | Experience | `RoadCanvas` chunk | Any 3D chunk |
+  |---|---|---|---|---|
+  | Desktop 1440×900 (control) | yes | road track, 1 canvas, 4 cards in the overlay | downloaded | hero, road, cave |
+  | Phone 390×844, touch, coarse pointer | yes | board, 4 cards, 4 pins | **none** | none |
+  | Reduced motion (desktop size) | yes | board, 4 cards, 4 pins | **none** | none |
+  | `--disable-3d-apis` | no | board, 4 cards, 4 pins | **none** | none |
+- No errors in any mode.
+- **Phase 5 complete.**
+
 ## 2026-12-12 · Step 5.4: Zyke "Wayne Enterprises R&D" checkpoint
 - **3D:** `Checkpoints` gives any `type: "founding"` entry the R&D gate. It's 1.3× taller with a signal-yellow strip; the others are evidence red, coloured per instance, so it's still two draw calls.
   - The road shader paints a hard-edged band of cold white floodlight across road and sidewalks under each founding gate. It reads up to four positions from a shared `roadFounding` uniform; a `ponytail:` note says to use a data texture if there are ever more.

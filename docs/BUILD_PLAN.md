@@ -775,7 +775,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: scroll to the Zyke checkpoint; CHECK.
 
 ### Step 5.5: Experience fallback switch
-- Status: [ ] todo
+- Status: [x] done (switch built in 5.3; verified here)
 - Goal: Desktop with WebGL gets the road; everyone else gets the evidence board.
 - Builds: capability switch in `src/components/sections/CaseFiles.tsx`
 - Assets needed: none
