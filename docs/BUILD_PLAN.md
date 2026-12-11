@@ -235,7 +235,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: as the glyph spec above.
 
 ### Step 1.12: Glyph: bcrypt
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Original glyph for bcrypt (padlock with a hash `#` on the body).
 - Builds: `bcrypt` entry in `src/lib/glyphs.ts`
 - Assets needed: none (original)

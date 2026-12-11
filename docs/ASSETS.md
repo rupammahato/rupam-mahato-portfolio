@@ -35,7 +35,7 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 | Glyph: Requirements Traceability | Skills | original (two linked columns of rows, `sodium`) | own | `src/lib/glyphs.ts` | ≤ 1 KB · actual 0.9 KB | done (1.9) |
 | Glyph: Unit-Economics Modeling | Skills | original (ringed coin with a rising arrow cut out of its face, `sodium`) | own | `src/lib/glyphs.ts` | ≤ 1 KB · actual 0.3 KB | done (1.10) |
 | Glyph: OAuth 2.0 | Skills | not needed: Devicon has it (1.2) | n/a | n/a | n/a | skipped (1.11) |
-| Glyph: bcrypt | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.12) |
+| Glyph: bcrypt | Skills | original (padlock with a slanted `#` cut out of the body, `fog`) | own | `src/lib/glyphs.ts` | ≤ 1 KB · actual 0.5 KB | done (1.12) |
 | Glyphs for unresolved brands: microsoftexcel, openai, pinecone, llamaindex, microsoftclarity | Skills, case files, projects | original motifs (not the brand logos), from the 1.1 audit | own | `src/lib/glyphs.ts` | ≤ 1 KB each | todo (1.13a–e) |
 
 ## Procedural textures and shaders (code, no files)

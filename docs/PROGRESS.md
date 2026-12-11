@@ -2,6 +2,14 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.12: Glyph: bcrypt
+- `src/lib/glyphs.ts`: `bcrypt`, a padlock (round shackle, rounded body) with a slanted hash `#` cut out of the body. In `fog` (#7FA7C9) like the other tech-concept glyphs (SQL, RAG), 0.5 KB. The `#` is one outline hole plus its centre square, so nonzero fill keeps the crossings empty.
+- Kept as first drawn: it read cleanly at 20, 32 and 48 px (1× and 2×).
+- Step 1.11 stays skipped (Devicon already has OAuth).
+- Audit: 41 Simple Icons, 3 Devicon, 9 glyphs, 5 monograms left (the five brands in 1.13a–e).
+- Lint, typecheck and build pass.
+- Need from you: nothing.
+
 ## 2026-12-11 · Step 1.10: Glyph: Unit-Economics Modeling
 - `src/lib/glyphs.ts`: `uniteconomics`, a coin (outer rim, gap, face) with a rising zigzag arrow (the margin line) cut out of the face. In `sodium` (#FFB347), 0.3 KB. The arrow is one hole shape, so nonzero fill keeps it empty where its segments meet.
 - Revised after the first render: a small coin with a separate arrow beside it looked like the ♂ symbol and left most of the box empty. Putting the arrow inside the coin fills the box and reads as money going up.
