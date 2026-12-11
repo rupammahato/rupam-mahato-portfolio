@@ -58,9 +58,9 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `BatSignal` | 3D canvas | none | gobo texture | 3.6 | done |
 | `Searchlights` | 3D canvas | none | none | 3.7 | done |
 | `PostFX` | 3D canvas | none | `useUI.quality` | 3.8 | done |
-| `Rooftop` | 3D canvas | none | none | 3.9 | todo |
+| `Rooftop` | 3D canvas | none | none | 3.9 | done (with cape wind shader) |
 | `FigurePlaceholder` → `Figure` | 3D canvas | group props (`position`, `ref`, …) | none (GLB when supplied) | 1.20, 3.9, 1.24 | placeholder done; `Figure` todo |
-| `Lightning` | 3D canvas | `onStrike?` | `useUI.reducedMotion` | 3.10 | todo |
+| `Lightning` | 3D canvas | none (dispatches a `lightning` window event) | `useUI.reducedMotion` | 3.10 | done |
 | `CameraRig` | 3D canvas | none | `useUI.reducedMotion` | 3.11 | todo |
 
 ## 3D: Batcomputer (Projects)
