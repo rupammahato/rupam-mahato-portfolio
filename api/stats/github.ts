@@ -1,21 +1,13 @@
-import { profiles } from '../../src/data/portfolio.ts'
-import type { Failed, GitHubStats } from '../../src/lib/stats.ts'
+import type { GitHubStats } from '../../src/lib/stats.ts'
+import { handle, respond } from '../_respond.ts'
 
 // GET /api/stats/github (8.2, D3, D4): the GitHub numbers for the profile in the content file, fetched server-side
 // and cached at the CDN for an hour. With GITHUB_TOKEN (a read-only token, server-only: never VITE_-prefixed) one
 // GraphQL call also returns the contribution calendar; without it, the public REST API gives repos, stars and
 // followers. Any upstream failure or surprise answers 200 `{ ok: false }`, so the page never breaks.
 
-const user = profiles.find((p) => p.platform === 'GitHub')!.handle
+const user = handle('GitHub')
 const headers = { accept: 'application/vnd.github+json', 'user-agent': 'portfolio-stats' }
-
-const json = (body: GitHubStats | Failed) =>
-  Response.json(body, {
-    headers: {
-      // failures are cached briefly, so one bad minute upstream doesn't stick for an hour
-      'cache-control': body.ok ? 's-maxage=3600, stale-while-revalidate=86400' : 's-maxage=60',
-    },
-  })
 
 type GraphQLUser = {
   followers: { totalCount: number }
@@ -78,8 +70,8 @@ export async function GET(): Promise<Response> {
   try {
     const token = process.env.GITHUB_TOKEN
     const stats = token ? await viaGraphQL(token).catch(viaREST) : await viaREST() // a bad token still gets the basics
-    return json(valid(stats) ? stats : { ok: false })
+    return respond(valid(stats) ? stats : { ok: false })
   } catch {
-    return json({ ok: false })
+    return respond({ ok: false })
   }
 }

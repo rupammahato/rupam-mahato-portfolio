@@ -12,7 +12,17 @@ export type GitHubStats = {
   contributions?: { total: number; days: { date: string; count: number }[] }
 }
 
-type Stats = { github: GitHubStats }
+export type CodeforcesStats = {
+  ok: true
+  rating: number | null // null until the first rated contest
+  maxRating: number | null
+  rank: string // e.g. "specialist", or "unrated"
+  maxRank: string
+  // one point per rated contest, oldest first: Two-Face's swings (8.5)
+  history: { contest: string; date: string; rating: number; change: number }[]
+}
+
+type Stats = { github: GitHubStats; codeforces: CodeforcesStats }
 
 export async function fetchStats<K extends keyof Stats>(name: K): Promise<Stats[K] | Failed> {
   try {

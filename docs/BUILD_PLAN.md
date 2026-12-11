@@ -877,7 +877,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: `npm run dev`, open http://localhost:5173/api/stats/github; `grep -r ghp_ dist` finds nothing after a build; CHECK.
 
 ### Step 8.3: Codeforces stats function
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Rating, max rating, rank and rating history (Two-Face's "swings") from the official API.
 - Builds: `api/stats/codeforces.ts` (`user.info` + `user.rating`, same caching and failure shape as 8.2)
 - Assets needed: none

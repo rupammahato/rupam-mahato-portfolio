@@ -2,6 +2,16 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 8.3: Codeforces stats function
+- **`api/stats/codeforces.ts`:** calls the official API's `user.info` and `user.rating` in parallel, with no key. The handle comes from `profiles`.
+  - **Returns:** rating, max rating, rank, max rank, and a history entry per rated contest (oldest first): contest name, UTC date, new rating and change. These are Two-Face's swings for 8.5.
+  - **Never rated:** ratings `null`, rank "unrated", empty history.
+  - **Errors:** anything other than `status: "OK"` (unknown handle, HTML error page, network error, non-numeric ratings) answers 200 `{ ok: false }`.
+- **`api/_respond.ts`:** the shared `handle(platform)` (from the content file, never from the request) and `respond(body)` (the 1 h / 60 s cache policy). Underscore-prefixed, so Vercel doesn't deploy it as a function. `github.ts` now uses it too.
+- **`src/lib/stats.ts`:** adds the `CodeforcesStats` type, and `fetchStats('codeforces')` is typed.
+- **`scripts/check-api.ts`:** adds Codeforces cases: success (history mapped, UTC dates), never rated, and FAILED, 503, offline or bad numbers each returning `{ ok: false }` with the short cache. All pass, and the GitHub cases still pass after the refactor.
+- **Live:** `/api/stats/codeforces` on the preview returned rating 1451, max 1451, specialist, and 7 contests from 498 (8 Sep 2026) to 1451 (10 Oct 2026), with the 1 h cache header. `/api/stats/github` was unchanged.
+
 ## 2026-12-12 · Step 8.2: Stats API plumbing and GitHub stats
 - **`api/stats/github.ts`:** the first Vercel function, a Web-standard `GET() → Response`. The GitHub handle comes from `profiles` in the content file, so it isn't hardcoded and the endpoint isn't an open proxy for any user.
   - **Without `GITHUB_TOKEN`:** the public REST API gives repos and stars (owned, non-fork) and followers.

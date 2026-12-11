@@ -1,4 +1,4 @@
-// Self-check for the stats functions (8.2–): runs each handler against a mocked fetch, no network.
+// Self-check for the stats functions (8.2–8.4): runs each handler against a mocked fetch, no network.
 // Usage: node scripts/check-api.ts
 import assert from 'node:assert/strict'
 
@@ -10,8 +10,8 @@ const mock = (route: Route) => {
     return typeof body === 'number' ? new Response('nope', { status: body }) : Response.json(body)
   }) as typeof fetch
 }
-const call = async () => {
-  const { GET } = await import(`../api/stats/github.ts?${Math.random()}`)
+const call = async (name = 'github') => {
+  const { GET } = await import(`../api/stats/${name}.ts?${Math.random()}`)
   const res: Response = await GET()
   return { status: res.status, cache: res.headers.get('cache-control'), body: await res.json() }
 }
@@ -68,5 +68,42 @@ assert.deepEqual(r.body, {
 mock((url) => (url.endsWith('/graphql') ? 401 : rest(url)))
 r = await call()
 assert.deepEqual(r.body, { ok: true, repos: 2, stars: 7, followers: 12 })
+
+// ---------- Codeforces ----------
+const cf: Route = (url) =>
+  url.includes('user.info')
+    ? { status: 'OK', result: [{ rating: 1451, maxRating: 1460, rank: 'specialist', maxRank: 'specialist' }] }
+    : { status: 'OK', result: [
+        { contestName: 'Round A', ratingUpdateTimeSeconds: 1788885300, oldRating: 0, newRating: 498 },
+        { contestName: 'Round B', ratingUpdateTimeSeconds: 1791655500, oldRating: 498, newRating: 1451 },
+      ] }
+mock(cf)
+r = await call('codeforces')
+assert.deepEqual(r.body, {
+  ok: true, rating: 1451, maxRating: 1460, rank: 'specialist', maxRank: 'specialist',
+  history: [
+    { contest: 'Round A', date: '2026-09-08', rating: 498, change: 498 },
+    { contest: 'Round B', date: '2026-10-10', rating: 1451, change: 953 },
+  ],
+})
+assert.equal(r.cache, 's-maxage=3600, stale-while-revalidate=86400')
+
+// never rated: nulls and "unrated", empty history
+mock((url) => (url.includes('user.info') ? { status: 'OK', result: [{}] } : { status: 'OK', result: [] }))
+r = await call('codeforces')
+assert.deepEqual(r.body, { ok: true, rating: null, maxRating: null, rank: 'unrated', maxRank: 'unrated', history: [] })
+
+// API says FAILED, HTML error page, network error, bad numbers: 200 { ok: false }
+const cfFailures: Route[] = [
+  () => ({ status: 'FAILED', comment: 'handles: User not found' }),
+  () => 503,
+  () => new Error('offline'),
+  (url) => (url.includes('user.info') ? cf(url) : { status: 'OK', result: [{ contestName: 'X', ratingUpdateTimeSeconds: 1, oldRating: 'a', newRating: 'b' }] }),
+]
+for (const route of cfFailures) {
+  mock(route)
+  r = await call('codeforces')
+  assert.deepEqual([r.status, r.body, r.cache], [200, { ok: false }, 's-maxage=60'])
+}
 
 console.log('api checks passed')
