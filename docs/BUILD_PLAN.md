@@ -287,7 +287,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: hover the `/styleguide.html` cursor preview area; CHECK.
 
 ### Step 1.17: Signal gobo texture (procedural)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: The projection mask for the Bat-Signal spotlight, generated at runtime from the emblem path.
 - Builds: `src/lib/textures/gobo.ts` (`OffscreenCanvas`/`canvas` → `THREE.CanvasTexture`, 512²), preview on `/styleguide.html`.
 - Assets needed: emblem (1.14)

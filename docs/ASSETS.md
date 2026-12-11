@@ -42,7 +42,7 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 
 | Name | Used in | Source | License | File path | Size budget | Status |
 |---|---|---|---|---|---|---|
-| Signal gobo texture | Bat-Signal projection | procedural (canvas from emblem) | own | `src/lib/textures/gobo.ts` | 0 KB shipped · 512² GPU | todo (1.17) |
+| Signal gobo texture | Bat-Signal projection | procedural (canvas from emblem) | own | `src/lib/textures/gobo.ts` | 0 KB shipped · 512² GPU | done (1.17) |
 | Cloud sprite | hero cloud deck | procedural (canvas noise), replaces drei's CDN texture | own | `src/lib/textures/cloud.ts` | 0 KB shipped · 256² GPU | todo (1.18) |
 | Project screen placeholder | Batcomputer screens, project cards | procedural (canvas + DOM twin) | own | `src/lib/textures/screenPlaceholder.ts`, `src/components/ui/ScreenPlaceholder.tsx` | 0 KB shipped | todo (1.19) |
 | City skyline (instanced) | hero, road backdrop | procedural | own | `src/components/canvas/GothamHero/City.tsx` | ≤ 3 KB code | todo (3.2) |

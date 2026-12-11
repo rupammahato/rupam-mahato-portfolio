@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react'
 import TechIcon from '../components/ui/TechIcon.tsx'
 import { contrast } from '../lib/color.ts'
 import { emblem } from '../lib/emblem.ts'
+import { goboTexture } from '../lib/textures/gobo.ts'
 import { glyphs } from '../lib/glyphs.ts'
 import { resolveIcon, usedIcons } from '../lib/icons.ts'
 
@@ -237,6 +238,22 @@ function Cursor() {
   )
 }
 
+// The Bat-Signal projection mask (src/lib/textures/gobo.ts), shown from the cached texture's own canvas.
+function Gobo() {
+  const [preview] = useState(() => ({
+    src: (goboTexture().image as HTMLCanvasElement).toDataURL(),
+    cached: goboTexture() === goboTexture(),
+  }))
+  return (
+    <Panel title="Signal gobo (procedural)">
+      <div className="flex flex-wrap items-end gap-6">
+        <img src={preview.src} width={512} height={512} alt="Gobo texture, 512 px" className="max-w-full" />
+        <p className="font-mono text-xs text-muted">512² canvas · cached: {preview.cached ? 'yes' : 'no'}</p>
+      </div>
+    </Panel>
+  )
+}
+
 // Each glyph at 20/32/48 px between brand logos, to check it reads and matches their weight.
 function Glyphs() {
   const neighbours = ['python', 'postgresql', 'docker']
@@ -291,6 +308,7 @@ export default function Styleguide() {
       <Emblem />
       <AppIcons />
       <Cursor />
+      <Gobo />
       <Glyphs />
       <Icons />
     </main>

@@ -2,6 +2,14 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.17: Signal gobo texture (procedural)
+- `src/lib/textures/gobo.ts`: `goboTexture()` draws a 512² canvas on first call (black background, a white ellipse 94% × 60% of the square fading to black over its outer 18%, and the emblem in black, 64% of the width, centred) and wraps it in a `THREE.CanvasTexture` (sRGB). Later calls return the same cached texture. No image file is shipped.
+- Used a normal `<canvas>` rather than `OffscreenCanvas`: the styleguide preview reads it back with `toDataURL`, and the texture is only built in the browser.
+- `/styleguide.html`: new "Signal gobo (procedural)" panel shows the cached texture's own canvas and "cached: yes" (the same object comes back on a second call).
+- Checked by screenshot. The site bundle is unchanged (221.14 kB / 69.47 kB gzip), because nothing on the page imports it until 3.6.
+- Lint, typecheck and build pass.
+- Need from you: nothing.
+
 ## 2026-12-11 · Step 1.16: Bat cursor
 - `public/cursor/bat.svg`: 32×32, the approved emblem scaled to 29 px wide, filled `signal` with a 2.8 px `night` outline drawn under the fill (`paint-order="stroke"`). The yellow shows on dark backgrounds and the dark outline on yellow ones. 0.5 KB. Hotspot: the centre, `16 16`; use `cursor: url(/cursor/bat.svg) 16 16, auto` (10.5 applies it site-wide).
 - `/styleguide.html`: new "Cursor" panel with a night area and a signal area that both use the cursor on hover, plus a 4× preview.
