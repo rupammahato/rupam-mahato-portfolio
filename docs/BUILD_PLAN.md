@@ -766,7 +766,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: scroll through Experience; check the DOM in Elements; CHECK.
 
 ### Step 5.4: Zyke "Wayne Enterprises R&D" checkpoint
-- Status: [ ] todo
+- Status: [x] done
 - Goal: The founding-engineer entry gets its own checkpoint treatment (special gate or lighting, R&D card style).
 - Builds: variant handling for `type: "founding"` in `RoadCanvas.tsx` and `CaseFileCard`
 - Assets needed: none

@@ -1,4 +1,4 @@
-import { Color, ShaderMaterial, UniformsLib, UniformsUtils, Vector3 } from 'three'
+import { Color, ShaderMaterial, UniformsLib, UniformsUtils, Vector3, Vector4 } from 'three'
 import { LAMP, ROAD } from '../components/canvas/Batmobile/track.ts'
 
 // Road surface (5.1). Unlit: all the light is painted here, so the street needs no real lights. The ribbon's uv is
@@ -6,7 +6,8 @@ import { LAMP, ROAD } from '../components/canvas/Batmobile/track.ts'
 // double-yellow centre lines and white edge lines, concrete sidewalk slabs, and the sodium pool under every lamp,
 // placed by the same rule as the lamp posts (track.ts): bay k's lamp at (k + ½)·spacing, right for even k. Puddle
 // patches add a bright smear of each lamp stretched along the road, the way wet tarmac reflects it. The car's
-// headlights (5.2) are painted the same way, from its nose position in roadCar.
+// headlights (5.2) are painted the same way, from its nose position in roadCar, and so is the cold floodlight under
+// each founding-role checkpoint gate (5.4, roadFounding).
 
 const vertex = /* glsl */ `
   varying vec2 vRoad;
@@ -27,6 +28,7 @@ const fragment = /* glsl */ `
   uniform float uReach;
   uniform vec3 uSodium;
   uniform vec3 uCar; // nose: metres along, metres right of centre, 1 if there is a car
+  uniform vec4 uFounding; // metres along of up to four founding gates; far off the road when unused
   varying vec2 vRoad;
   varying vec2 vGround;
   #include <fog_pars_fragment>
@@ -78,6 +80,11 @@ const fragment = /* glsl */ `
       * exp(-(x - uCar.y) * (x - uCar.y) / (2.0 * spread * spread));
     color += beam * (albedo * vec3(7.0, 7.4, 8.0) + vec3(0.06, 0.065, 0.07) * wet);
 
+    // Founding gates: a hard-edged band of cold white floodlight across the road and sidewalks under the gate.
+    vec4 g = abs(vec4(s) - uFounding);
+    float flood = dot(vec4(1.0), 1.0 - smoothstep(vec4(3.0), vec4(5.5), g));
+    color += flood * (albedo * vec3(9.0, 10.0, 12.0) + vec3(0.05, 0.06, 0.08) * wet);
+
     gl_FragColor = vec4(color, 1.0);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -86,6 +93,8 @@ const fragment = /* glsl */ `
 `
 
 export const roadCar = { value: new Vector3(0, 0, 0) } // shared: Drive sets it every frame
+// ponytail: four founding gates at most; a data texture if there are ever more.
+export const roadFounding = { value: new Vector4(-1e4, -1e4, -1e4, -1e4) } // shared: Checkpoints sets it
 
 export function roadMaterial() {
   const m = new ShaderMaterial({
@@ -102,6 +111,7 @@ export function roadMaterial() {
       },
     ]),
   })
-  m.uniforms.uCar = roadCar // shared object (UniformsUtils.merge would clone it)
+  m.uniforms.uCar = roadCar // shared objects (UniformsUtils.merge would clone them)
+  m.uniforms.uFounding = roadFounding
   return m
 }

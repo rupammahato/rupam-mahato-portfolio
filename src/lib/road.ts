@@ -14,10 +14,11 @@ export function trackProgress(track: Element | null) {
 // Checkpoint i of n sits at progress (i + 1) / (n + 1): evenly spaced, with a run-up before the first and after the last.
 export const checkpoint = (i: number, n: number) => (i + 1) / (n + 1)
 
-// The case file showing at progress p: from just before the car reaches its gate until three quarters of the way
-// to the next, so each card shows at its checkpoint and is gone before the next one. null between them.
+// The case file showing at progress p: from just before the car reaches its gate until a little past halfway to the
+// next, so each card shows at its checkpoint and the run-up to the next gate is clear (the card would hide the gate
+// on a left-hand bend). null between them.
 const LEAD = 0.05
-const SHOW = 0.75
+const SHOW = 0.55
 export function activeCheckpoint(p: number, n: number) {
   const x = p * (n + 1) - 1 // 0 at the first checkpoint, 1 at the second…
   const i = Math.floor(x + LEAD)

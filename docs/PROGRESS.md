@@ -2,6 +2,17 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 5.4: Zyke "Wayne Enterprises R&D" checkpoint
+- **3D:** `Checkpoints` gives any `type: "founding"` entry the R&D gate. It's 1.3× taller with a signal-yellow strip; the others are evidence red, coloured per instance, so it's still two draw calls.
+  - The road shader paints a hard-edged band of cold white floodlight across road and sidewalks under each founding gate. It reads up to four positions from a shared `roadFounding` uniform; a `ponytail:` note says to use a data texture if there are ever more.
+- **Card:** already distinct since 2.4 (raised, signal edge, "Wayne Enterprises R&D" label), also from `type`. No id-based logic anywhere: `grep zyke src` finds only the data.
+- **Pacing change in `lib/road.ts`:** a card now hides at 55 % of the way to the next gate (was 75 %). On left-hand bends the next gate sat behind the overlay; now every run-up is clear. Re-asserted.
+- Checks (prod preview, real GPU):
+  - **Approach shots:** the internship gate shows red and Zyke's shows taller and yellow, with the floodlight band.
+  - **Pop-ups:** no card during either run-up; Zyke's card at its gate.
+  - **Colour:** the strips' HDR values were deepened after the first shots washed them pale.
+  - No errors. Road chunk 5.1 kB gzip.
+
 ## 2026-12-12 · Step 5.3: Checkpoints and case-file pop-ups
 - **`lib/road.ts`** (DOM-only, no three.js) holds the shared drive maths, so the section reads it without loading the road chunk:
   - `trackProgress`, moved out of Drive;

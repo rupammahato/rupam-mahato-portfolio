@@ -78,9 +78,9 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 
 | Name | Type | Props | Data it reads | Built in step | Status |
 |---|---|---|---|---|---|
-| `RoadCanvas` | 3D canvas | none (progress read from the pinned track) | `experience` (checkpoint count/type) | 5.1–5.4 | 5.1–5.3 done |
+| `RoadCanvas` | 3D canvas | none (progress read from the pinned track) | `experience` (checkpoint count/type) | 5.1–5.4 | done |
 | `Drive` | 3D canvas | none | scroll position of `[data-road-track]` | 5.2 | done (car, chase camera, headlights, lamp lights) |
-| `Checkpoints` | 3D canvas | none | `experience` (one gate each) | 5.3 | done |
+| `Checkpoints` | 3D canvas | none | `experience` (one gate each; `type` picks the R&D gate) | 5.3, 5.4 | done |
 | `Road` | 3D canvas | none (path from `track.ts`) | none | 5.1 | done |
 | `StreetLamps` | 3D canvas | none (positions from `track.ts`) | none | 5.1 | done |
 | `BatmobilePlaceholder` → `Batmobile` | 3D canvas | group props (`position`, `ref`, …) | none (GLB when supplied) | 1.21, 5.2, 1.25 | placeholder done; `Batmobile` todo |
