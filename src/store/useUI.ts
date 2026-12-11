@@ -10,6 +10,8 @@ type UI = {
   webgl: boolean
   sound: boolean
   section: string
+  selectedProject: string | null // Batcomputer screen flown in to (4.4)
+  focusedProject: string | null // project whose keyboard mirror button has focus: its screen lights up like hover
   set: (patch: Partial<Omit<UI, 'set'>>) => void
 }
 
@@ -22,5 +24,7 @@ export const useUI = create<UI>((set) => ({
   webgl: false,
   sound: false,
   section: 'hero',
+  selectedProject: null,
+  focusedProject: null,
   set,
 }))

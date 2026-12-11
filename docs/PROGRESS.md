@@ -2,6 +2,33 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 4.4: Screen selection and camera fly-in
+- **Layout change (please check):** the cave left the backdrop and now sits in a framed stage at the top of Projects (80svh, max 52rem), above the cards.
+  - Behind the cards the screens could never be clicked.
+  - The stage only renders after hydration on capable devices, so phones and reduced motion see no empty box.
+  - 4.1's `SectionShell` `backdrop` slot is removed (unused).
+  - 4.6 decides whether desktop keeps the cards below the stage.
+- **Selection** lives in `useUI` (`selectedProject`), so the screens, the DOM mirror and Esc/Back all drive it the same way.
+  - **Mouse:** hovering a project screen lights it and shows the pointer cursor (decorative screens don't react); a click selects it.
+  - **Leaving:** a click on the cave (`onPointerMissed`) flies back out.
+- **Camera** (`BatcomputerControls.tsx`): frame-rate-independent damping of position and look-at between the overview and a close-up 2.6 m square in front of the screen (where 4.3's legibility check stood). There is no user camera input.
+  - I used this small damper instead of drei `CameraControls`: with input locked the library added weight and nothing else.
+  - The poses and screen layout moved to `layout.ts`, shared by the wall and the camera.
+- The selected screen's CRT calms (`active`), as 4.3 deferred.
+- **Keyboard and screen readers:** one visually hidden "Open <title>" button per project (`aria-pressed`).
+  - **Focused:** the button appears as a pill with the focus ring and its screen lights up.
+  - **Flying in** focuses Back (4.5 will put the panel first).
+  - **Flying out** by any route (Back, Esc, clicking the cave) returns focus to that project's button, unless focus already moved to another control.
+  - Labels are `ui.projects.open` and `ui.projects.back` in the data file.
+- Checks (prod preview, headless Chrome, scripted CDP input):
+  - **Mouse:** hover sets the pointer; a click selects screen 1 and Back gets focus.
+  - **Esc:** flies out, and focus returns to button 1 with a visible ring.
+  - **Keyboard:** Tab to button 2, then Enter, selects it; Enter on Back returns focus to button 2.
+  - **Cave click:** clicking the cave while screen 3 is open flies out and returns focus to button 3, still visually hidden after a mouse action (`:focus-visible` false, clipped).
+  - Only one canvas exists at Projects. No errors.
+  - Bundle: cave chunk 6.3 kB gzip (+0.4), main 108.7 kB (+0.3).
+- **Bugs found and fixed while testing:** focus fell to `<body>` when Back unmounted, and to `<main tabindex=-1>` after a canvas click. Focus return is now one effect covering every exit.
+
 ## 2026-12-11 · Step 4.3: CRT and scanline shader
 - `src/shaders/crt.ts` puts a CRT look on every screen: slight barrel distortion, scanlines, a soft vignette, a faint rolling band and a 24 fps flicker.
   - **Strength:** a single value drives everything: 1 at rest, up to 2 on hover (adding a hint of colour fringing), down to 0.2 when the screen is focused.

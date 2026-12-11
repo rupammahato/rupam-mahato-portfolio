@@ -708,7 +708,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: Projects section on desktop; CHECK.
 
 ### Step 4.4: Screen selection and camera fly-in
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Hover highlights a screen; click or Enter flies the camera in; Esc or Back returns.
 - Builds: `src/components/canvas/Batcomputer/BatcomputerControls.tsx` (drei `CameraControls`, user input locked, animated `setLookAt`); a visually hidden DOM button per project that mirrors the screens for keyboard and screen-reader users
 - Assets needed: none

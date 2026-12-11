@@ -10,7 +10,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `App` (`src/App.tsx`) | DOM | none | `ui` (section titles, skip link), `profile.name` | 0.5 | done |
 | `entry-server` + prerender script | DOM (build time) | n/a | renders `App` | 2.11 | done |
 | `Styleguide` (`styleguide.html` → `src/styleguide/Styleguide.tsx`, dev only, never built) | DOM | none | tokens now; assets and primitives as they land | 0.4 | done (grows each step) |
-| `SectionShell` | DOM | `id`, `kicker`, `title`, `children?`, `backdrop?` (3D scene behind the content, 4.1) | `ui.sections` (via App) | 0.5, 4.1 | done |
+| `SectionShell` | DOM | `id`, `kicker`, `title`, `children?` | `ui.sections` (via App) | 0.5 | done (4.1's `backdrop` slot removed in 4.4) |
 | `SiteNav` (sticky header + phone/tablet menu) | UI | none | `ui.sections` | 2.10a | done |
 | `TechIcon` | UI | `slug`, `name?` (defaults to the logo title), `size?` (24) | icon registry (`src/lib/icons.ts`, `glyphs.ts`) | 1.1 | done |
 | `ScreenPlaceholder` | UI | `id`, `title` | `projects[].id`, `projects[].title`, `ui.placeholder` | 1.19 | done |
@@ -28,7 +28,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `SmoothScroll` | UI | `children` | `useUI.reducedMotion` | 10.2 | todo |
 | `SoundToggle` | UI | none | `useUI.sound` | 10.4 | todo |
 | `KonamiEgg` | UI | none | `ui.easterEgg` | 10.6 | todo |
-| `useUI` store (`src/store/useUI.ts`) | UI (state) | n/a | n/a | 3.1 | done |
+| `useUI` store (`src/store/useUI.ts`) | UI (state) | n/a | n/a | 3.1, 4.4 (`selectedProject`, `focusedProject`) | done |
 | `LazyCanvas` | 3D canvas (wrapper) | `scene: () => import(...)`, `className` | `useUI` (quality, webgl) | 3.1, 11.3 | done (3.1) |
 
 ## DOM sections (content-first, also the fallback)
@@ -40,7 +40,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `CaseFileCard` | DOM | `caseFile`, `variant?` | `experience[]` | 2.4 | done |
 | `CaseFiles` (evidence board) | DOM | none | `experience` | 2.5, 5.5 | done (DOM) |
 | `ProjectCard` | DOM | `project` | `projects[]` | 2.6 | done |
-| `Projects` | DOM | none | `projects` | 2.6, 4.6 | done (DOM) |
+| `Projects` | DOM | none | `projects`, `ui.projects.open/back`, `useUI` | 2.6, 4.4, 4.6 | done (DOM + 3D stage with mirror buttons; 4.6 finishes) |
 | `ProjectPanel` | DOM | `project`, `onClose` | `projects[]` | 4.5 | todo |
 | `Skills` | DOM | none | `skills` | 2.7, 6.2, 6.4 | done (DOM) |
 | `TrophyCard` | DOM | `trophy` | `trophies[]` | 2.8 | done |
@@ -72,7 +72,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `CaveBackdrop` | 3D canvas | none | `useUI.quality` | 4.1 | done |
 | `MonitorWall` | 3D canvas | none for now (`selectedId` in 4.4) | `projects` (one main screen each) | 4.2 | done (4.2) |
 | `Monitor` | 3D canvas | `width`, `height`, `map`, `active?` (focused screen, set by 4.4) + group props | texture from the wall | 4.2, 4.3 | done |
-| `BatcomputerControls` | 3D canvas | `selectedId` | none | 4.4 | todo |
+| `BatcomputerControls` | 3D canvas | none | `useUI.selectedProject`, `projects` (camera poses from `layout.ts`) | 4.4 | done |
 
 ## 3D: Batmobile road (Experience)
 

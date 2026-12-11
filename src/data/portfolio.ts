@@ -90,6 +90,8 @@ export const ui = {
     screenshot: "screenshot", // alt text suffix: "<title>: screenshot"
     stats: "Key numbers",
     stack: "Stack",
+    open: "Open", // Batcomputer mirror buttons: "Open <title>" (4.4)
+    back: "Back to all screens", // leaves the close-up of a screen (4.4)
   },
   skills: {
     tabs: "Skill categories", // accessible name of the tab strip (2.7)

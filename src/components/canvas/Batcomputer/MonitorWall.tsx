@@ -3,31 +3,19 @@ import { useEffect, useState } from 'react'
 import { SRGBColorSpace, TextureLoader, type Texture } from 'three'
 import { projects, type Project } from '../../../data/portfolio.ts'
 import { screenDecorTexture } from '../../../lib/textures/screenDecor.ts'
-import { screenLayout, screenPlaceholderTexture } from '../../../lib/textures/screenPlaceholder.ts'
+import { screenPlaceholderTexture } from '../../../lib/textures/screenPlaceholder.ts'
 import { crt } from '../../../shaders/crt.ts'
 import { useUI } from '../../../store/useUI.ts'
 import Monitor from './Monitor.tsx'
+import { ARC, at, DESK, GAP, MAIN, mainAngle, SIDE, span, TOP } from './layout.ts'
 
-// The Batcomputer's monitor bank (4.2). Every screen sits on one arc that faces the operator's spot (ARC.centre),
-// so the bank curves around the viewer. The middle row has one main screen per project, straight from `projects`;
-// a column of two decorative screens flanks it on each side and a row of slim ones runs above it. Screens glow onto
-// the desk, the floor and the rock through a point light in front of each screen group.
+// The Batcomputer's monitor bank (4.2). The middle row has one main screen per project, straight from `projects`;
+// a column of two decorative screens flanks it on each side and a row of slim ones runs above it (layout.ts places
+// them). Screens glow onto the desk, the floor and the rock through a point light in front of each screen group.
+// Project screens are selectable (4.4): hover or the keyboard mirror's focus lights one up, a click flies to it.
 // ponytail: one row of project screens; past ~6 projects the arc wraps too far, so split into two rows then.
 
-const ARC = { radius: 9, centre: [0, 3] as const } // centre is (x, z); the bank sits ~9 m in front of it
-const GAP = 0.25
-const MAIN = { w: 3, h: 3 / screenLayout.aspect, y: 3.3 }
-const SIDE = { w: 2, h: 1.25 }
-const TOP = { w: 2.2, h: 0.85 }
-const DESK = { y: 1.05, depth: 1.2 }
 const GLOW = '#9cc1e4'
-
-// Position and yaw for something at arc angle `a` (radians, right is positive) and radius `r`, facing the arc centre.
-const at = (a: number, y: number, r = ARC.radius) => ({
-  position: [ARC.centre[0] + r * Math.sin(a), y, ARC.centre[1] - r * Math.cos(a)] as [number, number, number],
-  'rotation-y': -a,
-})
-const span = (w: number) => (w + GAP) / ARC.radius // arc angle one screen takes up
 
 // The project's screenshot once it has loaded, the "no signal" placeholder until then (and for good if the file isn't
 // in public/screens yet: same build-time list the DOM cards use). Loaded by hand rather than with useTexture, so the
@@ -54,13 +42,16 @@ function ProjectScreen({ p, ...props }: { p: Project } & Omit<Parameters<typeof 
 
 export default function MonitorWall() {
   const motion = useUI((s) => !s.reducedMotion)
+  const selected = useUI((s) => s.selectedProject)
+  const focused = useUI((s) => s.focusedProject)
+  const set = useUI((s) => s.set)
   useFrame((_, dt) => {
     crt.uTime.value += Math.min(dt, 0.1)
     crt.uMotion.value = motion ? 1 : 0
   })
 
   const n = projects.length
-  const main = projects.map((p, i) => ({ p, a: (i - (n - 1) / 2) * span(MAIN.w) }))
+  const main = projects.map((p, i) => ({ p, a: mainAngle(i, n) }))
   const half = (n / 2) * span(MAIN.w) // from the centre to the outer edge of the main row
   const sideA = half + span(SIDE.w) / 2
   const sides = [-1, 1].flatMap((s) => [MAIN.y - SIDE.h / 2 - GAP / 2, MAIN.y + SIDE.h / 2 + GAP / 2].map((y) => ({ a: s * sideA, y })))
@@ -74,7 +65,16 @@ export default function MonitorWall() {
   return (
     <group>
       {main.map(({ p, a }) => (
-        <ProjectScreen key={p.id} p={p} {...at(a, MAIN.y)} width={MAIN.w} height={MAIN.h} />
+        <ProjectScreen
+          key={p.id}
+          p={p}
+          {...at(a, MAIN.y)}
+          width={MAIN.w}
+          height={MAIN.h}
+          active={selected === p.id}
+          highlight={focused === p.id}
+          onSelect={() => set({ selectedProject: p.id })}
+        />
       ))}
       {sides.map(({ a, y }, i) => (
         <Monitor key={`side${i}`} {...at(a, y)} width={SIDE.w} height={SIDE.h} map={screenDecorTexture(i, SIDE.w / SIDE.h)} />

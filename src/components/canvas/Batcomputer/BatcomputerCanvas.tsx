@@ -3,7 +3,9 @@ import { Canvas } from '@react-three/fiber'
 import { useState } from 'react'
 import { Object3D } from 'three'
 import { useUI } from '../../../store/useUI.ts'
+import BatcomputerControls from './BatcomputerControls.tsx'
 import CaveBackdrop from './CaveBackdrop.tsx'
+import { OVERVIEW } from './layout.ts'
 import MonitorWall from './MonitorWall.tsx'
 
 const debug = new URLSearchParams(location.search).has('debug')
@@ -19,8 +21,9 @@ export default function BatcomputerCanvas() {
     <Canvas
       dpr={quality === 'high' ? [1, 1.5] : 1}
       gl={{ antialias: false, powerPreference: 'high-performance' }}
-      camera={{ position: [0, 2.6, 6], rotation: [0.1, 0, 0], fov: 55, near: 0.1, far: 120 }}
+      camera={{ position: OVERVIEW.position, fov: 55, near: 0.1, far: 120 }}
       onCreated={() => setReady(true)}
+      onPointerMissed={() => useUI.getState().set({ selectedProject: null })} // click the cave: back to the overview
       className={`transition-opacity duration-(--duration-slow) ${ready ? 'opacity-100' : 'opacity-0'}`}
     >
       <color attach="background" args={[FOG]} />
@@ -33,6 +36,7 @@ export default function BatcomputerCanvas() {
       <spotLight position={[14, 11, 4]} target={keyTarget} angle={0.6} penumbra={1} color="#9db8d8" intensity={400} decay={2} />
       <CaveBackdrop />
       <MonitorWall />
+      <BatcomputerControls />
       {debug && <Stats />}
     </Canvas>
   )

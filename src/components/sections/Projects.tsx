@@ -1,24 +1,84 @@
+import { useEffect, useRef } from 'react'
 import { projects, ui } from '../../data/portfolio.ts'
+import { wants3D, watchCapability } from '../../lib/capability.ts'
+import { useHydrated } from '../../lib/useHydrated.ts'
+import { useUI } from '../../store/useUI.ts'
 import LazyCanvas from '../canvas/shared/LazyCanvas.tsx'
 import ProjectCard from './ProjectCard.tsx'
 import SectionShell from './SectionShell.tsx'
 
 const caveScene = () => import('../canvas/Batcomputer/BatcomputerCanvas.tsx')
+const t = ui.projects
 
-// The cave stays pinned behind the cards while Projects scrolls by; the mask softens its top and bottom edges.
-const cave = (
-  <LazyCanvas
-    scene={caveScene}
-    className="sticky top-0 h-svh mask-[linear-gradient(transparent,black_15%,black_85%,transparent)]"
-  />
-)
+// The 3D Batcomputer (4.1–4.4) on capable devices: the cave in a framed stage, plus its DOM mirror. The canvas is
+// aria-hidden; keyboard and screen-reader users get one visually hidden button per project (shown, with the focus
+// ring, while focused; its screen lights up too). A click on a screen or Enter on its button flies the camera in.
+// Back or Esc flies out and returns focus to the button. Phones, reduced motion and no-WebGL never render it.
+function Batcomputer() {
+  useEffect(watchCapability, [])
+  const hydrated = useHydrated()
+  const capable = useUI(wants3D)
+  const selected = useUI((s) => s.selectedProject)
+  const set = useUI((s) => s.set)
+  const back = useRef<HTMLButtonElement>(null)
+  const buttons = useRef(new Map<string, HTMLButtonElement>())
+  const last = useRef<string | null>(null)
 
-// Projects (2.6, 4.1): the DOM Batcomputer, over the 3D Batcave on capable devices. Phase 4 puts the same cards on
-// the 3D monitor wall.
+  // Focus follows the camera. Flying in: Back (4.5 puts the panel first). Flying out by any route (Back, Esc, a click
+  // on the cave): the screen's mirror button, unless focus has already moved to another control. When Back unmounts
+  // focus drops to <body>; a click on the canvas focuses <main> (tabindex -1, the skip-link target).
+  useEffect(() => {
+    if (selected) back.current?.focus()
+    else if (last.current && document.activeElement?.matches('body, [tabindex="-1"]')) buttons.current.get(last.current)?.focus()
+    last.current = selected
+    if (!selected) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && set({ selectedProject: null })
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  }, [selected, set])
+
+  if (!hydrated || !capable) return null
+  return (
+    <div className="relative mt-10 h-[min(80svh,52rem)] min-h-[28rem] overflow-hidden rounded-card border border-line bg-night">
+      <LazyCanvas scene={caveScene} className="absolute inset-0" />
+      <ul className="absolute inset-x-0 bottom-4 flex justify-center">
+        {projects.map((p) => (
+          <li key={p.id}>
+            <button
+              ref={(el) => void (el ? buttons.current.set(p.id, el) : buttons.current.delete(p.id))}
+              type="button"
+              aria-pressed={selected === p.id}
+              onClick={() => set({ selectedProject: p.id })}
+              onFocus={() => set({ focusedProject: p.id })}
+              onBlur={() => set({ focusedProject: null })}
+              className="sr-only rounded-full border border-line bg-surface/90 px-4 py-2 font-mono text-sm focus-visible:not-sr-only"
+            >
+              {t.open} {p.title}
+            </button>
+          </li>
+        ))}
+      </ul>
+      {selected && (
+        <button
+          ref={back}
+          type="button"
+          onClick={() => set({ selectedProject: null })}
+          className="absolute top-4 left-4 rounded-full border border-line bg-surface/90 px-4 py-2 font-mono text-sm"
+        >
+          ← {t.back}
+        </button>
+      )}
+    </div>
+  )
+}
+
+// Projects (2.6, 4.4): the 3D Batcomputer where the device can take it, then the DOM cards. 4.6 decides how the two
+// share the section; the cards stay the fallback either way.
 export default function Projects() {
   const s = ui.sections.projects
   return (
-    <SectionShell id="projects" kicker={s.kicker} title={s.title} backdrop={cave}>
+    <SectionShell id="projects" kicker={s.kicker} title={s.title}>
+      <Batcomputer />
       <ul className="mt-10 space-y-10">
         {projects.map((p) => (
           <li key={p.id}>
