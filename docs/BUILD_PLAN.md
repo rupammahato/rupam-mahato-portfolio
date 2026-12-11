@@ -475,7 +475,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: About section: click and keyboard-toggle the modes; check the counters animate once; CHECK.
 
 ### Step 2.4: Case File card (DOM)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: The reusable experience card: company, role, dates, objective, 3 impact bullets, tech logos, headline stat.
 - Builds: `src/components/sections/CaseFileCard.tsx` (variant `founding` = "Wayne Enterprises R&D" styling; optional `productAngle` disclosure)
 - Assets needed: none

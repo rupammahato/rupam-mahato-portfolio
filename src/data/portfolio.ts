@@ -76,6 +76,13 @@ export const ui = {
     handles: "Handles",
     counters: "By the numbers",
   },
+  caseFile: {
+    internship: "Case file", // card kicker (2.4)
+    founding: "Wayne Enterprises R&D", // kicker on the founding-engineer card (2.4)
+    objective: "Objective",
+    productAngle: "Product angle", // <details> summary (2.4)
+    stack: "Stack", // accessible name of the logo list
+  },
   newTab: "opens in a new tab", // screen-reader suffix on external links (2.1)
   placeholder: {
     redacted: "Classified",

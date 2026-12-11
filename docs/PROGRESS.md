@@ -2,6 +2,17 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 2.4: Case File card (DOM)
+- `src/components/sections/CaseFileCard.tsx`: each card shows:
+  - kicker, company (`<h3>`), role · period, objective, 3 impact bullets;
+  - tech logos (`TechList`) and the headline stat.
+  - `variant` defaults to the entry's `type`. The founding card (Zyke) gets the "Wayne Enterprises R&D" kicker, a raised background and a signal-yellow edge.
+  - `productAngle` sits in a native `<details>` with a 44 px summary row whose "+" turns to "×" when open.
+- `src/components/sections/CaseFiles.tsx`: the Experience section, holding the 4 cards in a simple newest-first list for now (the evidence board is 2.5).
+- `src/data/portfolio.ts`: **DRAFT** `ui.caseFile` labels: "Case file", "Wayne Enterprises R&D", "Objective", "Product angle", "Stack".
+- Bundle: this is the first time logos ship on the main page, so the JS grew to 293 kB (98.8 kB gzip), about 25 kB gzip for 41 tree-shaken Simple Icons plus the glyphs. Checked that only imported icons are bundled. The size budget is reviewed in Phase 11.
+- Checked by screenshot at 1280 with the Zyke product angle open. Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 2.3: About: The Wayne File (DOM)
 - `src/components/sections/WayneFile.tsx`: a dossier card with a Bruce Wayne ⇄ Batman switch.
   - The switch is one real `<button>` with `aria-pressed`, accessible name "Batman mode". Both labels show beside it.
