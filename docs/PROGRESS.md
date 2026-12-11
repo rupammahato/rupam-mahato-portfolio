@@ -2,6 +2,17 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 3.6: Bat-Signal and beam
+- `src/components/canvas/GothamHero/BatSignal.tsx`:
+  - **Lamp:** a metal housing on our rooftop, right of centre, aimed with `lookAt` at the cloud deck. Its lens is HDR, so it blooms in 3.8.
+  - **Light and emblem:** a drei `<SpotLight>` (warm #FFF1CC), with `map` = the gobo canvas texture from 1.17, `castShadow`, and `decay` 0. Its target is a scene object at the aim point. The emblem lands about 80 m wide on the deck's underside.
+  - three only applies `SpotLight.map` to shadow-casting lights. Nothing casts shadows, so the 256² shadow pass is empty. The canvas uses `shadows="percentage"` (three r187 removed PCF-soft and warned).
+  - **Beam:** drei's volumetric cone, made additive at 0.5 opacity with its angle falloff flattened (`anglePower` 0.8). Drei's version used normal blending and shades by how squarely the cone faces the camera, so viewed from behind the lamp it was invisible. It fades out (attenuation) just before the deck, so the emblem isn't washed over.
+- **Deviation from the plan: no `useDepthBuffer`.** drei renders the beam into the depth texture the beam itself samples, which is a WebGL feedback loop (Chrome logged `GL_INVALID_OPERATION … Feedback loop` and dropped the beam). The beam meets nothing that writes depth (only the cloud sprites), so the distance fade does the softening instead.
+- `CloudDeck`: lowered to about 150 m and brought nearer (310–460 m out), so the emblem sits in the upper third of the frame and is about 40% fogged, not 70%. The bank the beam hits is dense (110 sprites).
+- Checked by screenshot at 1280×720: the bat shape is readable on the clouds, the beam climbs through the rain, and the console is clean (apart from R3F's own `THREE.Clock` notice).
+- Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 3.5: Rain
 - `src/shaders/rain.ts`:
   - `rainGeometry(count)`: two vertices per drop sharing a seeded random seed, plus a 0/1 tail flag.

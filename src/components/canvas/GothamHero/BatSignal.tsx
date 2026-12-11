@@ -1,0 +1,86 @@
+import { SpotLight } from '@react-three/drei'
+import { useLayoutEffect, useMemo, useRef } from 'react'
+import { AdditiveBlending, type Mesh, Object3D, type ShaderMaterial, type SpotLight as SpotLightImpl, Vector3 } from 'three'
+import { goboTexture } from '../../../lib/textures/gobo.ts'
+
+// The Bat-Signal (3.6): a rooftop lamp whose soft volumetric beam (drei SpotLight) climbs through the rain to the
+// cloud deck, where the light's gobo map (1.17) projects the emblem. three only applies SpotLight.map when the light
+// casts shadows; nothing in the scene casts any, so the shadow pass is empty and cheap.
+// No drei depth buffer: it renders the beam into the texture the beam samples (a WebGL feedback loop that drops the
+// draw), and the only thing the beam meets is the cloud deck, which writes no depth. The beam fades out by distance
+// (attenuation) just past the deck instead.
+
+export const LAMP = new Vector3(7, 40.9, -24)
+export const AIM = new Vector3(40, 146, -330) // centre of the projected emblem, on the underside of the deck
+const LENGTH = LAMP.distanceTo(AIM) + 40
+const ANGLE = 0.12 // half-angle: an emblem about 80 m across on the clouds
+const BEAM = '#fff1cc'
+
+function Lamp() {
+  // lookAt turns local +Z toward the aim; the inner group turns the cylinder's axis (local +Y) onto +Z.
+  const obj = useMemo(() => {
+    const o = new Object3D()
+    o.position.copy(LAMP)
+    o.lookAt(AIM)
+    return o
+  }, [])
+  return (
+    <group position={LAMP} quaternion={obj.quaternion}>
+      <group rotation-x={Math.PI / 2}>
+      <mesh>
+        <cylinderGeometry args={[0.95, 0.8, 1.5, 24, 1, true]} />
+        <meshStandardMaterial color="#1d222b" metalness={0.6} roughness={0.45} side={2} />
+      </mesh>
+      {/* lens: brighter than 1.0 so it blooms (3.8) */}
+      <mesh position-y={0.74} rotation-x={-Math.PI / 2}>
+        <circleGeometry args={[0.92, 32]} />
+        <meshBasicMaterial color={BEAM} toneMapped={false} fog={false} />
+      </mesh>
+      </group>
+    </group>
+  )
+}
+
+export default function BatSignal() {
+  const target = useMemo(() => {
+    const t = new Object3D()
+    t.position.copy(AIM)
+    return t
+  }, [])
+  const gobo = useMemo(() => goboTexture(), [])
+  const light = useRef<SpotLightImpl>(null)
+  // drei's beam uses normal blending and shades by how squarely the cone faces the camera; we look up along the beam
+  // from behind the lamp, so make it additive and flatten the angle falloff.
+  useLayoutEffect(() => {
+    const beam = light.current!.children.find((c): c is Mesh => (c as Mesh).isMesh)
+    const m = beam?.material as ShaderMaterial | undefined
+    if (!m) return
+    m.blending = AdditiveBlending
+    m.uniforms.anglePower.value = 0.8
+  }, [])
+
+  return (
+    <>
+      <primitive object={target} />
+      <Lamp />
+      <SpotLight
+        ref={light}
+        position={LAMP}
+        target={target}
+        map={gobo}
+        castShadow
+        shadow-mapSize={[256, 256]}
+        color={BEAM}
+        intensity={60}
+        decay={0}
+        distance={LENGTH}
+        angle={ANGLE}
+        penumbra={0.25}
+        attenuation={LENGTH * 0.8}
+        radiusTop={0.9}
+        radiusBottom={Math.tan(ANGLE) * LENGTH}
+        opacity={0.5}
+      />
+    </>
+  )
+}

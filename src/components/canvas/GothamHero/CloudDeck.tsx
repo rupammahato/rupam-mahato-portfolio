@@ -15,10 +15,11 @@ export default function CloudDeck() {
     g.position.x = ((g.position.x + DRIFT * dt + 200) % 400) - 200
   })
   return (
-    <Clouds ref={deck} texture={cloudTextureUrl()} material={MeshLambertMaterial} limit={260} frustumCulled={false}>
-      <Cloud seed={3} position={[60, 225, -460]} bounds={[520, 14, 220]} segments={90} volume={70} smallestVolume={0.4} growth={4} speed={0.04} opacity={0.85} color="#4a5466" fade={300} />
-      <Cloud seed={8} position={[-320, 235, -600]} bounds={[420, 18, 220]} segments={70} volume={80} smallestVolume={0.4} growth={4} speed={0.03} opacity={0.75} color="#3c4555" fade={300} />
-      <Cloud seed={13} position={[380, 240, -640]} bounds={[380, 18, 200]} segments={60} volume={80} smallestVolume={0.4} growth={4} speed={0.03} opacity={0.75} color="#3c4555" fade={300} />
+    <Clouds ref={deck} texture={cloudTextureUrl()} material={MeshLambertMaterial} limit={300} frustumCulled={false}>
+      {/* the bank the signal hits: dense, so the emblem lands on solid cloud */}
+      <Cloud seed={3} position={[30, 150, -340]} bounds={[300, 10, 120]} segments={110} volume={60} smallestVolume={0.5} growth={3} speed={0.04} opacity={0.9} color="#4a5466" fade={200} />
+      <Cloud seed={8} position={[-300, 160, -420]} bounds={[380, 16, 180]} segments={80} volume={70} smallestVolume={0.4} growth={4} speed={0.03} opacity={0.75} color="#3c4555" fade={200} />
+      <Cloud seed={13} position={[360, 165, -460]} bounds={[340, 16, 180]} segments={70} volume={70} smallestVolume={0.4} growth={4} speed={0.03} opacity={0.75} color="#3c4555" fade={200} />
     </Clouds>
   )
 }

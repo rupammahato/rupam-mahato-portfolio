@@ -614,7 +614,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: hero on desktop; `?debug` stats; CHECK.
 
 ### Step 3.6: Bat-Signal and beam
-- Status: [ ] todo
+- Status: [x] done
 - Goal: A rooftop signal lamp with a soft volumetric beam that projects the emblem onto the clouds.
 - Builds: `src/components/canvas/GothamHero/BatSignal.tsx` (drei volumetric `<SpotLight>` + `useDepthBuffer()`, `map` = gobo texture from 1.17, lamp housing from primitives)
 - Assets needed: gobo (1.17)

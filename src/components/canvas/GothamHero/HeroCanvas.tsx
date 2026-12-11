@@ -2,6 +2,7 @@ import { Stats } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { useState } from 'react'
 import { useUI } from '../../../store/useUI.ts'
+import BatSignal from './BatSignal.tsx'
 import City from './City.tsx'
 import CloudDeck from './CloudDeck.tsx'
 import Rain from './Rain.tsx'
@@ -15,6 +16,7 @@ export default function HeroCanvas() {
   const [ready, setReady] = useState(false)
   return (
     <Canvas
+      shadows="percentage"
       dpr={quality === 'high' ? [1, 1.5] : 1}
       gl={{ antialias: false, powerPreference: 'high-performance' }}
       camera={{ position: [0, 42, 0], rotation: [0.06, 0, 0], fov: 50, near: 0.1, far: 2500 }}
@@ -29,6 +31,7 @@ export default function HeroCanvas() {
       <Sky />
       <CloudDeck />
       <Rain />
+      <BatSignal />
       <hemisphereLight args={['#3a4a66', '#0a0c10', 0.9]} />
       <City />
       <mesh rotation-x={-Math.PI / 2} position={[0, -0.1, -800]}>
