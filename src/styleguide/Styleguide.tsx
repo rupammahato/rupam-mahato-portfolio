@@ -1,5 +1,5 @@
 // Dev-only token and asset gallery (see main.tsx). Later steps add panels here.
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import TechIcon from '../components/ui/TechIcon.tsx'
 import { contrast } from '../lib/color.ts'
 import { emblem } from '../lib/emblem.ts'
@@ -181,6 +181,38 @@ function Emblem() {
   )
 }
 
+// 180×180 home-screen icon drawn on a canvas from the emblem. "Export PNG" saves it; commit it as public/apple-touch-icon.png.
+function drawAppIcon() {
+  const size = 180
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = size
+  const ctx = canvas.getContext('2d')!
+  ctx.fillStyle = token('night')
+  ctx.fillRect(0, 0, size, size)
+  const scale = 1.1 // bat 120 units wide → 132 px, centred on its vertical middle (y ≈ 30.5)
+  ctx.translate((size - 120 * scale) / 2, size / 2 - 30.5 * scale)
+  ctx.scale(scale, scale)
+  ctx.fillStyle = token('signal')
+  ctx.fill(new Path2D(emblem.path))
+  return canvas.toDataURL('image/png')
+}
+
+function AppIcons() {
+  const [png] = useState(drawAppIcon)
+  return (
+    <Panel title="App icons">
+      <div className="flex flex-wrap items-end gap-6">
+        <img id="apple-touch-icon" src={png} width={180} height={180} alt="Home-screen icon, 180 px" />
+        <img src="/favicon.svg" width={32} height={32} alt="Favicon, 32 px" />
+        <img src="/favicon.svg" width={16} height={16} alt="Favicon, 16 px" />
+        <a href={png} download="apple-touch-icon.png" className="font-mono text-sm text-signal underline">
+          Export PNG
+        </a>
+      </div>
+    </Panel>
+  )
+}
+
 // Each glyph at 20/32/48 px between brand logos, to check it reads and matches their weight.
 function Glyphs() {
   const neighbours = ['python', 'postgresql', 'docker']
@@ -233,6 +265,7 @@ export default function Styleguide() {
       <Typography />
       <SpaceAndShape />
       <Emblem />
+      <AppIcons />
       <Glyphs />
       <Icons />
     </main>

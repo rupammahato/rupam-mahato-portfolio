@@ -2,6 +2,14 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.15: Favicon and app icons
+- `public/favicon.svg`: the emblem in `signal` on a `night` rounded square (0.4 KB), so it shows on both light and dark tab bars. Checked at 16 and 32 px on white and dark grey.
+- `public/apple-touch-icon.png`: 180×180, 4.0 KB, the signal bat on a full-bleed night square (iOS rounds the corners itself). It is drawn on a canvas in the new "App icons" panel on `/styleguide.html`, which has an "Export PNG" link. I took the same canvas data URL from the page and saved it, so the file matches what the button downloads.
+- `index.html` and `styleguide.html`: `<link rel="icon" href="/favicon.svg">` and `<link rel="apple-touch-icon">`. With an explicit icon link the browser no longer asks for `/favicon.ico`.
+- Both files are served (200, correct content types) by the dev server.
+- Lint, typecheck and build pass.
+- Need from you: nothing. If you change the emblem later, open the App icons panel, click Export PNG and replace `public/apple-touch-icon.png`.
+
 ## 2026-12-11 · Step 1.14: Original Bat-Signal emblem
 - `src/lib/emblem.ts`: `emblem = { viewBox: '0 0 120 64', path }`, one closed path of 266 bytes, mirrored left to right. The shape: wings swept up to sharp tips, four concave scallops a side on the trailing edge (the largest by the tip), short pointed ears, and a body that tapers to a point. It was drawn from scratch and does not follow any official bat logo (those have flat or drooping wings and two or three scallops).
 - `public/emblem.svg`: the same path in `signal` (#F5C518), 0.4 KB.

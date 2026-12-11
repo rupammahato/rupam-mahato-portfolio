@@ -269,7 +269,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: `/styleguide.html` emblem panel; your sign-off noted in PROGRESS.md; CHECK.
 
 ### Step 1.15: Favicon and app icons
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Replace the default favicon with icons built from the emblem.
 - Builds: `public/favicon.svg` (emblem), `public/apple-touch-icon.png` (180×180, exported once from an "Export PNG" button on the styleguide via canvas, no tooling dependency), `<link>` tags in `index.html`.
 - Assets needed: emblem (1.14)
