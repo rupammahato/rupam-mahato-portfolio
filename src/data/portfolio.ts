@@ -307,7 +307,7 @@ export const skills: Record<string, { name: string; slug: string }[]> = {
     { name: "Excel", slug: "microsoftexcel" }, // custom glyph (not in Simple Icons or Devicon)
     { name: "PostHog", slug: "posthog" },
     { name: "Google Analytics 4", slug: "googleanalytics" },
-    { name: "Microsoft Clarity", slug: "microsoftclarity" }, // check availability
+    { name: "Microsoft Clarity", slug: "microsoftclarity" }, // custom glyph (not in Simple Icons or Devicon)
     { name: "Google Ads", slug: "googleads" },
     { name: "Meta Ads", slug: "meta" },
   ],

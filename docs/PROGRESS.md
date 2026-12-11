@@ -2,6 +2,15 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.13e: Glyph: Microsoft Clarity (closes 1.13)
+- `src/lib/glyphs.ts`: `microsoftclarity`, a solid cursor arrow with a heat spot (a ring cut out around a hot core) at the centre of its body. An original motif, not the Clarity logo. In `sodium` (#FFB347), with the product-analytics family. 0.2 KB.
+- Revised after the first render: a narrow arrow with a small spot looked like a magnifier. A wider arrow and a bigger ring read as a heat spot.
+- `src/data/portfolio.ts`: Clarity's "check availability" comment now says it is a custom glyph.
+- Checked by screenshot at 1× and 2×. Your dev server on 5173 had stopped, so I used my own on 5199 and stopped it afterwards.
+- Audit: 41 Simple Icons, 3 Devicon, 14 glyphs, 0 monograms. `node scripts/audit-icons.ts` now exits 0, which completes step 1.13.
+- Lint, typecheck and build pass.
+- Need from you: nothing.
+
 ## 2026-12-11 · Step 1.13d: Glyph: LlamaIndex
 - `src/lib/glyphs.ts`: `llamaindex`, a bound document cover with a spine slit, three index tabs (of the pages behind it) down the right edge, and two page edges stacked below. An original motif, not the LlamaIndex logo. In `fog` (#7FA7C9), with the AI tools. 0.4 KB.
 - Revised after the first render: with the tabs attached flush to the cover, the shape read as a letter "E". A small gap now separates the tabs from the cover, so they read as tabs on the pages behind it.

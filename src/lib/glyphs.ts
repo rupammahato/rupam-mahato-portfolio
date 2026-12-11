@@ -114,4 +114,10 @@ export const glyphs: Record<string, Glyph> = {
     hex: '7FA7C9', // fog
     path: 'M3.25 1h11a1.75 1.75 0 0 1 1.75 1.75v14a1.75 1.75 0 0 1-1.75 1.75h-11a1.75 1.75 0 0 1-1.75-1.75v-14a1.75 1.75 0 0 1 1.75-1.75zM5 16.75 6.5 16.75 6.5 2.75 5 2.75zM2.5 19.75 16 19.75 16 21.25 2.5 21.25zM3.5 22.5 15 22.5 15 24 3.5 24zM16.75 2.25h4.25a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5h-4.25zM16.75 8h4.25a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5h-4.25zM16.75 13.75h4.25a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5h-4.25z',
   },
+  // Cursor arrow with a heat spot (ring and hot core) cut into it. Original motif, not the Clarity logo.
+  microsoftclarity: {
+    title: 'Microsoft Clarity',
+    hex: 'FFB347', // sodium
+    path: 'M20.25 14.4 11.65 14.4 14.75 21.4 10.95 23 7.65 15.5 2.75 20 2.75 .5zM4.22 11.34a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0-8.4 0zM5.82 11.34a2.6 2.6 0 1 1 5.2 0a2.6 2.6 0 1 1-5.2 0z',
+  },
 }
