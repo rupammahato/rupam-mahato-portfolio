@@ -2,6 +2,14 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.2: Devicon fallback logos
+- `public/icons/devicon/`: `amazonwebservices.svg` (1.7 KB), `linkedin.svg` (0.5 KB), `oauth.svg` (3.2 KB), each with a one-line MIT credit comment. Registered in `src/lib/icons.ts`. Checked: no scripts or links inside.
+- Recoloured for the dark theme: AWS's dark lettering and the all-black OAuth badge now use `text` (#E8EAED). LinkedIn's blue box is unchanged.
+- Minified with SVGO 4 via `npx` (you approved it; not added to `package.json`). OAuth was 10.6 KB: at 1 decimal place it was still 5.3 KB, and whole-number coordinates (2.8 KB) made the ring wobble. So I doubled its canvas to 256 units before rounding: 3.1 KB, and it looks the same as the original at 200 px.
+- Audit: 41 Simple Icons, 3 Devicon, 14 monograms left (glyph steps 1.3–1.10, 1.12, 1.13a–e).
+- Lint, typecheck and build pass.
+- Need from you: nothing.
+
 ## 2026-12-11 · Step 1.1: TechIcon resolver and icon audit
 - `src/lib/icons.ts`: slug → Simple Icons (41 named imports, so only those ship) → Devicon file → original glyph → monogram. Brand colours under 3:1 contrast on our lightest card colour (Next.js, Notion, pandas, NumPy, PostHog, Razorpay, Redux, GitHub, Express, Django, JWT) render in the text colour instead of disappearing. Also `usedIcons()`: every slug in skills, experience, projects and profiles.
 - `src/components/ui/TechIcon.tsx`: inline SVG with `aria-label`; `<img>` for Devicons; a bordered two-letter monogram as the last resort. `name` is optional (stacks only have slugs) and falls back to the logo title.

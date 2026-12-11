@@ -25,7 +25,11 @@ const simple = Object.fromEntries(
 )
 
 // slug → display title, for files in public/icons/devicon/<slug>.svg (step 1.2).
-const devicon: Record<string, string> = {}
+const devicon: Record<string, string> = {
+  amazonwebservices: 'AWS',
+  linkedin: 'LinkedIn',
+  oauth: 'OAuth',
+}
 
 // Brand colours darker than this on the lightest card background (`raised`) would vanish,
 // so those logos use currentColor (the surrounding text colour) instead. 3:1 = WCAG non-text.

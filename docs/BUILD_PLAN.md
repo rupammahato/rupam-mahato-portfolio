@@ -143,7 +143,7 @@ Every asset gets its own step. Procedural 3D scene assets (city, windows, fog, c
 - How to verify: `node scripts/audit-icons.ts` (table: slug → source); `/styleguide.html` icon grid; CHECK.
 
 ### Step 1.2: Devicon fallback logos
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Add brand logos that Simple Icons removed. Final list from the 1.1 audit: `amazonwebservices` (AWS), `linkedin`, `oauth` (OAuth 2.0). Microsoft Excel is not in Devicon, so it moved to glyph 1.13a.
 - Builds: `public/icons/devicon/<slug>.svg` (SVGO-minified, MIT license header kept), registered in `src/lib/icons.ts`.
 - Assets needed: Devicon SVGs (MIT, github.com/devicons/devicon), copied individually, not the whole package

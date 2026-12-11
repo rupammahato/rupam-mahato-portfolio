@@ -25,7 +25,7 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 | Name | Used in | Source | License | File path | Size budget | Status |
 |---|---|---|---|---|---|---|
 | Brand logos (Python, TS, React, Next.js, Node, Docker, …) | Skills, case files, projects, Rogues | `simple-icons` npm (per-icon imports) | CC0 1.0 (brand marks remain their owners') | `node_modules/simple-icons` (41 named imports in `src/lib/icons.ts`) | ≤ 1 KB per icon used | done (1.1) |
-| Devicon fallbacks: AWS, LinkedIn, OAuth 2.0 (from the 1.1 audit) | Skills, Rogues (LinkedIn) | Devicon, individual SVGs | MIT | `public/icons/devicon/*.svg` | ≤ 4 KB each | todo (1.2) |
+| Devicon fallbacks: AWS, LinkedIn, OAuth 2.0 (from the 1.1 audit) | Skills, Rogues (LinkedIn) | Devicon, individual SVGs (AWS `original`, LinkedIn `original`, OAuth `plain`); SVGO-minified; dark fills recoloured to `text` #E8EAED | MIT, (c) 2015 konpa (credit comment kept in each file) | `public/icons/devicon/*.svg` | ≤ 4 KB each · actual AWS 1.7 KB, LinkedIn 0.5 KB, OAuth 3.2 KB | done (1.2) |
 | Glyph: SQL | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.3) |
 | Glyph: Recharts | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.4) |
 | Glyph: RAG | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.5) |
