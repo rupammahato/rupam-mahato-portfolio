@@ -40,7 +40,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `CaseFileCard` | DOM | `caseFile`, `variant?` | `experience[]` | 2.4 | done |
 | `CaseFiles` (evidence board) | DOM | none | `experience` | 2.5, 5.5 | done (DOM) |
 | `ProjectCard` (+ exported `ProjectDetails`: `project`, `id`, `headingRef?`) | DOM | `project` | `projects[]` | 2.6, 4.5 | done |
-| `Projects` | DOM | none | `projects`, `ui.projects.open/back`, `useUI` | 2.6, 4.4, 4.6 | done (DOM + 3D stage with mirror buttons; 4.6 finishes) |
+| `Projects` | DOM | none | `projects`, `ui.projects.open/back`, `useUI` | 2.6, 4.4, 4.6 | done (3D Batcomputer on capable devices, cards otherwise) |
 | `ProjectPanel` | DOM | `project`, `onClose`, `headingRef` | `projects[]`, `ui.projects.back` | 4.5 | done |
 | `Skills` | DOM | none | `skills` | 2.7, 6.2, 6.4 | done (DOM) |
 | `TrophyCard` | DOM | `trophy` | `trophies[]` | 2.8 | done |
@@ -68,11 +68,11 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 
 | Name | Type | Props | Data it reads | Built in step | Status |
 |---|---|---|---|---|---|
-| `BatcomputerCanvas` | 3D canvas | none for now (`onSelect` in 4.4) | `useUI.quality`; `projects` from 4.2 | 4.1, 4.6 | done (4.1) |
+| `BatcomputerCanvas` | 3D canvas | none (selection via `useUI`) | `useUI.quality`, `projects` | 4.1–4.6 | done |
 | `CaveBackdrop` | 3D canvas | none | `useUI.quality` | 4.1 | done |
 | `MonitorWall` | 3D canvas | none for now (`selectedId` in 4.4) | `projects` (one main screen each) | 4.2 | done (4.2) |
 | `Monitor` | 3D canvas | `width`, `height`, `map`, `active?` (focused screen, set by 4.4) + group props | texture from the wall | 4.2, 4.3 | done |
-| `BatcomputerControls` | 3D canvas | none | `useUI.selectedProject`, `projects` (camera poses from `layout.ts`) | 4.4 | done |
+| `BatcomputerControls` | 3D canvas | none | `useUI.selectedProject`, `projects` (camera poses from `layout.ts`) | 4.4, 4.6 (entry) | done |
 
 ## 3D: Batmobile road (Experience)
 

@@ -2,6 +2,25 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 4.6: Cave entry and scroll integration
+- **Projects switches by capability (D15):** capable devices get the 3D Batcomputer (stage, mirror buttons, detail panel); everything else gets the 2.6 cards.
+  - **Cards:** the prerender and the hydration pass are the cards, so search engines, no-JS, phones, reduced motion and no-WebGL get them.
+  - **Swap timing:** capable devices swap right after hydration, below the fold. If capability changes later (resize to phone size, reduced motion on), it swaps back.
+  - This settles 4.4's open question as the plan has it: desktop doesn't show the cards under the 3D view, because the panel carries the same content.
+- **Cave entry** (`BatcomputerControls`): the camera comes from high in the passage behind the overview, down and forward to the overview, over 2.4 s ease-in-out.
+  - **When:** it starts the first time at least half the stage is on screen, holding the first pose until then, so it never plays off-screen.
+  - **Once:** it plays once per page load. A module-level flag survives the canvas unmounting when scrolled away.
+  - **Interrupting:** selecting a screen mid-entry cuts it short and the damping takes over from where the camera is.
+  - **Not GSAP:** D9 only asked for a simple tween instead of Theatre.js. It's an eased per-frame interpolation in the controller that already owns the camera; a GSAP tween there would fight the damping.
+- **No scroll trap:** nothing pins or captures the wheel; the page scrolls past the stage normally.
+- Checks (prod preview, headless Chrome):
+  - **Desktop:** 0 cards and the stage is present; the prerendered HTML still has the 3 cards.
+  - **Entry:** with the stage 30 % visible the canvas holds the first pose; 0.4 s after scrolling fully in it is far back and high; later it lands on the overview; after scrolling to the top (canvas unmounted) and back, it's straight at the overview with no replay.
+  - **Wheel:** a wheel over the stage scrolled the page 500 px.
+  - **Phone (390×844) and reduced motion:** 3 cards, no stage, no canvas.
+  - No errors. Cave chunk 6.7 kB gzip, main 108.9 kB.
+- **Phase 4 complete.**
+
 ## 2026-12-11 · Step 4.5: Project detail panel
 - `ProjectPanel.tsx`: opens on the right of the stage with the selected project: Back, then the same details as the card. It is at most 30rem wide, 45 % of the stage at most, scrolls if long, and slides in (0 ms under reduced motion).
   - `ProjectCard`'s text half is now an exported `ProjectDetails` used by both, so the content comes from data and TODO links are disabled exactly as on the card.

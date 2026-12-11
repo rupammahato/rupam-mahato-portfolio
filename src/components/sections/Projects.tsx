@@ -11,14 +11,11 @@ import SectionShell from './SectionShell.tsx'
 const caveScene = () => import('../canvas/Batcomputer/BatcomputerCanvas.tsx')
 const t = ui.projects
 
-// The 3D Batcomputer (4.1–4.4) on capable devices: the cave in a framed stage, plus its DOM mirror. The canvas is
-// aria-hidden; keyboard and screen-reader users get one visually hidden button per project (shown, with the focus
-// ring, while focused; its screen lights up too). A click on a screen or Enter on its button flies the camera in and
-// opens the detail panel (4.5). Back, Esc or a click on the cave flies out and returns focus to the button. Phones, reduced motion and no-WebGL never render it.
+// The 3D Batcomputer (4.1–4.5): the cave in a framed stage, plus its DOM mirror. The canvas is aria-hidden; keyboard
+// and screen-reader users get one visually hidden button per project (shown, with the focus ring, while focused; its
+// screen lights up too). A click on a screen or Enter on its button flies the camera in and opens the detail panel.
+// Back, Esc or a click on the cave flies out and returns focus to the button.
 function Batcomputer() {
-  useEffect(watchCapability, [])
-  const hydrated = useHydrated()
-  const capable = useUI(wants3D)
   const selected = useUI((s) => s.selectedProject)
   const set = useUI((s) => s.set)
   const heading = useRef<HTMLHeadingElement>(null)
@@ -38,7 +35,6 @@ function Batcomputer() {
     return () => removeEventListener('keydown', onKey)
   }, [selected, set])
 
-  if (!hydrated || !capable) return null
   const open = projects.find((p) => p.id === selected)
   return (
     <div className="relative mt-10 h-[min(80svh,52rem)] min-h-[28rem] overflow-hidden rounded-card border border-line bg-night">
@@ -65,20 +61,28 @@ function Batcomputer() {
   )
 }
 
-// Projects (2.6, 4.4): the 3D Batcomputer where the device can take it, then the DOM cards. 4.6 decides how the two
-// share the section; the cards stay the fallback either way.
+// Projects (2.6, 4.6): the 3D Batcomputer where the device can take it (D15), otherwise the DOM cards. The prerender
+// and the hydration pass are the cards, so they are what search engines, no-JS visitors, phones, reduced motion
+// and no-WebGL get; capable devices swap to the Batcomputer right after hydration (below the fold, so no visible
+// shift), and back to the cards if capability changes (a resize into phone size, reduced motion switched on).
 export default function Projects() {
   const s = ui.sections.projects
+  useEffect(watchCapability, [])
+  const hydrated = useHydrated()
+  const capable = useUI(wants3D)
   return (
     <SectionShell id="projects" kicker={s.kicker} title={s.title}>
-      <Batcomputer />
-      <ul className="mt-10 space-y-10">
-        {projects.map((p) => (
-          <li key={p.id}>
-            <ProjectCard project={p} />
-          </li>
-        ))}
-      </ul>
+      {hydrated && capable ? (
+        <Batcomputer />
+      ) : (
+        <ul className="mt-10 space-y-10">
+          {projects.map((p) => (
+            <li key={p.id}>
+              <ProjectCard project={p} />
+            </li>
+          ))}
+        </ul>
+      )}
     </SectionShell>
   )
 }

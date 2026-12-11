@@ -726,7 +726,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: open each project; keyboard-only round trip; CHECK.
 
 ### Step 4.6: Cave entry and scroll integration
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Entering the section plays a short GSAP camera move into the cave (D9); the DOM cards stay as the fallback.
 - Builds: `src/components/sections/Projects.tsx` (switches between 3D and DOM by capability), entry tween in `BatcomputerCanvas.tsx`
 - Assets needed: none
