@@ -2,6 +2,19 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 8.6: Poster tilt and flip polish
+- **Tilt:** `WantedPoster` gets a tilt layer around the flipper, so tilt and flip compose. It is CSS transforms only, with no WebGL.
+  - **Tracking:** mouse moves set `--rx`/`--ry` straight on the element (no React re-render per move), up to 7° on each axis, so under 10° even at a corner. A 100 ms linear transition smooths the tracking.
+  - **Leaving:** the variables reset and a 500 ms `ease-noir` transition eases the poster back.
+  - **Off for:** touch and pen (only `pointerType === 'mouse'` tilts) and reduced motion (`motion-reduce:transform-none!`).
+- **Smoother flip:** the flip uses the symmetric `ease-noir-in-out` instead of the fast-start `ease-noir`.
+- **Posters (1.26–1.29):** not supplied yet. The tilt works on the current placeholder posters and will carry over unchanged.
+- Checks (prod preview, CDP; angle from the computed matrix):
+  - **Desktop:** 0° at the centre and **9.67°** at the corner while flipped. 4.46° 60 ms after leaving, then 0° after 800 ms.
+  - **Touch:** 0° during a touch drag.
+  - **Reduced motion:** 0° at the corner, so the tilt is off.
+  - No errors.
+
 ## 2026-12-12 · Step 8.5: Rogues cards wired to live stats
 - **Data:** each profile gets an optional `stats` field naming its endpoint (`github`, `leetcode`, `codeforces`). LinkedIn has none, so Penguin's back is the profile link only, with no stats box. Nothing in code keys off platform names.
 - **`RoguesGallery`:** after hydration, an IntersectionObserver (600 px margin) fetches each source in parallel through `fetchStats`, once the section is near.

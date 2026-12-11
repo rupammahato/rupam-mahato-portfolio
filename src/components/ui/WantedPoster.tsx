@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import type { Profile } from '../../data/portfolio.ts'
 import { ui } from '../../data/portfolio.ts'
 import { useHydrated } from '../../lib/useHydrated.ts'
@@ -54,11 +54,31 @@ function Back({ profile: p, stats }: Props) {
   )
 }
 
+// Tilt (8.6): the poster leans towards a mouse pointer, at most 7° on each axis (under 10° even in a corner). Pointer
+// moves write CSS variables straight onto the tilt layer, so React doesn't re-render per move; a short transition
+// smooths the tracking and a longer one eases it back on leave. Mouse only (touch and pen never tilt), and off under
+// reduced motion. The tilt layer wraps the flipper, so tilt and flip compose.
+const TILT = 7
+const tilt = (e: ReactPointerEvent<HTMLElement>, el: HTMLElement | null) => {
+  if (!el || e.pointerType !== 'mouse') return
+  const r = el.getBoundingClientRect()
+  el.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width) * 2 - 1) * TILT}deg`)
+  el.style.setProperty('--rx', `${(1 - ((e.clientY - r.top) / r.height) * 2) * TILT}deg`)
+  el.dataset.tilting = 'true'
+}
+const untilt = (el: HTMLElement | null) => {
+  if (!el) return
+  el.style.setProperty('--rx', '0deg')
+  el.style.setProperty('--ry', '0deg')
+  delete el.dataset.tilting
+}
+
 const face = 'absolute inset-0 [backface-visibility:hidden] motion-reduce:transition-opacity motion-reduce:duration-(--duration-base)'
 
 export default function WantedPoster(props: Props) {
   const hydrated = useHydrated()
   const [flipped, setFlipped] = useState(false)
+  const layer = useRef<HTMLDivElement>(null)
   const { villain } = props.profile
 
   if (!hydrated)
@@ -75,7 +95,11 @@ export default function WantedPoster(props: Props) {
     <div
       data-flipped={flipped}
       onPointerEnter={(e) => e.pointerType === 'mouse' && setFlipped(true)}
-      onPointerLeave={(e) => e.pointerType === 'mouse' && setFlipped(false)}
+      onPointerMove={(e) => tilt(e, layer.current)}
+      onPointerLeave={(e) => {
+        untilt(layer.current)
+        if (e.pointerType === 'mouse') setFlipped(false)
+      }}
       onClick={(e) =>
         // Taps flip the poster (mouse already flips on hover; keyboard uses the button). Taps on the link just follow it.
         ['touch', 'pen'].includes((e.nativeEvent as PointerEvent).pointerType) &&
@@ -86,7 +110,11 @@ export default function WantedPoster(props: Props) {
       className="group"
     >
       <div className="aspect-3/4 [perspective:1200px]">
-        <div className="relative size-full transition-transform duration-(--duration-slow) ease-noir [transform-style:preserve-3d] group-data-[flipped=true]:[transform:rotateY(180deg)] motion-reduce:transform-none!">
+        <div
+          ref={layer}
+          className="size-full transition-transform duration-500 ease-noir [transform-style:preserve-3d] [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] data-[tilting=true]:duration-100 data-[tilting=true]:ease-linear motion-reduce:transform-none!"
+        >
+        <div className="relative size-full transition-transform duration-(--duration-slow) ease-noir-in-out [transform-style:preserve-3d] group-data-[flipped=true]:[transform:rotateY(180deg)] motion-reduce:transform-none!">
           <div aria-hidden="true" className={`${face} motion-reduce:group-data-[flipped=true]:opacity-0`}>
             <Front {...props} />
           </div>
@@ -95,6 +123,7 @@ export default function WantedPoster(props: Props) {
           >
             <Back {...props} />
           </div>
+        </div>
         </div>
       </div>
       <button

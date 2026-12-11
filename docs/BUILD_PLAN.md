@@ -904,7 +904,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: `npm run build && npm run preview`, then the Rogues section; block `/api/stats/github` in DevTools to test the fallback; CHECK.
 
 ### Step 8.6: Poster tilt and flip polish
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Pointer-tracking tilt and a smoother 3D flip on desktop.
 - Builds: `src/components/ui/WantedPoster.tsx` (CSS transforms driven by pointer position; no WebGL)
 - Assets needed: posters (1.26–1.29)
