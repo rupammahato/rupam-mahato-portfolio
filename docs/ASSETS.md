@@ -28,7 +28,7 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 | Devicon fallbacks: AWS, LinkedIn, OAuth 2.0 (from the 1.1 audit) | Skills, Rogues (LinkedIn) | Devicon, individual SVGs (AWS `original`, LinkedIn `original`, OAuth `plain`); SVGO-minified; dark fills recoloured to `text` #E8EAED | MIT, (c) 2015 konpa (credit comment kept in each file) | `public/icons/devicon/*.svg` | ≤ 4 KB each · actual AWS 1.7 KB, LinkedIn 0.5 KB, OAuth 3.2 KB | done (1.2) |
 | Glyph: SQL | Skills | original (3-band cylinder + query chevron, `fog`) | own | `src/lib/glyphs.ts` | ≤ 1 KB · actual 0.2 KB | done (1.3) |
 | Glyph: Recharts | Skills | original (4 bars + dotted line series, `sodium`) | own | `src/lib/glyphs.ts` | ≤ 1 KB · actual 0.4 KB | done (1.4) |
-| Glyph: RAG | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.5) |
+| Glyph: RAG | Skills | original (document stack + arrow into a spark, `fog`) | own | `src/lib/glyphs.ts` | ≤ 1 KB · actual 0.3 KB | done (1.5) |
 | Glyph: Wireframing | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.6) |
 | Glyph: User Flows | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.7) |
 | Glyph: BRD Authoring | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.8) |

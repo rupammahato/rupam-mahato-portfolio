@@ -2,6 +2,14 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.5: Glyph: RAG
+- `src/lib/glyphs.ts`: `rag`, two stacked documents (the front one has a folded corner and three text lines cut out of it), with an arrow rising from them into a four-point spark: documents retrieved into generation. In `fog` (#7FA7C9), 0.3 KB.
+- After the first render the arrow and spark looked thin at 20 px next to the documents, so I made the shaft bolder and the arrowhead and spark larger.
+- Checked by screenshot at 1× and 2× on the styleguide's "Glyphs" panel.
+- Audit: 41 Simple Icons, 3 Devicon, 3 glyphs, 11 monograms left.
+- Lint, typecheck and build pass.
+- Need from you: nothing.
+
 ## 2026-12-11 · Step 1.4: Glyph: Recharts
 - `src/lib/glyphs.ts`: `recharts`, four bars with a line series and dot markers floating above them, in `sodium` (#FFB347). Not the Recharts logo. One path of separate shapes (bars, line segments, dots), 0.4 KB. The line is kept at least 2 units clear of the bars so they don't merge at small sizes.
 - Checked by screenshot at 1× and 2× on the styleguide's "Glyphs" panel: bars and line stay separate at 20 px.

@@ -172,7 +172,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: as the glyph spec above.
 
 ### Step 1.5: Glyph: RAG
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Original glyph for RAG (document stack plus retrieval arrow into a spark).
 - Builds: `rag` entry in `src/lib/glyphs.ts`
 - Assets needed: none (original)
