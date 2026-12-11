@@ -828,7 +828,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 ## Phase 7: Trophy Room
 
 ### Step 7.1: Display cases
-- Status: [ ] todo
+- Status: [x] done
 - Goal: A dim gallery with one glass display case per trophy, built in code with cheap fake glass.
 - Builds: `src/components/canvas/TrophyRoom/TrophyCanvas.tsx`, `DisplayCase.tsx` (fresnel-edged transparent material, not costly transmission; plinth; dormant spotlight)
 - Assets needed: none (procedural)

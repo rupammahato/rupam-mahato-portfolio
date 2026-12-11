@@ -2,6 +2,25 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 7.1: Display cases
+- **`shaders/glass.ts`:** cheap display-case glass, an unlit transparent `ShaderMaterial` with no transmission pass.
+  - **Look:** nearly clear face-on, brightening towards grazing angles (fresnel). A bright rim along each pane's cut edges, from the box's per-face UVs, gives the thick-glass look. Two soft diagonal reflection streaks are fixed in world space, so they differ case to case and slide as the view changes.
+  - **Depth:** `depthWrite` is off, so the far panes and the case contents show through. One material is shared by every case.
+- **`DisplayCase.tsx`:** a dark stone plinth, the vitrine with four slim gunmetal corner posts (merged into one geometry shared by every case), a velvet riser inside for the 7.2 trophy, and a gunmetal lamp cap with a faint lens.
+  - **Lamp:** a dormant warm spotlight (intensity 2.5, distance 2.4) aimed at the riser. Its target is a per-case `Object3D` added to the scene; 7.3 fades it up.
+- **`TrophyCanvas.tsx`:** one case per `trophies` entry, spaced 1.8 apart and centred, so the count follows the data.
+  - **Room:** a dark matte floor, a back wall and distance fog.
+  - **Lighting:** dim hemisphere fill, a wide cool wash aimed at the cases, and three's `RoomEnvironment` at 0.35 for the gunmetal to reflect.
+  - **Mount:** above the 2.8 cards in `TrophyRoom.tsx` on capable devices; 7.3 brings the interaction and the capability switch for the cards.
+- **Fixed during tuning:** a grey patch on the floor turned out to be the glossy floor mirroring the environment's bright panels, not the wash. The floor is now matte with a low env intensity. I also toned the glass streaks down.
+- Checks (prod preview, real Intel GPU, 1440×900):
+  - **Count:** 4 cases for 4 trophies.
+  - **Look:** the glass reads as glass: clear panes, lit edges, reflections.
+  - **Draw calls:** 26.
+  - **Speed:** 145 fps (unthrottled) over 2 s.
+  - **Chunk:** 1.8 kB gzip; desktop loads `TrophyCanvas`, a phone loads no 3D chunk.
+  - No errors.
+
 ## 2026-12-12 · Step 6.4: Skills fallback and accessibility pass
 - **Fallback:** the capability switch was already structural from 6.1. The 2.7 tabs and logo grid always render, and the belt is added above them only when `wants3D`, so it never replaces or hides anything.
 - **Announcement:** when the belt is shown, a visually hidden `aria-live="polite"` `aria-atomic` paragraph says "<category> pouch open: <skill names>" (string in `ui.skills.pouchOpen`). A pouch click is otherwise silent, because the canvas is `aria-hidden` and focus stays put. It is one text node, so every screen reader reads the whole sentence, and it is silent on load because live regions only announce changes.

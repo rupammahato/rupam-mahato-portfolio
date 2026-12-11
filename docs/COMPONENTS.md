@@ -44,7 +44,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `ProjectPanel` | DOM | `project`, `onClose`, `headingRef` | `projects[]`, `ui.projects.back` | 4.5 | done |
 | `Skills` | DOM | none | `skills` | 2.7, 6.2, 6.4 | done (6.4: belt only on capable devices over the always-present grid; `aria-live` pouch announcement) |
 | `TrophyCard` | DOM | `trophy` | `trophies[]` | 2.8 | done |
-| `TrophyRoom` | DOM | none | `trophies` | 2.8, 7.3 | done (DOM) |
+| `TrophyRoom` | DOM | none | `trophies` | 2.8, 7.1, 7.3 | done (DOM); 7.1 mounts the 3D room above the cards on capable devices |
 | `RoguesGallery` | DOM (stats fetched from `/api/stats/*` after hydration) | none | `profiles`, live stats | 2.9, 8.5 | done (DOM) |
 | `Footer` | DOM | none | `profile`, `profiles`, `ui`, `credits` | 2.10, 9.1, 9.3 | done (DOM) |
 
@@ -98,6 +98,6 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 
 | Name | Type | Props | Data it reads | Built in step | Status |
 |---|---|---|---|---|---|
-| `TrophyCanvas` | 3D canvas | `onSelect` | `trophies` | 7.1, 7.3 | todo |
-| `DisplayCase` | 3D canvas | `trophy`, `lit` | `trophies[]` | 7.1, 7.3 | todo |
+| `TrophyCanvas` | 3D canvas | `onSelect` (7.3) | `trophies` | 7.1, 7.3 | 7.1 done (gallery, one case per trophy) |
+| `DisplayCase` | 3D canvas | group props (`trophy`, `lit` in 7.2–7.3) | `trophies[]` | 7.1, 7.3 | 7.1 done (fake glass, plinth, dormant lamp) |
 | `Trophy` | 3D canvas | `kind` | `trophies[].kind` | 7.2 | todo |
