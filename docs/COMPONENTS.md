@@ -53,7 +53,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | Name | Type | Props | Data it reads | Built in step | Status |
 |---|---|---|---|---|---|
 | `HeroCanvas` | 3D canvas | none | `useUI` | 3.1 | done (3.1) |
-| `City` | 3D canvas | `count?`, `seed?` | `useUI.quality` | 3.2, 3.3 | done |
+| `City` | 3D canvas | `lots?` (the hero skyline by default) | `useUI.quality` | 3.2, 3.3, 5.1 | done |
 | `CloudDeck` | 3D canvas | none | cloud sprite | 3.4 | done |
 | `Rain` | 3D canvas | `count?` | `useUI.quality` | 3.5 | done |
 | `BatSignal` | 3D canvas | none | gobo texture | 3.6 | done |
@@ -78,8 +78,9 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 
 | Name | Type | Props | Data it reads | Built in step | Status |
 |---|---|---|---|---|---|
-| `RoadCanvas` | 3D canvas | `progress` | `experience` (checkpoint count/type) | 5.1–5.4 | todo |
-| `Road` | 3D canvas | `curve` | none | 5.1 | todo |
+| `RoadCanvas` | 3D canvas | `progress` | `experience` (checkpoint count/type) | 5.1–5.4 | 5.1 done (street, fixed camera) |
+| `Road` | 3D canvas | none (path from `track.ts`) | none | 5.1 | done |
+| `StreetLamps` | 3D canvas | none (positions from `track.ts`) | none | 5.1 | done |
 | `BatmobilePlaceholder` → `Batmobile` | 3D canvas | group props (`position`, `ref`, …) | none (GLB when supplied) | 1.21, 5.2, 1.25 | placeholder done; `Batmobile` todo |
 
 ## 3D: Utility Belt (Skills)

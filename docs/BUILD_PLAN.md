@@ -739,7 +739,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 ## Phase 5: Experience (Case Files and Batmobile road)
 
 ### Step 5.1: Road and night street
-- Status: [ ] todo
+- Status: [x] done
 - Goal: A curving night road through a dim street, built in code.
 - Builds: `src/components/canvas/Batmobile/RoadCanvas.tsx`, `Road.tsx` (CatmullRom curve, extruded ribbon, lane-line shader `src/shaders/road.ts`), instanced street lamps, a low-count reuse of `City`
 - Assets needed: none (procedural)

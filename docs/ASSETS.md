@@ -56,7 +56,7 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 | CRT/scanline shader | Batcomputer screens | procedural GLSL | own | `src/shaders/crt.ts` | ≤ 2 KB | done (4.3) |
 | Decorative screen textures | Batcomputer side and top screens | procedural (canvas, seeded) | own | `src/lib/textures/screenDecor.ts` | 0 KB shipped | done (4.2) |
 | Batcave rock & stalactites | Batcomputer | procedural, instanced | own | `src/components/canvas/Batcomputer/CaveBackdrop.tsx` | ≤ 2 KB · scene chunk 2.3 KB gzip | done (4.1) |
-| Road + lane-line shader | Experience road | procedural (curve + GLSL) | own | `src/shaders/road.ts` | ≤ 2 KB | todo (5.1) |
+| Road + lane-line shader | Experience road | procedural (curve + GLSL) | own | `src/shaders/road.ts` | ≤ 2 KB | done (5.1) |
 | Utility belt + pouches | Skills | procedural primitives | own | `src/components/canvas/UtilityBelt/*` | ≤ 3 KB | todo (6.1) |
 | Display cases + trophies | Trophy Room | procedural primitives, fake glass | own | `src/components/canvas/TrophyRoom/*` | ≤ 3 KB | todo (7.1, 7.2) |
 | Wanted-poster placeholder | Rogues Gallery | original CSS/SVG design | own | `src/components/ui/WantedPoster.tsx` | ≤ 2 KB | todo (2.9) |

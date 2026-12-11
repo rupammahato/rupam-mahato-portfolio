@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { experience, ui } from '../../data/portfolio.ts'
+import { wants3D, watchCapability } from '../../lib/capability.ts'
+import { useHydrated } from '../../lib/useHydrated.ts'
+import { useUI } from '../../store/useUI.ts'
+import LazyCanvas from '../canvas/shared/LazyCanvas.tsx'
 import CaseFileCard from './CaseFileCard.tsx'
 import SectionShell from './SectionShell.tsx'
+
+const roadScene = () => import('../canvas/Batmobile/RoadCanvas.tsx')
 
 // Pins sit on each card's inner edge, so on the two-column board every string runs through the centre gap and never
 // crosses a card. Below md the cards stack and the pins (and string) run down a left gutter, like a timeline.
@@ -14,6 +20,10 @@ export default function CaseFiles() {
   const s = ui.sections.experience
   const board = useRef<HTMLOListElement>(null)
   const [string, setString] = useState('')
+  useEffect(watchCapability, [])
+  // ponytail: 5.1 shows the road as a stage above the board on capable devices; 5.2 pins it, 5.5 makes the switch.
+  const hydrated = useHydrated()
+  const capable = useUI(wants3D)
 
   useEffect(() => {
     const el = board.current
@@ -44,6 +54,12 @@ export default function CaseFiles() {
 
   return (
     <SectionShell id="experience" kicker={s.kicker} title={s.title}>
+      {hydrated && capable && (
+        <LazyCanvas
+          scene={roadScene}
+          className="relative mt-10 h-[min(70svh,40rem)] overflow-hidden rounded-card border border-line bg-night"
+        />
+      )}
       <ol ref={board} className="relative mt-10 grid gap-10 pl-8 md:grid-cols-2 md:gap-x-20 md:gap-y-12 md:pl-0">
         <svg aria-hidden="true" className="pointer-events-none absolute inset-0 size-full overflow-visible">
           <path d={string} fill="none" className="stroke-evidence" strokeWidth={1.5} strokeLinecap="round" />

@@ -2,6 +2,31 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 5.1: Road and night street
+- **`track.ts`:** the road is one centripetal Catmull-Rom curve, about 650 m of S-bends. Everything along it is placed by arc length, so it all lines up and 5.2's car can follow the same path:
+  - the road ribbon;
+  - lamps every 32 m, alternating sides;
+  - their light pools;
+  - seeded building lots that skip any spot a bend would put on the road.
+- **`Road.tsx`:** one ribbon mesh with raised sidewalks and a kerb face. uv is (metres across, metres along).
+- **`shaders/road.ts`:** unlit; it paints all the light itself, so there are no real lamp lights. It draws:
+  - wet asphalt with puddle patches;
+  - worn double-yellow and white edge lines;
+  - concrete slabs with joints;
+  - the gutter shadow;
+  - a sodium pool (σ ≈ 4 m) under each lamp, by the same side rule as the posts, plus a wet streak on puddles.
+- **`StreetLamps.tsx`:** three instanced meshes: posts with arm and housing merged, HDR bulbs, and additive light cones fading towards the ground.
+- **`City`:** reused with an optional `lots` list. Each instance has its own material, and a shared `windowsTime` uniform stops the hero and the road from clashing (and keeps the React compiler happy).
+- **`RoadCanvas`:** fog `#0e131b`, hemisphere fill, and a fixed camera 5 m up at the start of the road (5.2 adds the chase camera).
+  - For now it mounts as a stage above the evidence board, on capable devices only. 5.2 pins it; 5.5 makes it a switch.
+- Checks (prod preview, real GPU, 1913×908):
+  - **Draw calls:** counted at the WebGL level, 6 per frame on the road canvas (budget 10). The hero canvas draws 0 while off-screen.
+  - **Look:** distinct pools with dark road between them. The first try was too wide and washed the road orange; I narrowed the pools.
+  - **Hero:** still renders after the `City` change.
+  - **Phone:** no road canvas; 4 cards.
+  - No errors. Road chunk 3.4 kB gzip.
+- **Known:** windows on the buildings nearest the camera look large and flat up close, because the bay grid is true to scale. Watch this once the chase camera runs low in 5.2.
+
 ## 2026-12-11 · Step 1.24: Realistic caped figure (built in code)
 - Done early, at your request: the hero's figure wasn't visible. You chose building it in code over a base mesh posed in Blender.
 - **`Figure.tsx`** replaces `FigurePlaceholder`. It's an original caped vigilante, not anyone's likeness.

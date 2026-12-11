@@ -2,7 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import { BoxGeometry, InstancedBufferAttribute, type InstancedMesh, Object3D } from 'three'
 import { seeded } from '../../../lib/random.ts'
-import { windowsMaterial } from '../../../shaders/windows.ts'
+import { windowsMaterial, windowsTime } from '../../../shaders/windows.ts'
 import { useUI } from '../../../store/useUI.ts'
 
 // Procedural skyline (3.2): one InstancedMesh of boxes on a jittered street grid in front of the rooftop camera.
@@ -13,7 +13,7 @@ const X = [-720, 720] // lots across
 const Z = [-40, -960] // lots from just past our rooftop to the horizon
 const DOWNTOWN = { x: -160, z: -560, r: 260 }
 
-type Building = { x: number; z: number; w: number; d: number; h: number; seed: number }
+export type Building = { x: number; z: number; w: number; d: number; h: number; seed: number }
 
 function layout(seed = 1939): Building[] {
   const rand = seeded(seed)
@@ -45,20 +45,20 @@ function layout(seed = 1939): Building[] {
   return out
 }
 
-const material = windowsMaterial() // one City per scene; its uTime is advanced every frame
-
-export default function City() {
+// The hero's skyline by default; the Experience road (5.1) passes its own street of lots.
+export default function City({ lots }: { lots?: Building[] }) {
+  const material = useMemo(() => windowsMaterial(), []) // per instance: the hero and the road may both be mounted
   const quality = useUI((s) => s.quality)
   const ref = useRef<InstancedMesh>(null)
   // Medium quality drops every third building; the skyline shape stays the same.
   const buildings = useMemo(() => {
-    const all = layout()
+    const all = lots ?? layout()
     return quality === 'high' ? all : all.filter((_, i) => i % 3 !== 2)
-  }, [quality])
+  }, [quality, lots])
   // Stable geometry (new args would rebuild the mesh); origin at the base so scale-y is the building height.
   const geometry = useMemo(() => new BoxGeometry(1, 1, 1).translate(0, 0.5, 0), [])
   useFrame(({ clock }) => {
-    material.uniforms.uTime.value = clock.elapsedTime
+    windowsTime.value = clock.elapsedTime
   })
 
   useLayoutEffect(() => {

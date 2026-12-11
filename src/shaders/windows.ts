@@ -92,6 +92,8 @@ const fragment = /* glsl */ `
   }
 `
 
+export const windowsTime = { value: 0 } // shared by every City's material: advance it once per frame
+
 export function windowsMaterial() {
   const m = new ShaderMaterial({
     vertexShader: vertex,
@@ -100,7 +102,6 @@ export function windowsMaterial() {
     uniforms: UniformsUtils.merge([
       UniformsLib.fog,
       {
-        uTime: { value: 0 },
         uFacade: { value: new Color('#11161f') },
         uWarm: { value: new Color('#ffb347') },
         uCool: { value: new Color('#cfdcef') },
@@ -108,6 +109,7 @@ export function windowsMaterial() {
       },
     ]),
   })
-  m.uniforms.uFlash = flash // shared object (UniformsUtils.merge would clone it)
+  m.uniforms.uFlash = flash // shared objects (UniformsUtils.merge would clone them)
+  m.uniforms.uTime = windowsTime
   return m
 }
