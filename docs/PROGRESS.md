@@ -2,6 +2,14 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Fix: black hero on Intel GPUs
+- You reported the hero as empty and black. Reproduced on this laptop's Intel UHD Graphics (ANGLE/Direct3D 11): the hero canvas rendered solid black with no errors.
+  - `?quality=low` (no post-FX) and `medium` (post-FX without MSAA) both rendered fine. Only high, the desktop default, was black.
+  - **Cause:** `EffectComposer multisampling={4}` on the half-float HDR buffer (3.8). My checks used SwiftShader, which handles it, so I missed it.
+- **Fix:** no multisampling on the composer at any tier (`PostFX.tsx`). High quality's 1.5× DPR still smooths the edges.
+- Re-checked on the real GPU: the hero renders (skyline, signal, beam, rain), and the Batcomputer flow (entry, click, panel, Esc, cave click) passes.
+- From now on, 3D steps are checked on the real GPU (`--use-angle=d3d11 --enable-gpu`) as well as in SwiftShader.
+
 ## 2026-12-11 · Step 4.6: Cave entry and scroll integration
 - **Projects switches by capability (D15):** capable devices get the 3D Batcomputer (stage, mirror buttons, detail panel); everything else gets the 2.6 cards.
   - **Cards:** the prerender and the hydration pass are the cards, so search engines, no-JS, phones, reduced motion and no-WebGL get them.
