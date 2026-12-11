@@ -181,7 +181,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: as the glyph spec above.
 
 ### Step 1.6: Glyph: Wireframing
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Original glyph for Wireframing (browser frame with placeholder blocks).
 - Builds: `wireframing` entry in `src/lib/glyphs.ts`
 - Assets needed: none (original)

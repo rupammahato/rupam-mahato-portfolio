@@ -2,6 +2,14 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.6: Glyph: Wireframing
+- `src/lib/glyphs.ts`: `wireframing`, a rounded browser window with three window dots cut out of the title bar, holding a tall image block and three text lines (the last one shorter). In `sodium` (#FFB347), 0.5 KB.
+- Colour plan for the remaining product glyphs (User Flows, BRD, Traceability, Unit Economics): `sodium` too, so the Product & Design skills read as one family. Tech-concept glyphs (SQL, RAG) use `fog`.
+- Checked by screenshot at 1× and 2×: the window dots, block and lines stay distinct at 20 px.
+- Audit: 41 Simple Icons, 3 Devicon, 4 glyphs, 10 monograms left.
+- Lint, typecheck and build pass.
+- Need from you: nothing.
+
 ## 2026-12-11 · Step 1.5: Glyph: RAG
 - `src/lib/glyphs.ts`: `rag`, two stacked documents (the front one has a folded corner and three text lines cut out of it), with an arrow rising from them into a four-point spark: documents retrieved into generation. In `fog` (#7FA7C9), 0.3 KB.
 - After the first render the arrow and spark looked thin at 20 px next to the documents, so I made the shaft bolder and the arrowhead and spark larger.

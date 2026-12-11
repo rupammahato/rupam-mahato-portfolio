@@ -29,7 +29,7 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 | Glyph: SQL | Skills | original (3-band cylinder + query chevron, `fog`) | own | `src/lib/glyphs.ts` | ≤ 1 KB · actual 0.2 KB | done (1.3) |
 | Glyph: Recharts | Skills | original (4 bars + dotted line series, `sodium`) | own | `src/lib/glyphs.ts` | ≤ 1 KB · actual 0.4 KB | done (1.4) |
 | Glyph: RAG | Skills | original (document stack + arrow into a spark, `fog`) | own | `src/lib/glyphs.ts` | ≤ 1 KB · actual 0.3 KB | done (1.5) |
-| Glyph: Wireframing | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.6) |
+| Glyph: Wireframing | Skills | original (browser window + layout blocks, `sodium`) | own | `src/lib/glyphs.ts` | ≤ 1 KB · actual 0.5 KB | done (1.6) |
 | Glyph: User Flows | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.7) |
 | Glyph: BRD Authoring | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.8) |
 | Glyph: Requirements Traceability | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.9) |
