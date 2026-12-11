@@ -1,5 +1,8 @@
 // Dev-only token and asset gallery (see main.tsx). Later steps add panels here.
 import type { ReactNode } from 'react'
+import TechIcon from '../components/ui/TechIcon.tsx'
+import { contrast } from '../lib/color.ts'
+import { resolveIcon, usedIcons } from '../lib/icons.ts'
 
 // Class names are written out in full so Tailwind generates them.
 const backgrounds = [
@@ -20,19 +23,6 @@ const foregrounds = [
 
 const token = (name: string) =>
   getComputedStyle(document.documentElement).getPropertyValue(`--color-${name}`).trim()
-
-// WCAG 2.x relative luminance and contrast ratio for #rrggbb.
-const luminance = (hex: string) => {
-  const [r, g, b] = [1, 3, 5].map((i) => {
-    const v = parseInt(hex.slice(i, i + 2), 16) / 255
-    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
-  })
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b
-}
-const contrast = (a: string, b: string) => {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
-  return (hi + 0.05) / (lo + 0.05)
-}
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -150,6 +140,27 @@ function SpaceAndShape() {
   )
 }
 
+function Icons() {
+  const rows = [...usedIcons()]
+    .map(([slug, { name }]) => ({ slug, name, source: resolveIcon(slug).source }))
+    .sort((a, b) => a.source.localeCompare(b.source) || a.name.localeCompare(b.name))
+  return (
+    <Panel title={`Icons (${rows.length} slugs from data)`}>
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {rows.map(({ slug, name, source }) => (
+          <li key={slug} className="flex items-center gap-3 rounded-card border border-line bg-surface p-3">
+            <TechIcon slug={slug} name={name} size={32} />
+            <div className="min-w-0">
+              <p className="truncate text-sm">{name}</p>
+              <p className={`font-mono text-xs ${source === 'monogram' ? 'text-evidence' : 'text-muted'}`}>{source}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Panel>
+  )
+}
+
 export default function Styleguide() {
   return (
     <main className="mx-auto max-w-content px-gutter py-12" id="palette">
@@ -158,6 +169,7 @@ export default function Styleguide() {
       <Palette />
       <Typography />
       <SpaceAndShape />
+      <Icons />
     </main>
   )
 }

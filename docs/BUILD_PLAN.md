@@ -134,7 +134,7 @@ Rules for every step that changes what's on screen:
 Every asset gets its own step. Procedural 3D scene assets (city, windows, fog, clouds, rain, beam) are built in Phase 3. Character, vehicle and villain art is **never created or downloaded by me**: each gets a labeled placeholder here and an "awaiting user" ingestion step.
 
 ### Step 1.1: TechIcon resolver and icon audit
-- Status: [ ] todo
+- Status: [x] done
 - Goal: One component that turns any skill/stack slug into a logo, plus a script that reports which slugs resolve where.
 - Builds: `src/lib/icons.ts` (slug → Simple Icons `si*` export → local Devicon SVG → custom glyph → monogram fallback), `src/components/ui/TechIcon.tsx` (inline SVG, brand color, `aria-label`/`title` = skill name), `scripts/audit-icons.ts`, icon grid on `/styleguide.html`.
 - Assets needed: `simple-icons` package (CC0)
@@ -144,11 +144,11 @@ Every asset gets its own step. Procedural 3D scene assets (city, windows, fog, c
 
 ### Step 1.2: Devicon fallback logos
 - Status: [ ] todo
-- Goal: Add brand logos that Simple Icons removed (expected: AWS, Microsoft Excel, LinkedIn; final list from 1.1).
+- Goal: Add brand logos that Simple Icons removed. Final list from the 1.1 audit: `amazonwebservices` (AWS), `linkedin`, `oauth` (OAuth 2.0). Microsoft Excel is not in Devicon, so it moved to glyph 1.13a.
 - Builds: `public/icons/devicon/<slug>.svg` (SVGO-minified, MIT license header kept), registered in `src/lib/icons.ts`.
 - Assets needed: Devicon SVGs (MIT, github.com/devicons/devicon), copied individually, not the whole package
 - Depends on: 1.1
-- Done when: the audit shows these slugs as `devicon`; each file is ≤ 4 KB; the license is noted in ASSETS.md.
+- Done when: the audit shows these slugs as `devicon`; each file is ≤ 4 KB; the license is noted in ASSETS.md; dark fills (OAuth is all black, AWS has dark lettering) are recoloured to `text` (#E8EAED) so every logo shows on `night`/`surface`/`raised` (Devicons render as `<img>`, so `currentColor` can't fix them at runtime).
 - How to verify: `node scripts/audit-icons.ts`; `/styleguide.html` icon grid shows real logos; CHECK.
 
 The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled path in the Simple Icons style, optical weight matched to neighbouring brand icons, one assigned noir-palette color, stored as `{ title, path, hex }` in `src/lib/glyphs.ts` so `TechIcon` treats them like Simple Icons. Each glyph is done when it reads clearly at 20 px and 48 px next to brand icons on `/styleguide.html`, and the audit shows it as `glyph`. To verify each one: `/styleguide.html`, "Glyphs" row at 20/32/48 px; CHECK.
@@ -226,7 +226,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: as the glyph spec above.
 
 ### Step 1.11: Glyph: OAuth 2.0
-- Status: [ ] todo
+- Status: [x] skipped: the 1.1 audit found the OAuth logo in Devicon; it is added in 1.2.
 - Goal: Original glyph for OAuth 2.0 (key passing through a token ring). Skipped if 1.1 finds a usable brand icon.
 - Builds: `oauth` entry in `src/lib/glyphs.ts`
 - Assets needed: none (original)
@@ -243,12 +243,17 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - Done when: meets the glyph spec above.
 - How to verify: as the glyph spec above.
 
-> Steps 1.13+ are reserved for glyphs for any brand slugs the 1.1 audit can't resolve (candidates: `openai`, `pinecone`, `llamaindex`, `langgraph`, `microsoftclarity`, `recharts`). They are inserted after 1.1 runs, one step per glyph, same spec. The steps below keep their numbers regardless (1.14 onward are fixed IDs; any extra glyph steps use 1.13a, 1.13b, …).
+> The 1.1 audit (2026-12-11) found 41 slugs in Simple Icons, 3 in Devicon (1.2) and 14 needing glyphs: the 9 concept glyphs above (1.3–1.10, 1.12) plus 5 brands listed in 1.13a–e. `langgraph` turned out to be in Simple Icons.
 
-### Step 1.13: Glyph placeholder slot
+### Step 1.13: Audit-driven glyphs
 - Status: [ ] todo
-- Goal: Hold the place for audit-driven glyphs (see note above); closed as "none needed" if the audit is clean.
-- Builds: zero or more entries in `src/lib/glyphs.ts` (as 1.13a…)
+- Goal: Original glyphs for the 5 brand slugs the 1.1 audit couldn't resolve from Simple Icons or Devicon. Each is an original motif in the glyph spec, not the brand's logo. One sub-step each:
+  - **1.13a** `microsoftexcel` (Excel): spreadsheet grid with a bold X cell.
+  - **1.13b** `openai` (OpenAI API): six-lobed knot of interlocking rounded strokes, abstract (not the OpenAI blossom).
+  - **1.13c** `pinecone` (Pinecone): stacked scale rows forming a cone, vector-dot accents.
+  - **1.13d** `llamaindex` (LlamaIndex): index tabs on a stacked-document spine.
+  - **1.13e** `microsoftclarity` (Microsoft Clarity): heatmap blob inside a cursor-pointer outline.
+- Builds: 5 entries in `src/lib/glyphs.ts`
 - Assets needed: none (original)
 - Depends on: 1.1
 - Done when: the audit reports zero `monogram` fallbacks.

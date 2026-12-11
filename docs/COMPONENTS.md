@@ -12,7 +12,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `Styleguide` (`styleguide.html` → `src/styleguide/Styleguide.tsx`, dev only, never built) | DOM | none | tokens now; assets and primitives as they land | 0.4 | done (grows each step) |
 | `SectionShell` | DOM | `id`, `kicker`, `title`, `children?` | `ui.sections` (via App) | 0.5 | done |
 | `SiteNav` (sticky header + phone/tablet menu) | UI | none | `ui.sections` | 2.10a | todo |
-| `TechIcon` | UI | `slug`, `name`, `size?` | icon registry (`src/lib/icons.ts`, `glyphs.ts`) | 1.1 | todo |
+| `TechIcon` | UI | `slug`, `name?` (defaults to the logo title), `size?` (24) | icon registry (`src/lib/icons.ts`, `glyphs.ts`) | 1.1 | done |
 | `ScreenPlaceholder` | UI | `title` | `projects[].title` | 1.19 | todo |
 | `TechList` | UI | `slugs: string[]` | `skills` (slug → name) | 2.1 | todo |
 | `StatBlock` | UI | `value`, `label` | `*.stats`, `headlineStat` | 2.1 | todo |

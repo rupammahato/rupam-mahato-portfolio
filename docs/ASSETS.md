@@ -24,8 +24,8 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 
 | Name | Used in | Source | License | File path | Size budget | Status |
 |---|---|---|---|---|---|---|
-| Brand logos (Python, TS, React, Next.js, Node, Docker, …) | Skills, case files, projects, Rogues | `simple-icons` npm (per-icon imports) | CC0 1.0 (brand marks remain their owners') | `node_modules/simple-icons` | ≤ 1 KB per icon used | todo (1.1) |
-| Devicon fallbacks: AWS, Microsoft Excel, LinkedIn (final list from audit) | Skills, Rogues (LinkedIn) | Devicon, individual SVGs | MIT | `public/icons/devicon/*.svg` | ≤ 4 KB each | todo (1.2) |
+| Brand logos (Python, TS, React, Next.js, Node, Docker, …) | Skills, case files, projects, Rogues | `simple-icons` npm (per-icon imports) | CC0 1.0 (brand marks remain their owners') | `node_modules/simple-icons` (41 named imports in `src/lib/icons.ts`) | ≤ 1 KB per icon used | done (1.1) |
+| Devicon fallbacks: AWS, LinkedIn, OAuth 2.0 (from the 1.1 audit) | Skills, Rogues (LinkedIn) | Devicon, individual SVGs | MIT | `public/icons/devicon/*.svg` | ≤ 4 KB each | todo (1.2) |
 | Glyph: SQL | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.3) |
 | Glyph: Recharts | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.4) |
 | Glyph: RAG | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.5) |
@@ -34,9 +34,9 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 | Glyph: BRD Authoring | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.8) |
 | Glyph: Requirements Traceability | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.9) |
 | Glyph: Unit-Economics Modeling | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.10) |
-| Glyph: OAuth 2.0 | Skills | original (skipped if a brand icon exists) | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.11) |
+| Glyph: OAuth 2.0 | Skills | not needed: Devicon has it (1.2) | n/a | n/a | n/a | skipped (1.11) |
 | Glyph: bcrypt | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.12) |
-| Extra glyphs for unresolved brand slugs (candidates: openai, pinecone, llamaindex, langgraph, microsoftclarity) | Skills, case files | original, added after the 1.1 audit | own | `src/lib/glyphs.ts` | ≤ 1 KB each | todo (1.13) |
+| Glyphs for unresolved brands: microsoftexcel, openai, pinecone, llamaindex, microsoftclarity | Skills, case files, projects | original motifs (not the brand logos), from the 1.1 audit | own | `src/lib/glyphs.ts` | ≤ 1 KB each | todo (1.13a–e) |
 
 ## Procedural textures and shaders (code, no files)
 

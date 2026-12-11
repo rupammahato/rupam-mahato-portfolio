@@ -2,6 +2,19 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.1: TechIcon resolver and icon audit
+- `src/lib/icons.ts`: slug → Simple Icons (41 named imports, so only those ship) → Devicon file → original glyph → monogram. Brand colours under 3:1 contrast on our lightest card colour (Next.js, Notion, pandas, NumPy, PostHog, Razorpay, Redux, GitHub, Express, Django, JWT) render in the text colour instead of disappearing. Also `usedIcons()`: every slug in skills, experience, projects and profiles.
+- `src/components/ui/TechIcon.tsx`: inline SVG with `aria-label`; `<img>` for Devicons; a bordered two-letter monogram as the last resort. `name` is optional (stacks only have slugs) and falls back to the logo title.
+- `src/lib/glyphs.ts` (empty until 1.3) and `src/lib/color.ts` (WCAG contrast, moved out of the styleguide so both share it).
+- `scripts/audit-icons.ts`: table of slug → source → where used. Result: **58 slugs: 41 Simple Icons, 17 monograms.** Exits 1 until the monograms are gone (by 1.13).
+- Plan changes from the audit:
+  - 1.2 Devicon list is now AWS, LinkedIn, **OAuth** (Devicon has it, so glyph 1.11 is skipped). Devicon has no Excel.
+  - New 1.13a–e: original glyphs for Excel, OpenAI, Pinecone, LlamaIndex, Microsoft Clarity (all removed from or never in Simple Icons). LangGraph turned out to be in Simple Icons.
+  - 1.2 must recolour dark Devicon fills (OAuth is black, AWS has dark lettering).
+- Styleguide: new "Icons" grid of all 58 (monograms tagged in red). Checked by screenshot; no horizontal scroll at 360 px.
+- Lint, typecheck and build pass. The site bundle is unchanged (nothing on the page uses icons yet).
+- Need from you: nothing.
+
 ## 2026-12-11 · Step 0.5: Base layout
 - `index.html`: `viewport-fit=cover` (notches), dark `color-scheme` and `theme-color`, and `%SITE_TITLE%` / `%SITE_DESCRIPTION%`, filled at dev and build time by a small `site-meta` plugin in `vite.config.ts` from `ui.meta.title` and `profile.oneLiner` (HTML-escaped).
 - New DRAFT in data: `ui.meta.title` = "Rupam Mahato | Full Stack & AI Engineer, Aspiring PM" (all 4 roles would be too long for a search result).
