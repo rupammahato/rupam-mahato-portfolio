@@ -2,6 +2,14 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 8.4: LeetCode stats function
+- **`api/stats/leetcode.ts`:** one POST to LeetCode's site GraphQL endpoint (there is no public API) for `matchedUser` accepted counts, `userContestRanking` and `allQuestionsCount`. The handle comes from `profiles`.
+  - **Returns:** solved easy, medium and hard plus the total, how many questions exist per difficulty (for "25 / 979"), and contest rating, attended count and top % (rating rounded). Contest stats are `null` until LeetCode has a rated contest.
+  - **Read defensively:** each difficulty is looked up by name, so the order doesn't matter. An unknown user, a renamed field, a missing difficulty, an error status, a GraphQL `errors` reply or a network error each answer 200 `{ ok: false }`, never a half-filled card.
+- **`src/lib/stats.ts`:** adds the `LeetCodeStats` type and `fetchStats('leetcode')`.
+- **`scripts/check-api.ts`:** adds LeetCode cases: success (with a check that the content-file handle is sent), a rated contest, and the six failure cases. All pass, along with the GitHub and Codeforces cases.
+- **Live:** `/api/stats/leetcode` on the preview returned 51 solved (25 easy / 21 medium / 5 hard of 979 / 2160 / 999), `contest: null` (no rated contest yet), and the 1 h cache header.
+
 ## 2026-12-12 · Step 8.3: Codeforces stats function
 - **`api/stats/codeforces.ts`:** calls the official API's `user.info` and `user.rating` in parallel, with no key. The handle comes from `profiles`.
   - **Returns:** rating, max rating, rank, max rank, and a history entry per rated contest (oldest first): contest name, UTC date, new rating and change. These are Two-Face's swings for 8.5.

@@ -22,7 +22,14 @@ export type CodeforcesStats = {
   history: { contest: string; date: string; rating: number; change: number }[]
 }
 
-type Stats = { github: GitHubStats; codeforces: CodeforcesStats }
+export type LeetCodeStats = {
+  ok: true
+  solved: { easy: number; medium: number; hard: number; total: number }
+  questions: { easy: number; medium: number; hard: number } // how many exist, for "25 / 979"
+  contest: { rating: number; attended: number; topPercent: number | null } | null // null until a rated contest
+}
+
+type Stats = { github: GitHubStats; codeforces: CodeforcesStats; leetcode: LeetCodeStats }
 
 export async function fetchStats<K extends keyof Stats>(name: K): Promise<Stats[K] | Failed> {
   try {

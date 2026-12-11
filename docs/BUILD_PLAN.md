@@ -886,7 +886,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: http://localhost:5173/api/stats/codeforces; CHECK.
 
 ### Step 8.4: LeetCode stats function
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Solved counts by difficulty and contest rating, fetched server-side from LeetCode's GraphQL endpoint (D3).
 - Builds: `api/stats/leetcode.ts` (same caching; tolerant of schema changes, returning `{ ok: false }` on any surprise)
 - Assets needed: none

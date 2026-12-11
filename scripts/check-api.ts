@@ -106,4 +106,50 @@ for (const route of cfFailures) {
   assert.deepEqual([r.status, r.body, r.cache], [200, { ok: false }, 's-maxage=60'])
 }
 
+// ---------- LeetCode ----------
+const counts = (all: number, easy: number, medium: number, hard: number) =>
+  [['All', all], ['Easy', easy], ['Medium', medium], ['Hard', hard]].map(([difficulty, count]) => ({ difficulty, count }))
+const lc = (contest: unknown) => () => ({
+  data: {
+    matchedUser: { submitStatsGlobal: { acSubmissionNum: counts(51, 25, 21, 5) } },
+    userContestRanking: contest,
+    allQuestionsCount: counts(4138, 979, 2160, 999),
+  },
+})
+let sent = ''
+mock((url, init) => {
+  assert.equal(url, 'https://leetcode.com/graphql')
+  sent = String(init?.body)
+  return lc(null)()
+})
+r = await call('leetcode')
+assert.ok(sent.includes('"username":"DarkKnight_05"')) // the handle from the content file
+assert.deepEqual(r.body, {
+  ok: true,
+  solved: { easy: 25, medium: 21, hard: 5, total: 51 },
+  questions: { easy: 979, medium: 2160, hard: 999 },
+  contest: null,
+})
+assert.equal(r.cache, 's-maxage=3600, stale-while-revalidate=86400')
+
+// rated contests: rating rounded
+mock(lc({ rating: 1612.47, attendedContestsCount: 3, topPercentage: 22.1 }))
+r = await call('leetcode')
+assert.deepEqual((r.body as { contest: unknown }).contest, { rating: 1612, attended: 3, topPercent: 22.1 })
+
+// unknown user, renamed field, missing difficulty, error status, GraphQL errors, offline: 200 { ok: false }
+const lcFailures: Route[] = [
+  () => ({ data: { matchedUser: null, userContestRanking: null, allQuestionsCount: counts(1, 1, 1, 1) } }),
+  () => ({ data: { matchedUser: { submitStats: {} }, userContestRanking: null, allQuestionsCount: counts(1, 1, 1, 1) } }),
+  () => ({ data: { matchedUser: { submitStatsGlobal: { acSubmissionNum: counts(1, 1, 1, 1).slice(0, 3) } }, userContestRanking: null, allQuestionsCount: counts(1, 1, 1, 1) } }),
+  () => 429,
+  () => ({ errors: [{ message: 'nope' }] }),
+  () => new Error('offline'),
+]
+for (const route of lcFailures) {
+  mock(route)
+  r = await call('leetcode')
+  assert.deepEqual([r.status, r.body, r.cache], [200, { ok: false }, 's-maxage=60'])
+}
+
 console.log('api checks passed')
