@@ -79,7 +79,7 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 | Name | Used in | Source | License | File path | Size budget | Status |
 |---|---|---|---|---|---|---|
 | Caped figure model | hero ledge | **you**: licensed GLB (CC-BY / Sketchfab Free Standard, no game rips) | to record | `public/models/figure.glb` | ≤ 1.5 MB (meshopt + webp) | placeholder done (1.20, 184 tris) → awaiting user asset (1.24) |
-| Batmobile model | Experience road | **you**: licensed GLB | to record | `public/models/batmobile.glb` | ≤ 2 MB | placeholder (1.21) → awaiting user (1.25) |
+| Batmobile model | Experience road | **you**: licensed GLB | to record | `public/models/batmobile.glb` | ≤ 2 MB | placeholder done (1.21, 268 tris) → awaiting user asset (1.25) |
 | Joker poster art | Rogues: GitHub | **you**: licensed or original art | to record | `public/posters/joker.webp` | ≤ 150 KB (800×1100) | placeholder (2.9) → awaiting user (1.26) |
 | Riddler poster art | Rogues: LeetCode | **you** | to record | `public/posters/riddler.webp` | ≤ 150 KB | placeholder (2.9) → awaiting user (1.27) |
 | Two-Face poster art | Rogues: Codeforces | **you** | to record | `public/posters/two-face.webp` | ≤ 150 KB | placeholder (2.9) → awaiting user (1.28) |

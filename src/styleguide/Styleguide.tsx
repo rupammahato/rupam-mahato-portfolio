@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Canvas } from '@react-three/fiber'
 import type { Object3D } from 'three'
+import BatmobilePlaceholder from '../components/canvas/Batmobile/BatmobilePlaceholder.tsx'
 import FigurePlaceholder from '../components/canvas/GothamHero/FigurePlaceholder.tsx'
 import ScreenPlaceholder from '../components/ui/ScreenPlaceholder.tsx'
 import TechIcon from '../components/ui/TechIcon.tsx'
@@ -322,22 +323,42 @@ const triangles = (root: Object3D) => {
 }
 
 function Placeholders3D() {
-  const [figureTris, setFigureTris] = useState(0)
+  const [tris, setTris] = useState({ figure: 0, car: 0 })
+  const count = (key: keyof typeof tris) => (g: Object3D | null) => {
+    if (!g) return
+    const n = triangles(g)
+    setTris((t) => (t[key] === n ? t : { ...t, [key]: n })) // same state bails out, so a fresh ref fn can't loop
+  }
+  const slots = [
+    { key: 'figure' as const, budget: 500, camera: [2.2, 1.6, 5.5], look: 0.8, ground: [4, 0.5, 1.2] },
+    { key: 'car' as const, budget: 800, camera: [-4.5, 2.4, 7], look: 0.5, ground: [9, 0.5, 4] },
+  ]
   return (
     <Panel title="3D placeholders">
-      <div className="h-72 max-w-xl overflow-hidden rounded-card border border-line">
-        <Canvas camera={{ position: [2.2, 1.6, 5.5], fov: 35 }} onCreated={({ camera }) => camera.lookAt(0, 0.8, 0)}>
-          <color attach="background" args={[token('line')]} />
-          <hemisphereLight args={[token('fog'), token('night'), 1.2]} />
-          <directionalLight position={[3, 4, 2]} intensity={1} />
-          <mesh position={[0, -0.25, 0]}>
-            <boxGeometry args={[4, 0.5, 1.2]} />
-            <meshStandardMaterial color={token('control')} roughness={1} />
-          </mesh>
-          <FigurePlaceholder ref={(g) => g && setFigureTris(triangles(g))} />
-        </Canvas>
+      <div className="grid gap-4 md:grid-cols-2">
+        {slots.map((s) => (
+          <div key={s.key} className="space-y-2">
+            <div className="h-72 overflow-hidden rounded-card border border-line">
+              <Canvas
+                camera={{ position: s.camera as [number, number, number], fov: 35 }}
+                onCreated={({ camera }) => camera.lookAt(0, s.look, 0)}
+              >
+                <color attach="background" args={[token('line')]} />
+                <hemisphereLight args={[token('fog'), token('night'), 1.2]} />
+                <directionalLight position={[3, 4, 2]} intensity={1} />
+                <mesh position={[0, -0.25, 0]}>
+                  <boxGeometry args={s.ground as [number, number, number]} />
+                  <meshStandardMaterial color={token('control')} roughness={1} />
+                </mesh>
+                {s.key === 'figure' ? <FigurePlaceholder ref={count('figure')} /> : <BatmobilePlaceholder ref={count('car')} />}
+              </Canvas>
+            </div>
+            <p className="font-mono text-xs text-muted">
+              {s.key === 'figure' ? 'FigurePlaceholder' : 'BatmobilePlaceholder'}: {tris[s.key]} triangles (budget {s.budget})
+            </p>
+          </div>
+        ))}
       </div>
-      <p className="font-mono text-xs text-muted">FigurePlaceholder: {figureTris} triangles (budget 500)</p>
     </Panel>
   )
 }

@@ -323,7 +323,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: `/styleguide.html` 3D preview slot (small canvas); CHECK.
 
 ### Step 1.21: Batmobile placeholder (primitive)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: A labeled low-poly stand-in vehicle for the Experience road.
 - Builds: `src/components/canvas/Batmobile/BatmobilePlaceholder.tsx` (wedge body, 4 wheels, emissive tail-lights, `userData.placeholder = true`).
 - Assets needed: none (primitive); real model awaiting user (1.25)

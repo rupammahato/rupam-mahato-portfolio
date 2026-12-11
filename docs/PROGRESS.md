@@ -2,6 +2,15 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.21: Batmobile placeholder (primitive)
+- `src/components/canvas/Batmobile/BatmobilePlaceholder.tsx`: a low-poly stand-in car facing +X, 4.6 m long. An extruded wedge side profile (low nose, canopy, raised tail) 1.6 m wide, four 12-sided wheels as separate meshes named `wheel-fl`/`wheel-fr`/`wheel-rl`/`wheel-rr` with `userData.wheel = true` (5.x spins them by name), red emissive tail-lights (`toneMapped={false}` so bloom can catch them later) and dim white headlights. 268 triangles (budget 800). `userData.placeholder = true` and a dev-only "PLACEHOLDER" tag, like the figure.
+- `/styleguide.html`: the "3D placeholders" panel now has two slots (figure on a ledge, car on a road slab), each with a live triangle count. The car is viewed from a rear three-quarter angle so the tail-lights show which end is the back.
+- Revised after the first render: from the front-right only the headlights showed and the body was too dark to read, so I moved the camera behind and lightened the body a little.
+- Fixed in the styleguide panel: the triangle-count ref callback skips the state update when the count hasn't changed, so the per-render callback can't loop.
+- Checked with SwiftShader WebGL in headless Chrome (my own dev server on 5199, stopped afterwards). Site bundle unchanged.
+- Lint, typecheck and build pass.
+- Need from you: nothing now. The real Batmobile model (licensed GLB) is step 1.25.
+
 ## 2026-12-11 · Step 1.20: Figure placeholder (primitive)
 - `src/components/canvas/GothamHero/FigurePlaceholder.tsx`: the crouched caped figure from primitives. It has an extruded front silhouette (hunched shoulders rising above the neck, a cape flaring to a pointed hem, 0.55 m deep), a low-poly head set low and slightly forward, and two cowl ears. 184 triangles (budget 500). Flat near-black `meshStandardMaterial`, `userData.placeholder = true`, and a red "PLACEHOLDER" tag (drei `<Html>`) only when `import.meta.env.DEV`. It takes normal group props (`position`, `rotation`, `ref`) so 3.x can place it on the ledge.
 - `/styleguide.html`: new "3D placeholders" panel. A small R3F canvas shows the figure on a ledge against a lit sky colour and counts its triangles live. This is the first 3D canvas in the project; 1.21 adds the Batmobile placeholder to it.

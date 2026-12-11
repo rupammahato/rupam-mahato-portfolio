@@ -79,7 +79,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 |---|---|---|---|---|---|
 | `RoadCanvas` | 3D canvas | `progress` | `experience` (checkpoint count/type) | 5.1–5.4 | todo |
 | `Road` | 3D canvas | `curve` | none | 5.1 | todo |
-| `BatmobilePlaceholder` → `Batmobile` | 3D canvas | none | none (GLB when supplied) | 1.21, 5.2, 1.25 | todo |
+| `BatmobilePlaceholder` → `Batmobile` | 3D canvas | group props (`position`, `ref`, …) | none (GLB when supplied) | 1.21, 5.2, 1.25 | placeholder done; `Batmobile` todo |
 
 ## 3D: Utility Belt (Skills)
 
