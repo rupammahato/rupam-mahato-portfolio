@@ -2,6 +2,15 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.14: Original Bat-Signal emblem
+- `src/lib/emblem.ts`: `emblem = { viewBox: '0 0 120 64', path }`, one closed path of 266 bytes, mirrored left to right. The shape: wings swept up to sharp tips, four concave scallops a side on the trailing edge (the largest by the tip), short pointed ears, and a body that tapers to a point. It was drawn from scratch and does not follow any official bat logo (those have flat or drooping wings and two or three scallops).
+- `public/emblem.svg`: the same path in `signal` (#F5C518), 0.4 KB.
+- `/styleguide.html`: new "Emblem (original)" panel after Spacing. It shows the bat on the signal ellipse, as a gobo (white ellipse with a soft edge, black bat), and at 16/24/32/64 px both bare and on the ellipse.
+- Revised after the first render: I made the wings deeper and the ears shorter so the bat keeps its body at 16 px.
+- Checked by screenshot at 1× and 2× (on my own dev server on 5199, stopped afterwards).
+- Lint, typecheck and build pass.
+- Need from you: **approve the shape**, or say what to change (wing angle, scallop count, ears, tail). Your sign-off goes here and marks the step done.
+
 ## 2026-12-11 · Step 1.13e: Glyph: Microsoft Clarity (closes 1.13)
 - `src/lib/glyphs.ts`: `microsoftclarity`, a solid cursor arrow with a heat spot (a ring cut out around a hot core) at the centre of its body. An original motif, not the Clarity logo. In `sodium` (#FFB347), with the product-analytics family. 0.2 KB.
 - Revised after the first render: a narrow arrow with a small spot looked like a magnifier. A wider arrow and a bigger ring read as a heat spot.

@@ -2,6 +2,7 @@
 import type { ReactNode } from 'react'
 import TechIcon from '../components/ui/TechIcon.tsx'
 import { contrast } from '../lib/color.ts'
+import { emblem } from '../lib/emblem.ts'
 import { glyphs } from '../lib/glyphs.ts'
 import { resolveIcon, usedIcons } from '../lib/icons.ts'
 
@@ -141,6 +142,45 @@ function SpaceAndShape() {
   )
 }
 
+// The emblem in the three ways it is used: on the signal ellipse, as a projector gobo, and small.
+function Emblem() {
+  const bat = (fill: string) => <path fill={fill} d={emblem.path} />
+  return (
+    <Panel title="Emblem (original)">
+      <div className="flex flex-wrap items-center gap-8">
+        <svg width={360} viewBox="-20 -18 160 100" role="img" aria-label="Emblem on the signal">
+          <ellipse cx={60} cy={32} rx={78} ry={48} className="fill-signal" />
+          {bat('var(--color-night)')}
+        </svg>
+        <svg width={360} viewBox="-20 -18 160 100" role="img" aria-label="Emblem as a gobo">
+          <defs>
+            <radialGradient id="gobo-edge">
+              <stop offset="0.8" stopColor="white" />
+              <stop offset="1" stopColor="white" stopOpacity={0} />
+            </radialGradient>
+          </defs>
+          <ellipse cx={60} cy={32} rx={78} ry={48} fill="url(#gobo-edge)" />
+          {bat('black')}
+        </svg>
+      </div>
+      <div className="flex flex-wrap items-center gap-6">
+        {[16, 24, 32, 64].map((size) => (
+          <div key={size} className="flex items-center gap-2">
+            <span className="font-mono text-xs text-muted">{size}px</span>
+            <svg width={size} viewBox={emblem.viewBox} role="img" aria-label={`Emblem at ${size} px`}>
+              {bat('var(--color-text)')}
+            </svg>
+            <svg width={size} viewBox="-20 -18 160 100" aria-hidden>
+              <ellipse cx={60} cy={32} rx={78} ry={48} className="fill-signal" />
+              {bat('var(--color-night)')}
+            </svg>
+          </div>
+        ))}
+      </div>
+    </Panel>
+  )
+}
+
 // Each glyph at 20/32/48 px between brand logos, to check it reads and matches their weight.
 function Glyphs() {
   const neighbours = ['python', 'postgresql', 'docker']
@@ -192,6 +232,7 @@ export default function Styleguide() {
       <Palette />
       <Typography />
       <SpaceAndShape />
+      <Emblem />
       <Glyphs />
       <Icons />
     </main>

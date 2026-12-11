@@ -260,7 +260,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: `node scripts/audit-icons.ts` shows no `monogram` rows; CHECK.
 
 ### Step 1.14: Original Bat-Signal emblem
-- Status: [ ] todo
+- Status: [~] built, awaiting your approval of the shape
 - Goal: Design an original bat silhouette (not the DC logo) used by the signal, favicon, loader and cursor.
 - Builds: `src/lib/emblem.ts` (SVG path + viewBox), `public/emblem.svg`, emblem panel on `/styleguide.html` (inside a yellow ellipse, as a gobo, and at 16 px).
 - Assets needed: none (original). Must not trace or approximate any official bat logo.
