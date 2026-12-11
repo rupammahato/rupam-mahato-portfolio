@@ -11,7 +11,8 @@ const t = ui.rogues
 type Props = { profile: Profile; stats?: ReactNode }
 
 // Placeholder "wanted" poster (2.9) until the symbol posters of 1.26–1.29: paper, WANTED, an original
-// question-mark silhouette and the villain's name. The back has the platform logo, handle, live stats (Phase 8) and link.
+// question-mark silhouette and the villain's name. The back has the platform logo, handle, live stats (8.5, only for
+// profiles with a stats source) and link.
 function Front({ profile: p }: Props) {
   return (
     <div className="flex size-full flex-col items-center rounded-card border-4 border-double border-night/70 bg-[color-mix(in_oklab,var(--color-text)_86%,var(--color-sodium))] p-4 text-center text-night">
@@ -40,10 +41,12 @@ function Back({ profile: p, stats }: Props) {
       <p className="font-mono text-sm text-muted">
         <Placeholder value={p.handle} />
       </p>
-      <dl className="w-full border-y border-line py-3">
-        <dt className="text-xs text-muted">{t.stats}</dt>
-        <dd className="font-mono text-lg font-semibold text-signal">{stats ?? t.noStats}</dd>
-      </dl>
+      {p.stats && (
+        <dl className="w-full border-y border-line py-3">
+          <dt className="text-xs text-muted">{t.stats}</dt>
+          <dd className="mt-1 font-mono text-lg font-semibold text-signal">{stats ?? t.noStats}</dd>
+        </dl>
+      )}
       <ExternalLink href={p.url} className="inline-flex min-h-11 items-center font-semibold">
         {t.visit}
       </ExternalLink>

@@ -2,6 +2,25 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 8.5: Rogues cards wired to live stats
+- **Data:** each profile gets an optional `stats` field naming its endpoint (`github`, `leetcode`, `codeforces`). LinkedIn has none, so Penguin's back is the profile link only, with no stats box. Nothing in code keys off platform names.
+- **`RoguesGallery`:** after hydration, an IntersectionObserver (600 px margin) fetches each source in parallel through `fetchStats`, once the section is near.
+  - **Each back:** a pulsing skeleton (`role="status"`, named "Loading live stats", static under reduced motion) until its source answers, then the numbers, or **"Signal lost"** in evidence red with the link kept.
+  - **Joker:** repos, stars and followers, plus the contribution graph and yearly total when the server has `GITHUB_TOKEN`.
+  - **Riddler:** total solved, and Easy, Medium and Hard as solved / available with a bar each, plus the contest rating once rated.
+  - **Two-Face:** rating and rank, a rating-history sparkline (named "Rating history: 498 → 1451, 7 contests") and the contest count.
+- **Prerender:** handles, links and "—" for stats are in `dist/index.html`.
+- **`ContributionGraph`:** inline SVG of the last 26 weeks, aligned to start on a Sunday, with four signal shades by share of the busiest day. `aria-hidden`, since the total is given as text.
+- **`Sparkline`:** inline SVG polyline scaled to its own range with a non-scaling 2 px stroke and an accessible name. No chart library.
+- **Strings:** all new ones are in `ui.rogues`.
+- **Styleguide:** samples of both charts, since the live graph needs the token.
+- Checks (prod preview, CDP):
+  - **Lazy loading:** no `/api/stats` request while at the top. Scrolling to the section showed skeletons on the three stats backs, then three requests.
+  - **Live backs:** GitHub "18 repos 1 stars 4 followers", LeetCode "51 solved, Easy 25 / 979, Medium 21 / 2160, Hard 5 / 999", Codeforces "1451 specialist" with the sparkline. LinkedIn shows only its (TODO) link.
+  - **GitHub blocked** (CDP `Fetch.failRequest`): the Joker back read "Signal lost" with its GitHub link, and the others were unaffected. No console errors.
+  - **Styleguide charts (dev):** the graph drew 26 shaded columns (181 cells), and the sparkline drew.
+  - **Styleguide error:** it logs React's "synchronously unmount a root" error. The committed styleguide logs the same, so it predates this step and is dev-page only.
+
 ## 2026-12-12 · Step 8.4: LeetCode stats function
 - **`api/stats/leetcode.ts`:** one POST to LeetCode's site GraphQL endpoint (there is no public API) for `matchedUser` accepted counts, `userContestRanking` and `allQuestionsCount`. The handle comes from `profiles`.
   - **Returns:** solved easy, medium and hard plus the total, how many questions exist per difficulty (for "25 / 979"), and contest rating, attended count and top % (rating rounded). Contest stats are `null` until LeetCode has a rated contest.

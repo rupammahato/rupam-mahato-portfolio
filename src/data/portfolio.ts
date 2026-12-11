@@ -108,7 +108,18 @@ export const ui = {
     alias: "a.k.a.", // before the platform name on the poster
     flip: "Flip", // flip button; its accessible name is "Flip: <villain>"
     stats: "Live stats",
-    noStats: "—", // until the stats API lands (Phase 8)
+    noStats: "—", // without JavaScript (the prerender): stats load after hydration (8.5)
+    loading: "Loading live stats", // accessible name of the skeleton while stats load (8.5)
+    signalLost: "Signal lost", // a stats source that failed: the poster keeps just its link (8.5)
+    repos: "repos",
+    stars: "stars",
+    followers: "followers",
+    contributions: "contributions in the last year",
+    solved: "solved",
+    difficulty: { easy: "Easy", medium: "Medium", hard: "Hard" },
+    rating: "rating",
+    ratingHistory: "Rating history", // sparkline's accessible name, followed by "<first> → <last>, <n> contests"
+    contests: "contests",
     visit: "View profile",
   },
   contact: {
@@ -477,12 +488,13 @@ export type Profile = {
   handle: string;
   url: string;
   slug: string;
+  stats?: "github" | "leetcode" | "codeforces"; // which /api/stats/* endpoint feeds the poster's back (8.5); none: link only
 };
 
 export const profiles: Profile[] = [
-  { platform: "GitHub", villain: "Joker", handle: "rupammahato", url: "https://github.com/rupammahato", slug: "github" },
-  { platform: "LeetCode", villain: "Riddler", handle: "DarkKnight_05", url: "https://leetcode.com/u/DarkKnight_05/", slug: "leetcode" },
-  { platform: "Codeforces", villain: "Two-Face", handle: "DarkKnight05", url: "https://codeforces.com/profile/DarkKnight05", slug: "codeforces" },
+  { platform: "GitHub", villain: "Joker", handle: "rupammahato", url: "https://github.com/rupammahato", slug: "github", stats: "github" },
+  { platform: "LeetCode", villain: "Riddler", handle: "DarkKnight_05", url: "https://leetcode.com/u/DarkKnight_05/", slug: "leetcode", stats: "leetcode" },
+  { platform: "Codeforces", villain: "Two-Face", handle: "DarkKnight05", url: "https://codeforces.com/profile/DarkKnight05", slug: "codeforces", stats: "codeforces" },
   { platform: "LinkedIn", villain: "Penguin", handle: "TODO", url: "TODO", slug: "linkedin" }, // icon via react-icons/Devicon
 ];
 

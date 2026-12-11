@@ -45,7 +45,9 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `Skills` | DOM | none | `skills` | 2.7, 6.2, 6.4 | done (6.4: belt only on capable devices over the always-present grid; `aria-live` pouch announcement) |
 | `TrophyCard` | DOM | `trophy` | `trophies[]` | 2.8 | done |
 | `TrophyRoom` | DOM | none | `trophies` | 2.8, 7.1, 7.3 | done (3D gallery + story panel + mirror buttons on capable devices, else the 2.8 grid) |
-| `RoguesGallery` | DOM (stats fetched from `/api/stats/*` after hydration) | none | `profiles`, live stats | 2.9, 8.5 | done (DOM) |
+| `RoguesGallery` | DOM (stats fetched from `/api/stats/*` after hydration) | none | `profiles`, live stats | 2.9, 8.5 | done (8.5: live backs, skeletons, Signal lost) |
+| `ContributionGraph` | UI (inline SVG) | `days`, `weeks` | `/api/stats/github` contributions | 8.5 | done |
+| `Sparkline` | UI (inline SVG) | `values`, `label` | `/api/stats/codeforces` history | 8.5 | done |
 | `Footer` | DOM | none | `profile`, `profiles`, `ui`, `credits` | 2.10, 9.1, 9.3 | done (DOM) |
 
 ## 3D: Gotham Hero

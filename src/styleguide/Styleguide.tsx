@@ -7,6 +7,8 @@ import Figure from '../components/canvas/GothamHero/Figure.tsx'
 import ExternalLink from '../components/ui/ExternalLink.tsx'
 import Placeholder from '../components/ui/Placeholder.tsx'
 import ScreenPlaceholder from '../components/ui/ScreenPlaceholder.tsx'
+import ContributionGraph from '../components/ui/ContributionGraph.tsx'
+import Sparkline from '../components/ui/Sparkline.tsx'
 import StatBlock from '../components/ui/StatBlock.tsx'
 import TechList from '../components/ui/TechList.tsx'
 import TechIcon from '../components/ui/TechIcon.tsx'
@@ -427,6 +429,12 @@ function Sound() {
   )
 }
 
+// Sample year of contributions for the graph (8.5): the live one needs GITHUB_TOKEN, so it isn't otherwise visible.
+const sampleDays = Array.from({ length: 365 }, (_, i) => ({
+  date: new Date(Date.UTC(2025, 11, 12) + i * 86_400_000).toISOString().slice(0, 10),
+  count: (i * 7919) % 11 < 4 ? 0 : (i * 31) % 9,
+}))
+
 // Shared DOM primitives (2.1) with real data, plus TODO values to show the placeholders.
 function Primitives() {
   const project = projects[0]
@@ -443,6 +451,10 @@ function Primitives() {
           Email: <Placeholder value={profile.email} /> · Real value: <Placeholder value={profile.name} />
         </p>
         <Placeholder value="TODO" kind="block" />
+        <div className="grid max-w-md grid-cols-2 gap-6">
+          <ContributionGraph days={sampleDays} />
+          <Sparkline values={[498, 806, 1079, 1252, 1342, 1391, 1451]} label="Rating history sample" />
+        </div>
         <p className="flex flex-wrap gap-6">
           <ExternalLink href={profiles[0].url}>{profiles[0].platform}</ExternalLink>
           <ExternalLink href={project.github ?? 'TODO'}>GitHub</ExternalLink>

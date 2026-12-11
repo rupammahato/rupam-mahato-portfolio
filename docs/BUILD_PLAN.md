@@ -895,7 +895,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: http://localhost:5173/api/stats/leetcode; CHECK.
 
 ### Step 8.5: Rogues cards wired to live stats
-- Status: [ ] todo
+- Status: [x] done
 - Goal: The back of each poster shows live stats: a contribution mini-graph (Joker), solved puzzles (Riddler), a rating sparkline (Two-Face), and a profile link only (Penguin, LinkedIn has no public API).
 - Builds: `src/components/sections/RoguesGallery.tsx` (fetches `/api/stats/*` after hydration when the section nears the viewport; skeleton backs meanwhile), `src/components/ui/{ContributionGraph,Sparkline}.tsx` (inline SVG, no chart library)
 - Assets needed: none
