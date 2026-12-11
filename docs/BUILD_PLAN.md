@@ -246,9 +246,9 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 > The 1.1 audit (2026-12-11) found 41 slugs in Simple Icons, 3 in Devicon (1.2) and 14 needing glyphs: the 9 concept glyphs above (1.3–1.10, 1.12) plus 5 brands listed in 1.13a–e. `langgraph` turned out to be in Simple Icons.
 
 ### Step 1.13: Audit-driven glyphs
-- Status: [ ] todo
+- Status: [ ] todo (1.13a done)
 - Goal: Original glyphs for the 5 brand slugs the 1.1 audit couldn't resolve from Simple Icons or Devicon. Each is an original motif in the glyph spec, not the brand's logo. One sub-step each:
-  - **1.13a** `microsoftexcel` (Excel): spreadsheet grid with a bold X cell.
+  - **1.13a** `microsoftexcel` (Excel): spreadsheet grid with a bold X cell. Done: solid merged cell with the X cut out, `fog`, 0.5 KB.
   - **1.13b** `openai` (OpenAI API): six-lobed knot of interlocking rounded strokes, abstract (not the OpenAI blossom).
   - **1.13c** `pinecone` (Pinecone): stacked scale rows forming a cone, vector-dot accents.
   - **1.13d** `llamaindex` (LlamaIndex): index tabs on a stacked-document spine.

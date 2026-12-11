@@ -2,6 +2,15 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.13a: Glyph: Excel
+- `src/lib/glyphs.ts`: `microsoftexcel`, a spreadsheet frame whose large top-left (merged) cell is solid with a bold X cut out, and six small cells cut out along the right column and the bottom row. An original motif, not the Excel logo. In `fog` (#7FA7C9), because it sits with pandas and NumPy in the data group. 0.5 KB.
+- Revised after the first render: as an outline grid with a thin X it looked much lighter than the solid brand icons beside it. Making the X cell solid evens out the weight.
+- `src/data/portfolio.ts`: the stale "use Devicon" comment on Excel now says it is a custom glyph (Devicon has no Excel).
+- Checked by screenshot at 1× and 2×.
+- Audit: 41 Simple Icons, 3 Devicon, 10 glyphs, 4 monograms left.
+- Lint, typecheck and build pass.
+- Need from you: nothing.
+
 ## 2026-12-11 · Step 1.12: Glyph: bcrypt
 - `src/lib/glyphs.ts`: `bcrypt`, a padlock (round shackle, rounded body) with a slanted hash `#` cut out of the body. In `fog` (#7FA7C9) like the other tech-concept glyphs (SQL, RAG), 0.5 KB. The `#` is one outline hole plus its centre square, so nonzero fill keeps the crossings empty.
 - Kept as first drawn: it read cleanly at 20, 32 and 48 px (1× and 2×).

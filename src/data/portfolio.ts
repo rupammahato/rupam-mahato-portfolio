@@ -304,7 +304,7 @@ export const skills: Record<string, { name: string; slug: string }[]> = {
   "Data & Analytics": [
     { name: "pandas", slug: "pandas" },
     { name: "NumPy", slug: "numpy" },
-    { name: "Excel", slug: "microsoftexcel" }, // use Devicon
+    { name: "Excel", slug: "microsoftexcel" }, // custom glyph (not in Simple Icons or Devicon)
     { name: "PostHog", slug: "posthog" },
     { name: "Google Analytics 4", slug: "googleanalytics" },
     { name: "Microsoft Clarity", slug: "microsoftclarity" }, // check availability
