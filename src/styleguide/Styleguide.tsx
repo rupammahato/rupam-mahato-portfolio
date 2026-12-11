@@ -9,6 +9,7 @@ import TechIcon from '../components/ui/TechIcon.tsx'
 import { projects } from '../data/portfolio.ts'
 import { contrast } from '../lib/color.ts'
 import { token } from '../lib/token.ts'
+import * as rain from '../lib/audio/rain.ts'
 import { emblem } from '../lib/emblem.ts'
 import { cloudTextureUrl } from '../lib/textures/cloud.ts'
 import { goboTexture } from '../lib/textures/gobo.ts'
@@ -363,6 +364,38 @@ function Placeholders3D() {
   )
 }
 
+// Procedural sound (src/lib/audio). Nothing plays and no AudioContext exists until the button is clicked.
+function Sound() {
+  const [on, setOn] = useState(false)
+  const [peak, setPeak] = useState<number>()
+  useEffect(() => {
+    rain.measurePeak().then(setPeak)
+  }, [])
+  const toggle = () => {
+    if (rain.playing()) rain.stop()
+    else rain.start()
+    setOn(rain.playing())
+  }
+  return (
+    <Panel title="Sound (procedural)">
+      <div className="flex flex-wrap items-center gap-6">
+        <button
+          type="button"
+          onClick={toggle}
+          aria-pressed={on}
+          className="rounded-control border border-line px-4 py-2 font-mono text-sm text-text hover:border-signal"
+        >
+          {on ? 'Stop rain' : 'Play rain'}
+        </button>
+        <p className="font-mono text-xs text-muted">
+          offline peak (4 s):{' '}
+          <span id="rain-peak">{peak === undefined ? '…' : `${peak.toFixed(3)} (${(20 * Math.log10(peak)).toFixed(1)} dBFS)`}</span>
+        </p>
+      </div>
+    </Panel>
+  )
+}
+
 // Each glyph at 20/32/48 px between brand logos, to check it reads and matches their weight.
 function Glyphs() {
   const neighbours = ['python', 'postgresql', 'docker']
@@ -421,6 +454,7 @@ export default function Styleguide() {
       <CloudPuff />
       <ScreenPlaceholders />
       <Placeholders3D />
+      <Sound />
       <Glyphs />
       <Icons />
     </main>

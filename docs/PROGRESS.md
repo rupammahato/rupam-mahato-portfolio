@@ -2,6 +2,23 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.22: Ambient rain sound (procedural)
+- `src/lib/audio/rain.ts`: `start()`, `stop()`, `playing()`. It builds the rain in Web Audio with no files:
+  - a band-passed white-noise hiss (7.3 s buffer);
+  - a low-passed brown-noise rumble (11.1 s buffer). The two lengths never line up, and each buffer's first 50 ms is blended from its own continuation so the wrap has no jump;
+  - droplet ticks: 30 ms decaying noise bursts, band-passed at random 2–6 kHz, randomly panned, at random 12–72 ms gaps, scheduled 300 ms ahead.
+
+  The `AudioContext` is created only inside `start()`. Master gain ramps 0 → 0.5 over 600 ms on start and back to 0 on stop, then the context is closed.
+- `measurePeak()`: a self-check that renders 4 s offline (an `OfflineAudioContext` needs no gesture and plays nothing) and returns the peak. Result: **0.393 (−8.1 dBFS)**, so no clipping.
+- `/styleguide.html`: new "Sound (procedural)" panel with a Play/Stop rain button (`aria-pressed`) and the offline peak.
+- Checked by driving headless Chrome over the DevTools protocol (`--dump-dom` captures the page before audio rendering finishes):
+  - no autoplay warning on load, so no AudioContext exists before a click;
+  - with a real user-gesture click it plays, and a second click stops it;
+  - a synthetic click without a gesture is blocked by Chrome as expected.
+- Noticed while checking: the 3D placeholders panel (1.20) logs "Attempted to synchronously unmount a root while React was already rendering" twice in dev. It comes from R3F's `<Canvas>` under React StrictMode's double mount (it stays with my triangle-count refs removed), is dev-only, and doesn't affect rendering. I'll recheck it when the hero canvas lands in Phase 3.
+- Lint, typecheck and build pass. Site bundle unchanged (nothing imports it until the sound toggle).
+- Need from you: please press "Play rain" on `/styleguide.html` once and tell me if the mix sounds right (louder or softer, more drops or fewer). I can't listen to it.
+
 ## 2026-12-11 · Step 1.21: Batmobile placeholder (primitive)
 - `src/components/canvas/Batmobile/BatmobilePlaceholder.tsx`: a low-poly stand-in car facing +X, 4.6 m long. An extruded wedge side profile (low nose, canopy, raised tail) 1.6 m wide, four 12-sided wheels as separate meshes named `wheel-fl`/`wheel-fr`/`wheel-rl`/`wheel-rr` with `userData.wheel = true` (5.x spins them by name), red emissive tail-lights (`toneMapped={false}` so bloom can catch them later) and dim white headlights. 268 triangles (budget 800). `userData.placeholder = true` and a dev-only "PLACEHOLDER" tag, like the figure.
 - `/styleguide.html`: the "3D placeholders" panel now has two slots (figure on a ledge, car on a road slab), each with a live triangle count. The car is viewed from a rear three-quarter angle so the tail-lights show which end is the back.

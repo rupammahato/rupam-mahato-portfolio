@@ -332,7 +332,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: `/styleguide.html` 3D preview slot; CHECK.
 
 ### Step 1.22: Ambient rain sound (procedural)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: A rain loop synthesized with Web Audio (D6), so no audio files ship.
 - Builds: `src/lib/audio/rain.ts` (filtered noise layers + random droplet ticks, `start()`/`stop()` with fade, created only after a user gesture).
 - Assets needed: none (procedural)
