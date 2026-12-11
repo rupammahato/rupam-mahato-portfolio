@@ -199,7 +199,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: as the glyph spec above.
 
 ### Step 1.8: Glyph: BRD Authoring
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Original glyph for BRD authoring (document with a section list and a pen nib).
 - Builds: `brd` entry in `src/lib/glyphs.ts`
 - Assets needed: none (original)
