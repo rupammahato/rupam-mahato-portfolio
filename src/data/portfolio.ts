@@ -93,6 +93,9 @@ export const ui = {
   skills: {
     tabs: "Skill categories", // accessible name of the tab strip (2.7)
   },
+  trophies: {
+    stats: "Key numbers", // accessible name of each trophy's numbers (2.8)
+  },
   newTab: "opens in a new tab", // screen-reader suffix on external links (2.1)
   placeholder: {
     redacted: "Classified",

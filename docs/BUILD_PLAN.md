@@ -511,7 +511,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: Skills section: mouse over logos, then Tab and arrow keys through the tabs; CHECK.
 
 ### Step 2.8: Trophy Room (DOM)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Achievement cards with role, period, story, bullets and stats.
 - Builds: `src/components/sections/TrophyRoom.tsx`, `TrophyCard.tsx`
 - Assets needed: none

@@ -2,6 +2,16 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 2.8: Trophy Room (DOM)
+- `src/components/sections/TrophyCard.tsx`: role · period, title, story, then bullets and stats, styled as a lit display case (a faint sodium glow at the top).
+  - An empty `period` drops the " · " too ("Hero CoLabs").
+  - Empty `bullets` or `stats` render nothing: no empty list, divider or box ("IIT Bombay Action Plan" has neither).
+  - Stats sit at the bottom of the card, so the two cards in a row line up.
+- `src/components/sections/TrophyRoom.tsx`: the 4 trophies in a 2-column grid from md up, stacked on phones.
+- `src/data/portfolio.ts`: **DRAFT** `ui.trophies.stats: "Key numbers"`.
+- Checked at 1280 (screenshot): the stat rows of side-by-side cards share a bottom edge, and there are no empty elements. No horizontal overflow at 360.
+- Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 2.7: Skills (DOM)
 - `src/components/sections/Skills.tsx`: one tab per `skills` key (9 categories, D8), following the WAI-ARIA tabs pattern.
   - `role="tablist"`/`tab`/`tabpanel` with `aria-selected`/`aria-controls`/`aria-labelledby`, and a roving `tabIndex`.
