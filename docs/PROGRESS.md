@@ -2,6 +2,13 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Decision: no licensed assets (plan update, no step)
+- Your decision: you won't buy or supply licensed assets. I make every asset or use free ones, and each must look realistic and fit the noir theme. Follow-up choices: free sources may be **CC0 or CC-BY** (CC-BY credited in the footer), and designs are **original, inspired by the theme**, not copies of DC characters or the Batmobile.
+- `docs/BUILD_PLAN.md`: Phase 1 intro states the rule. 1.24 is now "Realistic caped figure (original)" (free base mesh plus my own cowl and cape, or built by me; posing tools agreed with you first). 1.25 is now "Realistic armoured car (original)". 1.26–1.29 are now realistic aged wanted posters I make, each built around a symbol (joker card with a cracked grin, question mark, scarred coin, umbrella and monocle). None are blocked on you any more. The footer step (2.10) adds a Credits line for CC-BY assets, and references in 2.9, 3.x and 5.x are updated.
+- `docs/ASSETS.md`: the figure, car and poster rows moved from "Awaiting user" to a new "Realistic assets made or sourced by me" table. Still waiting on you: the 3 project screenshots (1.30–1.32) and résumé links (1.33).
+- `PLAN.md`: figure, villain art and the IP note now say the same.
+- Need from you: nothing.
+
 ## 2026-12-11 · Step 1.22: Ambient rain sound (procedural)
 - `src/lib/audio/rain.ts`: `start()`, `stop()`, `playing()`. It builds the rain in Web Audio with no files:
   - a band-passed white-noise hiss (7.3 s buffer);

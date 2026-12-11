@@ -74,16 +74,23 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 | Hero loop (mobile / reduced motion) | hero fallback | captured from our own procedural scene | own | `public/video/hero-loop.webm`, `.mp4` | ≤ 2.5 MB each | todo (11.5) |
 | Hero poster frame | hero fallback, LCP image on mobile | frame from the same capture | own | `public/video/hero-poster.webp` | ≤ 120 KB | todo (11.5) |
 
+## Realistic assets made or sourced by me (free, original)
+
+Your decision (2026-12-11): no paid or licensed assets. I build these or use free CC0 / CC-BY sources (CC-BY credited in the footer); designs are original and inspired by the theme, never copies of DC characters, the Batmobile or logos.
+
+| Name | Used in | Source | License | File path | Size budget | Status |
+|---|---|---|---|---|---|---|
+| Caped figure model | hero ledge | original figure: free base mesh (CC0, or CC-BY) + my cowl and cape, or built by me | CC0 / CC-BY (record) / own | `public/models/figure.glb` | ≤ 1.5 MB (meshopt + webp) | placeholder done (1.20, 184 tris) → todo (1.24) |
+| Armoured car model | Experience road | original car: free realistic base (CC0 / CC-BY) restyled, or built by me in code | CC0 / CC-BY (record) / own | `public/models/car.glb` | ≤ 2 MB | placeholder done (1.21, 268 tris) → todo (1.25) |
+| Joker poster | Rogues: GitHub | made by me: aged wanted poster, worn joker card with a cracked grin | own | `public/posters/joker.webp` | ≤ 150 KB (800×1100) | placeholder (2.9) → todo (1.26) |
+| Riddler poster | Rogues: LeetCode | made by me: question-mark poster | own | `public/posters/riddler.webp` | ≤ 150 KB | placeholder (2.9) → todo (1.27) |
+| Two-Face poster | Rogues: Codeforces | made by me: scarred-coin poster | own | `public/posters/two-face.webp` | ≤ 150 KB | placeholder (2.9) → todo (1.28) |
+| Penguin poster | Rogues: LinkedIn | made by me: umbrella-and-monocle poster | own | `public/posters/penguin.webp` | ≤ 150 KB | placeholder (2.9) → todo (1.29) |
+
 ## Awaiting user (placeholders ship until supplied)
 
 | Name | Used in | Source | License | File path | Size budget | Status |
 |---|---|---|---|---|---|---|
-| Caped figure model | hero ledge | **you**: licensed GLB (CC-BY / Sketchfab Free Standard, no game rips) | to record | `public/models/figure.glb` | ≤ 1.5 MB (meshopt + webp) | placeholder done (1.20, 184 tris) → awaiting user asset (1.24) |
-| Batmobile model | Experience road | **you**: licensed GLB | to record | `public/models/batmobile.glb` | ≤ 2 MB | placeholder done (1.21, 268 tris) → awaiting user asset (1.25) |
-| Joker poster art | Rogues: GitHub | **you**: licensed or original art | to record | `public/posters/joker.webp` | ≤ 150 KB (800×1100) | placeholder (2.9) → awaiting user (1.26) |
-| Riddler poster art | Rogues: LeetCode | **you** | to record | `public/posters/riddler.webp` | ≤ 150 KB | placeholder (2.9) → awaiting user (1.27) |
-| Two-Face poster art | Rogues: Codeforces | **you** | to record | `public/posters/two-face.webp` | ≤ 150 KB | placeholder (2.9) → awaiting user (1.28) |
-| Penguin poster art | Rogues: LinkedIn | **you** | to record | `public/posters/penguin.webp` | ≤ 150 KB | placeholder (2.9) → awaiting user (1.29) |
 | Screenshot: Consistent Hashing LB | Batcomputer, project card | **you** (1600×1000) | own | `public/screens/consistent-hashing-lb.webp` | ≤ 250 KB | placeholder (1.19) → awaiting user (1.30) |
 | Screenshot: Megalith Website | Batcomputer, project card | **you** | own | `public/screens/megalith-website.webp` | ≤ 250 KB | placeholder (1.19) → awaiting user (1.31) |
 | Screenshot: Membition Chatbot | Batcomputer, project card | **you** | own | `public/screens/membition-chatbot.webp` | ≤ 250 KB | placeholder (1.19) → awaiting user (1.32) |

@@ -51,7 +51,7 @@ Rationale: recruiters look for experience & projects first; villains/profiles ar
 - **Atmosphere**: exponential fog, drei `<Clouds>`, instanced rain streaks, random lightning flash (ambient intensity spike), distant searchlights.
 - **Bat-Signal**: drei volumetric `<SpotLight>` with `useDepthBuffer()` for soft beam in fog; emblem projected onto clouds via `SpotLight.map` (gobo texture). Emblem = original bat silhouette (designed by us) or user-supplied asset.
 - **Glow**: selective bloom (`Selection` / `Select`) on windows, signal, beam only.
-- **Figure on ledge**: user-chosen GLB via `useGLTF` (check license — prefer CC-BY / Free Standard, never game rips). Cape: subtle vertex-shader wind wobble. Claude wires it in; does not sculpt the character.
+- **Figure on ledge**: realistic, original caped vigilante (not Batman's likeness) via `useGLTF`, made by Claude from a free CC0/CC-BY base or built from scratch; never paid assets or game rips (user decision 2026-12-11). Cape: subtle vertex-shader wind wobble.
 - **Camera**: slow idle drift + mouse parallax.
 - **DOM overlay**: name (SplitText reveal), cycling roles (typewriter), one-liner, scroll cue.
 
@@ -87,7 +87,7 @@ Rationale: recruiters look for experience & projects first; villains/profiles ar
   - LeetCode → **Riddler** (puzzles) — community LeetCode GraphQL proxy
   - Codeforces → **Two-Face** (rating swings) — official `codeforces.com/api/user.info`
   - LinkedIn → **Penguin** (businessman / networking)
-- Villain art = user-chosen, licensed art or stylized original posters.
+- Villain art = realistic original "wanted" posters made by Claude, each built around a symbol (card, question mark, coin, umbrella), not character likenesses.
 
 ### 4.8 Footer — Light the Signal
 - Button fires a mini bat-signal → opens contact form (EmailJS/Formspree).
@@ -136,7 +136,7 @@ public/models  public/textures  public/screens  public/audio
 7. Performance pass, mobile fallback, deploy
 
 ## 8. IP / assets note
-Batman, the bat emblem and villains are DC/Warner Bros. IP. Personal non-commercial fan portfolio is common but: pick models with clear licenses (CC-BY / Sketchfab Free Standard; avoid NonCommercial-only if unsure, never game rips). Claude builds scenes and wires in user-chosen assets; signal uses an original bat silhouette.
+Batman, the bat emblem and villains are DC/Warner Bros. IP. Personal non-commercial fan portfolio is common but: no paid or user-supplied licensed assets (user decision 2026-12-11): Claude makes every asset or uses free CC0 / CC-BY sources (CC-BY credited in the footer), never game rips. Designs are original and inspired by the theme (figure, car, villain posters, bat emblem), never copies of DC characters, the Batmobile or logos.
 
 ---
 

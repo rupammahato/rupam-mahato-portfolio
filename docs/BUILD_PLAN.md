@@ -131,7 +131,9 @@ Rules for every step that changes what's on screen:
 
 ## Phase 1: Asset pipeline
 
-Every asset gets its own step. Procedural 3D scene assets (city, windows, fog, clouds, rain, beam) are built in Phase 3. Character, vehicle and villain art is **never created or downloaded by me**: each gets a labeled placeholder here and an "awaiting user" ingestion step.
+Every asset gets its own step. Procedural 3D scene assets (city, windows, fog, clouds, rain, beam) are built in Phase 3.
+
+**Asset sourcing (your decision, 2026-12-11):** you will not buy or supply licensed assets. I make every asset myself or use free ones, and each must look realistic and fit the noir theme. Free sources: CC0 (no credit needed) or CC-BY (credited in the footer, 2.10); no paid or "editorial only" licences, no game rips. Designs are **original and inspired by the theme**, never copies of DC characters, the Batmobile or official logos (same rule as the emblem in 1.14). The figure, car and villain posters each get a labeled placeholder first (1.20, 1.21, 2.9), then a "realistic asset" step (1.24–1.29) that I do myself.
 
 ### Step 1.1: TechIcon resolver and icon audit
 - Status: [x] done
@@ -315,18 +317,18 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 
 ### Step 1.20: Figure placeholder (primitive)
 - Status: [x] done
-- Goal: A clearly labeled stand-in for the caped figure on the ledge until you supply a licensed GLB.
+- Goal: A clearly labeled stand-in for the caped figure on the ledge until the realistic model (1.24) replaces it.
 - Builds: `src/components/canvas/GothamHero/FigurePlaceholder.tsx` (extruded cowl/cape silhouette from primitives, flat dark material, `userData.placeholder = true`, small "PLACEHOLDER" tag visible in dev only).
-- Assets needed: none (primitive); real model awaiting user (1.24)
+- Assets needed: none (primitive); realistic model in 1.24
 - Depends on: 0.1
-- Done when: it reads as a crouched caped silhouette at hero distance; it is ≤ 500 triangles; it is listed in ASSETS.md as "placeholder → awaiting user asset".
+- Done when: it reads as a crouched caped silhouette at hero distance; it is ≤ 500 triangles; it is listed in ASSETS.md as "placeholder → todo (1.24)".
 - How to verify: `/styleguide.html` 3D preview slot (small canvas); CHECK.
 
 ### Step 1.21: Batmobile placeholder (primitive)
 - Status: [x] done
 - Goal: A labeled low-poly stand-in vehicle for the Experience road.
 - Builds: `src/components/canvas/Batmobile/BatmobilePlaceholder.tsx` (wedge body, 4 wheels, emissive tail-lights, `userData.placeholder = true`).
-- Assets needed: none (primitive); real model awaiting user (1.25)
+- Assets needed: none (primitive); realistic model in 1.25
 - Depends on: 0.1
 - Done when: it is recognisably a vehicle with a clear front and back; it is ≤ 800 triangles; the wheels are separate meshes (so they can spin).
 - How to verify: `/styleguide.html` 3D preview slot; CHECK.
@@ -349,57 +351,57 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - Done when: 5 consecutive plays sound different; peak level is under the rain bed + 6 dB; there is no clipping.
 - How to verify: `/styleguide.html` "Thunder" button; CHECK.
 
-### Step 1.24: Ingest figure model (awaiting user)
-- Status: [!] blocked: awaiting user asset
-- Goal: Replace the figure placeholder with your licensed GLB.
-- Builds: `public/models/figure.glb` (via `npx @gltf-transform/cli optimize --compress meshopt --texture-compress webp`), `src/components/canvas/GothamHero/Figure.tsx` (from `npx gltfjsx --types`), license line in ASSETS.md.
-- Assets needed: figure GLB from you (CC-BY or Sketchfab Free Standard; no game rips), plus its attribution text
+### Step 1.24: Realistic caped figure (original)
+- Status: [ ] todo
+- Goal: Replace the figure placeholder with a realistic, original caped vigilante crouched on the ledge: not Batman's likeness, suit or logo.
+- Builds: `public/models/figure.glb` (optimised with `npx @gltf-transform/cli optimize --compress meshopt --texture-compress webp`), `src/components/canvas/GothamHero/Figure.tsx` (from `npx gltfjsx --types`), source and licence line in ASSETS.md.
+- Assets needed: a free human base mesh (CC0, e.g. a MakeHuman export, or CC-BY with credit), posed in a crouch, with my own cowl and cape added; or built entirely by me if no suitable base exists. How it gets posed (any tool beyond `npx`) is agreed with you before I start.
 - Depends on: 1.20, 3.9
-- Done when: file ≤ 1.5 MB; the model sits on the ledge at the same scale as the placeholder; the cape wobble shader (3.9) applies to its cape mesh; attribution appears in the footer credits.
+- Done when: it reads as a realistic crouched caped figure at hero distance under the scene's lighting; file ≤ 1.5 MB; same scale and spot as the placeholder; the cape wobble shader (3.9) applies to its cape; any CC-BY credit appears in the footer credits.
 - How to verify: hero on desktop; `ls -l public/models/figure.glb`; CHECK.
 
-### Step 1.25: Ingest Batmobile model (awaiting user)
-- Status: [!] blocked: awaiting user asset
-- Goal: Replace the Batmobile placeholder with your licensed GLB.
-- Builds: `public/models/batmobile.glb` (gltf-transform as 1.24), `src/components/canvas/Batmobile/Batmobile.tsx` (gltfjsx), license line in ASSETS.md.
-- Assets needed: vehicle GLB from you (license as above), plus attribution
+### Step 1.25: Realistic armoured car (original)
+- Status: [ ] todo
+- Goal: Replace the car placeholder with a realistic, original armoured night car for the Experience road: not a copy of any Batmobile.
+- Builds: `public/models/car.glb` (gltf-transform as 1.24) or a detailed procedural model, `src/components/canvas/Batmobile/Car.tsx`, source and licence line in ASSETS.md.
+- Assets needed: a free realistic car model (CC0, or CC-BY with credit) restyled into an original armoured design, or built by me in code (bevelled panels, PBR paint, emissive lights).
 - Depends on: 1.21, 5.2
-- Done when: file ≤ 2 MB; it follows the road curve with correct heading; the wheels spin if they are separate nodes; attribution is credited.
+- Done when: it looks like a real vehicle under the road lighting; file ≤ 2 MB; it follows the road curve with correct heading; the wheels are separate nodes and spin; any CC-BY credit appears in the footer credits.
 - How to verify: Experience section on desktop; CHECK.
 
-### Step 1.26: Ingest Joker poster (awaiting user)
-- Status: [!] blocked: awaiting user asset
-- Goal: Use your licensed or original Joker art on the GitHub wanted poster.
-- Builds: `public/posters/joker.webp` (800×1100, quality ~80), `poster` field wired in data.
-- Assets needed: Joker art from you
+### Step 1.26: Villain poster: Joker (original, symbol-based)
+- Status: [ ] todo
+- Goal: A realistic aged "wanted" poster for the GitHub card, built around a symbol (a worn joker playing card with a cracked grin), not the character's likeness.
+- Builds: `public/posters/joker.webp` (800×1100, quality ~80), drawn on a canvas in the styleguide (aged paper, halftone print, grime, creases) and exported like the app icon (1.15); `poster` field wired in data.
+- Assets needed: none, or a CC0 paper/grime texture
 - Depends on: 2.9
-- Done when: ≤ 150 KB; the placeholder for this villain is gone; alt text comes from data.
+- Done when: ≤ 150 KB; looks like a real printed poster under the gallery lighting; the placeholder is gone; alt text comes from data.
 - How to verify: Rogues Gallery, GitHub card; CHECK.
 
-### Step 1.27: Ingest Riddler poster (awaiting user)
-- Status: [!] blocked: awaiting user asset
-- Goal: Riddler art on the LeetCode wanted poster.
+### Step 1.27: Villain poster: Riddler (original, symbol-based)
+- Status: [ ] todo
+- Goal: Same poster treatment for the LeetCode card, built around a question mark.
 - Builds: `public/posters/riddler.webp`, data `poster` field.
-- Assets needed: Riddler art from you
-- Depends on: 2.9
+- Assets needed: as 1.26
+- Depends on: 1.26
 - Done when: ≤ 150 KB; placeholder replaced; alt text from data.
 - How to verify: Rogues Gallery, LeetCode card; CHECK.
 
-### Step 1.28: Ingest Two-Face poster (awaiting user)
-- Status: [!] blocked: awaiting user asset
-- Goal: Two-Face art on the Codeforces wanted poster.
+### Step 1.28: Villain poster: Two-Face (original, symbol-based)
+- Status: [ ] todo
+- Goal: Same poster treatment for the Codeforces card, built around a coin scarred on one side.
 - Builds: `public/posters/two-face.webp`, data `poster` field.
-- Assets needed: Two-Face art from you
-- Depends on: 2.9
+- Assets needed: as 1.26
+- Depends on: 1.26
 - Done when: ≤ 150 KB; placeholder replaced; alt text from data.
 - How to verify: Rogues Gallery, Codeforces card; CHECK.
 
-### Step 1.29: Ingest Penguin poster (awaiting user)
-- Status: [!] blocked: awaiting user asset
-- Goal: Penguin art on the LinkedIn wanted poster.
+### Step 1.29: Villain poster: Penguin (original, symbol-based)
+- Status: [ ] todo
+- Goal: Same poster treatment for the LinkedIn card, built around an umbrella and monocle.
 - Builds: `public/posters/penguin.webp`, data `poster` field.
-- Assets needed: Penguin art from you
-- Depends on: 2.9
+- Assets needed: as 1.26
+- Depends on: 1.26
 - Done when: ≤ 150 KB; placeholder replaced; alt text from data.
 - How to verify: Rogues Gallery, LinkedIn card; CHECK.
 
@@ -521,14 +523,14 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - Status: [ ] todo
 - Goal: Wanted-poster cards that flip (hover, focus or tap) to the platform logo, handle and link.
 - Builds: `src/components/sections/RoguesGallery.tsx`, `src/components/ui/WantedPoster.tsx` (placeholder poster: "WANTED" type, villain name from data, original "?" silhouette; CSS 3D flip with `backface-visibility`), stats slot showing "—" until Phase 8
-- Assets needed: poster placeholders (this step); real posters awaiting user (1.26–1.29)
+- Assets needed: poster placeholders (this step); realistic posters made in 1.26–1.29
 - Depends on: 2.1
 - Done when: 4 cards render from `profiles`; flip works with mouse, keyboard (Enter/Space) and touch; under reduced motion the flip becomes a crossfade; the LinkedIn TODO renders as a placeholder.
 - How to verify: Rogues section at desktop and mobile emulation; CHECK.
 
 ### Step 2.10: Footer: Light the Signal (DOM)
 - Status: [ ] todo
-- Goal: Email, profile icons, résumé buttons, and the contact form markup (not yet submitting).
+- Goal: Email, profile icons, résumé buttons, a small "Credits" line for any CC-BY assets (from data), and the contact form markup (not yet submitting).
 - Builds: `src/components/sections/Footer.tsx`, `src/components/ui/ContactForm.tsx` (labelled fields, native validation, disabled submit until 9.2)
 - Assets needed: icons (1.1)
 - Depends on: 2.1
@@ -642,7 +644,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - Status: [ ] todo
 - Goal: The foreground rooftop and ledge with the placeholder figure, plus the cape wind shader ready for the real model.
 - Builds: `src/components/canvas/GothamHero/Rooftop.tsx` (procedural parapet, water tower, vents), `src/shaders/cape.ts` (vertex wind wobble, applied to the placeholder cape), placement of `FigurePlaceholder`
-- Assets needed: figure placeholder (1.20); real figure awaiting user (1.24)
+- Assets needed: figure placeholder (1.20); realistic figure (1.24)
 - Depends on: 3.2, 1.20
 - Done when: the figure is silhouetted against the signal glow; the cape moves subtly; the composition leaves room for the text overlay on the left.
 - How to verify: hero on desktop; CHECK.
@@ -749,7 +751,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - Status: [ ] todo
 - Goal: The Batmobile placeholder drives along the road as you scroll (D5).
 - Builds: pinned section with GSAP ScrollTrigger, progress mapped to a curve position and heading in `RoadCanvas.tsx`; chase camera
-- Assets needed: Batmobile placeholder (1.21); real model awaiting user (1.25)
+- Assets needed: car placeholder (1.21); realistic car (1.25)
 - Depends on: 5.1, 1.21
 - Done when: scrolling forward and back moves the car smoothly both ways; the pin releases cleanly at the end; there is no scroll-jacking (scroll speed is native).
 - How to verify: Experience section, scroll down and up; CHECK.
@@ -905,7 +907,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - Status: [ ] todo
 - Goal: Pointer-tracking tilt and a smoother 3D flip on desktop.
 - Builds: `src/components/ui/WantedPoster.tsx` (CSS transforms driven by pointer position; no WebGL)
-- Assets needed: posters awaiting user (1.26–1.29)
+- Assets needed: posters (1.26–1.29)
 - Depends on: 8.5
 - Done when: the tilt is ≤ 10°, eases back on leave, and is off for coarse pointers and reduced motion.
 - How to verify: Rogues section on desktop and mobile emulation; CHECK.
@@ -934,7 +936,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 
 ### Step 9.3: Footer links and credits
 - Status: [ ] todo
-- Goal: Email, profile icons, résumé buttons, and an asset credits line for licensed models and art.
+- Goal: Email, profile icons, résumé buttons, and an asset credits line for CC-BY models and textures.
 - Builds: `src/components/sections/Footer.tsx`, credits list generated from a `credits` array in data
 - Assets needed: résumé links awaiting user (1.33)
 - Depends on: 9.2
