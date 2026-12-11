@@ -17,6 +17,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `TechList` | UI | `slugs`, `label`, `size?` | `skills` (slug → name) | 2.1 | done |
 | `StatBlock` | UI | `value`, `label` | `*.stats`, `headlineStat` | 2.1 | done |
 | `Placeholder` | UI | `value`, `kind?` | any TODO value | 2.1 | done |
+| `Typewriter` | UI | `phrases` | `profile.roles` (via Hero) | 3.12 | done |
 | `ExternalLink` | UI | `href`, `children`, `className?` | URLs in data | 2.1 | done |
 | `StatCounter` | UI | `value`, `suffix`, `label` | `counters` | 2.3 | done |
 | `WantedPoster` | UI | `profile`, `stats?` | `profiles` | 2.9 | done (placeholder poster) |
@@ -34,7 +35,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 
 | Name | Type | Props | Data it reads | Built in step | Status |
 |---|---|---|---|---|---|
-| `Hero` | DOM | none | `profile` | 2.2, 3.12 | done (DOM) |
+| `Hero` | DOM | none | `profile`, `useUI.reducedMotion` | 2.2, 3.12 | done |
 | `WayneFile` | DOM | none | `profile`, `education`, `coursework`, `about`, `counters`, `profiles` | 2.3, 8.1 | done (DOM) |
 | `CaseFileCard` | DOM | `caseFile`, `variant?` | `experience[]` | 2.4 | done |
 | `CaseFiles` (evidence board) | DOM | none | `experience` | 2.5, 5.5 | done (DOM) |

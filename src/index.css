@@ -130,3 +130,14 @@
     color: var(--color-night);
   }
 }
+
+/* Hero name reveal (3.12): hidden until GSAP starts the reveal, visible after 2.5 s regardless (failsafe). */
+.hero-anim #hero h1 {
+  visibility: hidden;
+  animation: hero-failsafe 0s 2.5s forwards;
+}
+@keyframes hero-failsafe {
+  to {
+    visibility: visible;
+  }
+}

@@ -1,11 +1,17 @@
+import { useEffect, useRef } from 'react'
 import { profile, ui } from '../../data/portfolio.ts'
 import { emblem } from '../../lib/emblem.ts'
+import { useHydrated } from '../../lib/useHydrated.ts'
+import { useUI } from '../../store/useUI.ts'
 import LazyCanvas from '../canvas/shared/LazyCanvas.tsx'
+import Typewriter from '../ui/Typewriter.tsx'
 
 const heroScene = () => import('../canvas/GothamHero/HeroCanvas.tsx')
 
-// The no-WebGL hero (2.2): name, cycling roles, one-liner, location and a scroll cue over a static noir backdrop
-// (night sky, the signal on the clouds, a skyline). Phase 3 layers the 3D scene behind the same text.
+// The hero (2.2, 3.12): name, cycling roles, one-liner, location and a scroll cue over a static noir backdrop
+// (night sky, the signal on the clouds, a skyline), with the 3D scene behind it on capable devices (Phase 3).
+// The prerender is the static version; after hydration the name reveals (SplitText) and the roles type out,
+// unless reduced motion is on.
 
 // Roles fade through in pure CSS, so they cycle even in the prerendered page. Keyframes depend on the role count.
 const n = profile.roles.length
@@ -37,7 +43,37 @@ const skyline = (() => {
   return buildings
 })()
 
+// Name reveal (3.12): GSAP SplitText, loaded on demand so it isn't in the main chunk. aria: 'auto' keeps the name
+// readable as one word for screen readers (aria-label on the h1, the split characters hidden). Plays once.
+function useNameReveal(h1: React.RefObject<HTMLHeadingElement | null>) {
+  useEffect(() => {
+    const root = document.documentElement
+    if (!root.classList.contains('hero-anim') || !h1.current) return
+    let revert = () => {}
+    let cancelled = false
+    void Promise.all([import('gsap'), import('gsap/SplitText')]).then(([{ gsap }, { SplitText }]) => {
+      if (cancelled || !h1.current) return
+      gsap.registerPlugin(SplitText)
+      const split = SplitText.create(h1.current!, { type: 'chars', mask: 'chars', aria: 'auto' })
+      root.classList.remove('hero-anim')
+      const tween = gsap.from(split.chars, { yPercent: 110, duration: 0.9, ease: 'power4.out', stagger: 0.03, delay: 0.15 })
+      revert = () => {
+        tween.kill()
+        split.revert()
+      }
+    }).catch(() => root.classList.remove('hero-anim')) // chunk failed: show the name now, not after the failsafe
+    return () => {
+      cancelled = true
+      revert()
+    }
+  }, [h1])
+}
+
 export default function Hero() {
+  const h1 = useRef<HTMLHeadingElement>(null)
+  const hydrated = useHydrated()
+  const motion = useUI((s) => !s.reducedMotion)
+  useNameReveal(h1)
   return (
     <section id="hero" aria-label={ui.sections.hero.title} className="relative isolate flex min-h-svh items-center overflow-hidden">
       <style>{roleCss}</style>
@@ -53,21 +89,29 @@ export default function Hero() {
           ))}
         </svg>
         <LazyCanvas scene={heroScene} className="absolute inset-0" />
+        {/* contrast scrim: keeps the text readable over the brightest parts of the scene */}
+        <div className="absolute inset-0 bg-linear-to-r from-night/90 via-night/65 to-transparent md:via-night/55" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-night to-transparent" />
       </div>
 
       <div className="mx-auto w-full max-w-content px-safe py-24">
         <p className="text-kicker font-mono uppercase text-signal">{ui.sections.hero.kicker}</p>
-        <h1 className="mt-3 text-display">{profile.name}</h1>
+        <h1 ref={h1} className="mt-3 text-display">
+          {profile.name}
+        </h1>
         <p className="sr-only">
           {ui.hero.rolesLabel}: {profile.roles.join(', ')}
         </p>
-        <p aria-hidden="true" className="hero-roles mt-4 grid font-display text-xl font-semibold text-sodium sm:text-2xl">
-          {profile.roles.map((role, i) => (
-            <span key={role} className="hero-role" style={{ '--i': i } as React.CSSProperties}>
-              {role}
-            </span>
-          ))}
+        <p aria-hidden="true" className="hero-roles mt-4 grid min-h-[1.5em] font-display text-xl font-semibold text-sodium sm:text-2xl">
+          {hydrated && motion ? (
+            <Typewriter phrases={profile.roles} />
+          ) : (
+            profile.roles.map((role, i) => (
+              <span key={role} className="hero-role" style={{ '--i': i } as React.CSSProperties}>
+                {role}
+              </span>
+            ))
+          )}
         </p>
         <p className="mt-6 max-w-2xl text-lg text-text/90 sm:text-xl">{profile.oneLiner}</p>
         <p className="mt-4 font-mono text-sm text-muted">{profile.location}</p>

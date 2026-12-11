@@ -11,6 +11,10 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Hero name reveal (3.12): hide the name until GSAP takes over; CSS shows it after 2.5 s if that never happens. -->
+    <script>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('hero-anim')
+    </script>
   </head>
   <body>
     <div id="root"></div>

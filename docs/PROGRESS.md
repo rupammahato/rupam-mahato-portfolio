@@ -2,6 +2,27 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 3.12: Hero text overlay
+- **Name reveal:** `Hero.tsx` loads gsap + SplitText on demand, in their own chunks (27.6 kB + 3.4 kB gzip), not in the main bundle.
+  - The characters rise out of masks once, starting about 0.8 s after load.
+  - `aria: 'auto'` gives the h1 `aria-label="Rupam Mahato"` and hides the per-letter spans.
+  - An inline script in `index.html` adds `hero-anim` to `<html>` (skipped under reduced motion), and that class hides the name until the reveal starts.
+  - A 2.5 s CSS failsafe shows the name if GSAP never starts. If the import fails, `.catch` removes the class.
+- **Roles:** `src/components/ui/Typewriter.tsx` types, holds, erases and cycles the roles. It is aria-hidden, since the sr-only list already gives screen readers the roles. It only renders after hydration with motion allowed; otherwise the static 2.2 roles stay.
+- **Contrast scrim:** a left-to-right `night/90 → night/65 → transparent` gradient over the canvas.
+- Checks (prod preview, headless Chrome 1440×900):
+  - **Normal:** the class is removed and 22 characters are hidden from screen readers. The typewriter runs, the canvas mounts, and there are no hydration warnings or errors (only three.js's `Clock` deprecation notice).
+  - **Final frame:** the full name with the "p" descender intact; the text is readable over the scene.
+  - **Reduced motion:** no `hero-anim`, the name is visible at once, the static roles show, and there is no canvas.
+  - **GSAP chunks blocked:** the name is visible by 2.5 s via the failsafe; `.catch` ran at 3.2 s, when the blocked import rejected.
+  - **All app JS blocked:** the name is hidden at 1 s and visible at 3.2 s (the CSS failsafe).
+  - **JS off:** the name is visible.
+  - **Lighthouse accessibility:** 100.
+  - Headless CPU WebGL slows the 1.6 s reveal to about 15 s. That's an artefact of headless mode, not a bug.
+  - Not run: a live NVDA/VoiceOver pass. The aria structure was checked in the DOM.
+- Lint, typecheck and build pass.
+- **Phase 3 complete.**
+
 ## 2026-12-11 · Step 3.11: Camera: idle drift and mouse parallax
 - `src/components/canvas/GothamHero/CameraRig.tsx`:
   - **Idle drift:** slow, out-of-phase sines on position (±0.6 m across, ±0.25 m up), pitch and yaw.

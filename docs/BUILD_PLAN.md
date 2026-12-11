@@ -668,7 +668,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: hero on desktop, move the mouse and resize the window; tablet emulation shows idle drift only; CHECK.
 
 ### Step 3.12: Hero text overlay
-- Status: [ ] todo
+- Status: [x] done
 - Goal: The DOM hero becomes the overlay: SplitText name reveal, typewriter roles, one-liner and scroll cue.
 - Builds: `src/components/sections/Hero.tsx` (enhanced; GSAP SplitText + typewriter applied after hydration; the static DOM from 2.2 stays the prerendered output)
 - Assets needed: none
