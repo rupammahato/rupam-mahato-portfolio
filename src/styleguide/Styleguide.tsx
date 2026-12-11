@@ -10,6 +10,7 @@ import { projects } from '../data/portfolio.ts'
 import { contrast } from '../lib/color.ts'
 import { token } from '../lib/token.ts'
 import * as rain from '../lib/audio/rain.ts'
+import * as thunder from '../lib/audio/thunder.ts'
 import { emblem } from '../lib/emblem.ts'
 import { cloudTextureUrl } from '../lib/textures/cloud.ts'
 import { goboTexture } from '../lib/textures/gobo.ts'
@@ -368,9 +369,12 @@ function Placeholders3D() {
 function Sound() {
   const [on, setOn] = useState(false)
   const [peak, setPeak] = useState<number>()
+  const [strikes, setStrikes] = useState<{ peak: number; seconds: number }[]>()
   useEffect(() => {
     rain.measurePeak().then(setPeak)
+    thunder.measure().then(setStrikes)
   }, [])
+  const limit = peak === undefined ? undefined : peak * 2 // rain peak + 6 dB
   const toggle = () => {
     if (rain.playing()) rain.stop()
     else rain.start()
@@ -392,6 +396,29 @@ function Sound() {
           <span id="rain-peak">{peak === undefined ? '…' : `${peak.toFixed(3)} (${(20 * Math.log10(peak)).toFixed(1)} dBFS)`}</span>
         </p>
       </div>
+      <div className="flex flex-wrap items-center gap-3">
+        {[
+          { label: 'Thunder: overhead', distance: 0 },
+          { label: 'Thunder: mid', distance: 0.5 },
+          { label: 'Thunder: far', distance: 1 },
+        ].map((t) => (
+          <button
+            key={t.label}
+            type="button"
+            onClick={() => thunder.play(t.distance)}
+            className="rounded-control border border-line px-4 py-2 font-mono text-sm text-text hover:border-signal"
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+      <p id="thunder-check" className="font-mono text-xs text-muted">
+        5 offline overhead strikes (peak / length):{' '}
+        {strikes?.map((s) => `${s.peak.toFixed(3)} / ${s.seconds.toFixed(1)} s`).join(' · ') ?? '…'}
+        {strikes && limit !== undefined && (
+          <> · max {Math.max(...strikes.map((s) => s.peak)).toFixed(3)} vs limit {limit.toFixed(3)} (rain + 6 dB)</>
+        )}
+      </p>
     </Panel>
   )
 }

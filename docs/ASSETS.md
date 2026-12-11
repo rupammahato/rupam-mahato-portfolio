@@ -65,7 +65,7 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 | Name | Used in | Source | License | File path | Size budget | Status |
 |---|---|---|---|---|---|---|
 | Rain ambience | sound toggle | procedural Web Audio | own | `src/lib/audio/rain.ts` | 0 KB shipped | done (1.22) |
-| Thunder | lightning sync | procedural Web Audio | own | `src/lib/audio/thunder.ts` | 0 KB shipped | todo (1.23) |
+| Thunder | lightning sync | procedural Web Audio | own | `src/lib/audio/thunder.ts` | 0 KB shipped | done (1.23) |
 
 ## Video
 

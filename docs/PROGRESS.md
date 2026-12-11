@@ -2,6 +2,26 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.23: Thunder sound (procedural)
+- `src/lib/audio/thunder.ts`: `play(distance)`, where 0 is overhead and 1 is far.
+  - Each strike is a short high-passed white-noise crack (overhead to mid-distance only, duller with distance) plus a 3–9 s low-passed brown-noise rumble.
+  - The rumble has a random attack, 2–5 random swells and a random decay, played from a random point in a shared 12 s noise buffer.
+  - The sound lags the flash by up to ~3 s with distance, plus 50–400 ms of jitter.
+  - Everything goes through a soft limiter (`0.75·tanh(x/0.75)`), so no strike can exceed 0.75.
+  - It uses its own AudioContext, created on the first `play()` (call it only after a gesture). It shares `noise()` with rain.ts, which now exports it.
+- `measure(trials, distance)`: an offline self-check returning each strike's peak and length.
+- `/styleguide.html`: the Sound panel adds Thunder buttons (overhead, mid, far) and a line with 5 offline overhead strikes.
+- Results (offline renders):
+  - overhead peak median 0.54, range 0.39–0.69 over 30 strikes;
+  - mid 0.26–0.53; far 0.18–0.30;
+  - 5 consecutive strikes all differ in peak and length (e.g. 0.63 / 3.4 s · 0.47 / 5.0 s · 0.53 / 3.8 s · 0.49 / 7.0 s · 0.48 / 5.3 s).
+
+  The loudest stays under the rain's peak + 6 dB (≈ 0.79–0.87; rain peaks vary 0.396–0.432 per render), so there is no clipping.
+- Revised during tuning: without the limiter, random swells occasionally stacked to 1.14 (clipping). The limiter fixed that and let the typical overhead strike sit above the rain.
+- A real-gesture click plays with no console warnings (checked over the DevTools protocol; my own dev server on 5199 and headless Chrome, both stopped afterwards).
+- Lint, typecheck and build pass. Site bundle unchanged.
+- Need from you: please press the three Thunder buttons on `/styleguide.html` (ideally with rain playing) and tell me if it sounds right. I can't listen to it.
+
 ## 2026-12-11 · Decision: no licensed assets (plan update, no step)
 - Your decision: you won't buy or supply licensed assets. I make every asset or use free ones, and each must look realistic and fit the noir theme. Follow-up choices: free sources may be **CC0 or CC-BY** (CC-BY credited in the footer), and designs are **original, inspired by the theme**, not copies of DC characters or the Batmobile.
 - `docs/BUILD_PLAN.md`: Phase 1 intro states the rule. 1.24 is now "Realistic caped figure (original)" (free base mesh plus my own cowl and cape, or built by me; posing tools agreed with you first). 1.25 is now "Realistic armoured car (original)". 1.26–1.29 are now realistic aged wanted posters I make, each built around a symbol (joker card with a cracked grin, question mark, scarred coin, umbrella and monocle). None are blocked on you any more. The footer step (2.10) adds a Credits line for CC-BY assets, and references in 2.9, 3.x and 5.x are updated.

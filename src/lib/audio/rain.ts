@@ -1,11 +1,11 @@
 // Procedural rain ambience (step 1.22, D6): no audio files. Two looped noise beds whose lengths (7.3 s, 11.1 s)
 // never line up, so there is no audible loop point, plus randomly scheduled droplet ticks panned across the field.
-// start() must be called from a user gesture: the AudioContext is created there, never on load.
+// start() must be called from a user gesture: the AudioContext is created there, never on load. noise() is shared with thunder.ts.
 const VOLUME = 0.5
 const FADE = 0.6 // seconds, in and out
 const RATE = 44100
 
-function noise(ctx: BaseAudioContext, seconds: number, brown = false) {
+export function noise(ctx: BaseAudioContext, seconds: number, brown = false) {
   const n = Math.round(ctx.sampleRate * seconds)
   const fade = Math.round(ctx.sampleRate * 0.05)
   const raw = new Float32Array(n + fade) // 50 ms past the end, blended into the start below

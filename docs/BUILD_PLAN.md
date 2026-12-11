@@ -343,7 +343,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: `/styleguide.html` "Play rain" button; DevTools console shows no autoplay warnings; CHECK.
 
 ### Step 1.23: Thunder sound (procedural)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: A thunder crack-and-rumble one-shot, randomized each time, to sync with lightning.
 - Builds: `src/lib/audio/thunder.ts` (`play(distance)`: noise burst plus low-passed rumble, randomized delay and length).
 - Assets needed: none (procedural)
