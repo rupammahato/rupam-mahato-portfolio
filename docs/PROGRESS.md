@@ -2,6 +2,22 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 3.11: Camera: idle drift and mouse parallax
+- `src/components/canvas/GothamHero/CameraRig.tsx`:
+  - **Idle drift:** slow, out-of-phase sines on position (±0.6 m across, ±0.25 m up), pitch and yaw.
+  - **Mouse parallax:** desktop only, read from `window` `pointermove` because the text overlay sits above the canvas. Up to 1.2 m across, 0.5 m up, 0.03 rad yaw and 0.015 rad pitch.
+  - **Damping:** frame-rate independent, `1 − e^(−2.5·dt)` with dt capped at 0.1 s, so there's no jitter or jump after a stall.
+  - Tablets get drift only; reduced motion gets neither.
+  - **Framing:** the vertical FOV is max(50°, the angle that keeps a 31° horizontal half-angle), so the figure stays in frame on narrow screens. It is recomputed in the frame loop when the size changes.
+  - The camera uses YXZ rotation order for yaw/pitch. It owns the camera's pose, so the `<Canvas>` camera no longer sets a rotation.
+- Checks (figure position on screen, −1…1):
+  - 4:3 (1024×768): FOV 50°, x 0.84;
+  - 21:9 (2520×1080): FOV 50°, x 0.48;
+  - portrait tablet 768×1024: FOV 77.4°, x 0.87.
+  - Desktop: pointer at the right edge moved the camera from x 0.25 to 1.18 over 2.5 s, yaw −0.017.
+  - Touch tablet: the pointer had no effect; drift only.
+- Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 3.10: Lightning
 - `src/components/canvas/GothamHero/Lightning.tsx`: a strike every 8–20 s (the first 3–8 s after load).
   - Each strike is a double flicker: strike, dip, re-strike, decay, over 0.6 s.

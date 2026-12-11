@@ -659,7 +659,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: hero on desktop, wait about 30 s; CHECK.
 
 ### Step 3.11: Camera: idle drift and mouse parallax
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Slow idle drift plus damped mouse parallax.
 - Builds: `src/components/canvas/GothamHero/CameraRig.tsx`
 - Assets needed: none

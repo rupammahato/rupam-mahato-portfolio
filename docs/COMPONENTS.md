@@ -61,7 +61,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `Rooftop` | 3D canvas | none | none | 3.9 | done (with cape wind shader) |
 | `FigurePlaceholder` → `Figure` | 3D canvas | group props (`position`, `ref`, …) | none (GLB when supplied) | 1.20, 3.9, 1.24 | placeholder done; `Figure` todo |
 | `Lightning` | 3D canvas | none (dispatches a `lightning` window event) | `useUI.reducedMotion` | 3.10 | done |
-| `CameraRig` | 3D canvas | none | `useUI.reducedMotion` | 3.11 | todo |
+| `CameraRig` | 3D canvas | none | `useUI.reducedMotion` | 3.11 | done |
 
 ## 3D: Batcomputer (Projects)
 

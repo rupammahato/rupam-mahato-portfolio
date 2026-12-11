@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber'
 import { useState } from 'react'
 import { useUI } from '../../../store/useUI.ts'
 import BatSignal from './BatSignal.tsx'
+import CameraRig from './CameraRig.tsx'
 import City from './City.tsx'
 import CloudDeck from './CloudDeck.tsx'
 import Lightning from './Lightning.tsx'
@@ -23,7 +24,7 @@ export default function HeroCanvas() {
       shadows="percentage"
       dpr={quality === 'high' ? [1, 1.5] : 1}
       gl={{ antialias: false, powerPreference: 'high-performance' }}
-      camera={{ position: [0, 42, 0], rotation: [0.12, 0, 0], fov: 50, near: 0.1, far: 2500 }}
+      camera={{ position: [0, 42, 0], fov: 50, near: 0.1, far: 2500 }}
       onCreated={(state) => {
         setReady(true)
         if (import.meta.env.DEV) (window as unknown as { __r3f: unknown }).__r3f = state // for scripted checks
@@ -32,6 +33,7 @@ export default function HeroCanvas() {
     >
       <color attach="background" args={[FOG]} />
       <fogExp2 attach="fog" args={[FOG, 0.0021]} />
+      <CameraRig />
       <Sky />
       <Lightning />
       <CloudDeck />
