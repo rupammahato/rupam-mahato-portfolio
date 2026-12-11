@@ -42,7 +42,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `ProjectCard` (+ exported `ProjectDetails`: `project`, `id`, `headingRef?`) | DOM | `project` | `projects[]` | 2.6, 4.5 | done |
 | `Projects` | DOM | none | `projects`, `ui.projects.open/back`, `useUI` | 2.6, 4.4, 4.6 | done (3D Batcomputer on capable devices, cards otherwise) |
 | `ProjectPanel` | DOM | `project`, `onClose`, `headingRef` | `projects[]`, `ui.projects.back` | 4.5 | done |
-| `Skills` | DOM | none | `skills` | 2.7, 6.2, 6.4 | done (tabs share `useUI.activeCategory` with the belt; 6.4 adds the switch) |
+| `Skills` | DOM | none | `skills` | 2.7, 6.2, 6.4 | done (6.4: belt only on capable devices over the always-present grid; `aria-live` pouch announcement) |
 | `TrophyCard` | DOM | `trophy` | `trophies[]` | 2.8 | done |
 | `TrophyRoom` | DOM | none | `trophies` | 2.8, 7.3 | done (DOM) |
 | `RoguesGallery` | DOM (stats fetched from `/api/stats/*` after hydration) | none | `profiles`, live stats | 2.9, 8.5 | done (DOM) |

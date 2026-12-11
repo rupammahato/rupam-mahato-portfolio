@@ -95,6 +95,7 @@ export const ui = {
   },
   skills: {
     tabs: "Skill categories", // accessible name of the tab strip (2.7)
+    pouchOpen: "pouch open:", // live announcement when the belt opens a pouch: "<category> pouch open: <skills>" (6.4)
   },
   trophies: {
     stats: "Key numbers", // accessible name of each trophy's numbers (2.8)

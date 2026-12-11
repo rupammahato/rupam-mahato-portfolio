@@ -2,6 +2,17 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 6.4: Skills fallback and accessibility pass
+- **Fallback:** the capability switch was already structural from 6.1. The 2.7 tabs and logo grid always render, and the belt is added above them only when `wants3D`, so it never replaces or hides anything.
+- **Announcement:** when the belt is shown, a visually hidden `aria-live="polite"` `aria-atomic` paragraph says "<category> pouch open: <skill names>" (string in `ui.skills.pouchOpen`). A pouch click is otherwise silent, because the canvas is `aria-hidden` and focus stays put. It is one text node, so every screen reader reads the whole sentence, and it is silent on load because live regions only announce changes.
+- Checks (prod preview, real GPU, CDP):
+  - **Fallback modes:** phone, reduced motion and `--disable-3d-apis` each get 9 tabs, the Languages logos with accessible names (Python, C++, JavaScript, TypeScript, SQL) and no live region. No `BeltCanvas` or other 3D chunk was requested, and there were no errors.
+  - **Desktop:** loads `BeltCanvas`.
+  - **Announcements:** clicking the AI / ML pouch changed it to "AI / ML pouch open: OpenAI API, LangChain, LangGraph, LlamaIndex, RAG". A second pouch and ArrowLeft on the tabs updated it the same way.
+  - **Accessibility tree:** Chrome lists it as a polite live region with one text child.
+  - **Not tested:** I didn't run a real screen reader (NVDA or Narrator), only the accessibility tree.
+- **Phase 6 complete.**
+
 ## 2026-12-12 · Step 6.3: Pop-out logos and charge meters
 - **`UtilityBelt/logoShapes.ts`:** turns a slug into flat `ShapeGeometry` parts, one per fill colour, fitted to a 0.19-unit square. It is built once per slug and cached as a promise, so reopening a pouch builds nothing.
   - **Source:** the same as the DOM icons (`lib/icons.ts`). Simple Icons and original glyphs come from their path. The two Devicon logos (AWS, OAuth) come from their local SVG, fetched once, and keep their own colours.

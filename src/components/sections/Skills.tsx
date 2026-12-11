@@ -74,10 +74,17 @@ export default function Skills() {
       {/* the utility belt (6.1) above the tabs on capable devices: clicking a pouch selects its tab and the tabs
           open pouches, through useUI.activeCategory (6.2) */}
       {capable && (
-        <LazyCanvas
-          scene={beltScene}
-          className="relative mt-10 h-[min(55svh,30rem)] overflow-hidden rounded-card border border-line bg-night"
-        />
+        <>
+          <LazyCanvas
+            scene={beltScene}
+            className="relative mt-10 h-[min(55svh,30rem)] overflow-hidden rounded-card border border-line bg-night"
+          />
+          {/* the canvas is aria-hidden: say which pouch opened and what's in it (6.4). Silent on load, since live
+              regions only announce changes; mobile, reduced motion and no-WebGL get the plain grid and no belt */}
+          <p aria-live="polite" aria-atomic="true" className="sr-only">
+            {`${categories[active][0]} ${ui.skills.pouchOpen} ${categories[active][1].map((x) => x.name).join(', ')}`}
+          </p>
+        </>
       )}
       <div
         role="tablist"

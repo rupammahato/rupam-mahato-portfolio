@@ -815,7 +815,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: open each pouch; CHECK.
 
 ### Step 6.4: Skills fallback and accessibility pass
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Make sure the belt never hides information.
 - Builds: capability switch in `Skills.tsx`; `aria-live` announcement of the open category
 - Assets needed: none
