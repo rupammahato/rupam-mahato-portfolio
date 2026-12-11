@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useUI } from '../../../store/useUI.ts'
 import City from './City.tsx'
 import CloudDeck from './CloudDeck.tsx'
+import Rain from './Rain.tsx'
 import Sky, { FOG } from './Sky.tsx'
 
 const debug = new URLSearchParams(location.search).has('debug')
@@ -27,6 +28,7 @@ export default function HeroCanvas() {
       <fogExp2 attach="fog" args={[FOG, 0.0021]} />
       <Sky />
       <CloudDeck />
+      <Rain />
       <hemisphereLight args={['#3a4a66', '#0a0c10', 0.9]} />
       <City />
       <mesh rotation-x={-Math.PI / 2} position={[0, -0.1, -800]}>

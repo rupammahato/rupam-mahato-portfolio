@@ -2,6 +2,17 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 3.5: Rain
+- `src/shaders/rain.ts`:
+  - `rainGeometry(count)`: two vertices per drop sharing a seeded random seed, plus a 0/1 tail flag.
+  - `rainMaterial()`: a `ShaderMaterial` with additive blending and fog chunks.
+  - The vertex shader does all the motion: fall (26 m/s ±15% per drop), wind slant (0.22 m across per metre fallen) and wrap inside a 180 × 140 × 320 m box that starts 6 m in front of the camera and follows it.
+  - The tail vertex trails 1.4 m up-wind and is dimmer. Drops fade from 60 m to the back of the box, and in fog.
+- `src/components/canvas/GothamHero/Rain.tsx`: one `lineSegments` draw call; 12,000 drops on high, 6,000 on medium.
+- No per-frame JavaScript loop over drops: the only per-frame work is one `uTime` uniform.
+- Checked by screenshot at 1280×720: the streaks read in front of the near buildings and in the gaps behind them, with a faint haze over the far city. 5 draw calls in the scene so far.
+- Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 3.4: Fog and clouds
 - `HeroCanvas`:
   - `FogExp2` (#151A22, density 0.0021): about 50% fog at 400 m and 80% at 600 m, so the far city dissolves.

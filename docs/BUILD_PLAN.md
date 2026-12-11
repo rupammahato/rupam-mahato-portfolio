@@ -605,7 +605,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: hero on desktop; Network panel has no external texture requests; CHECK.
 
 ### Step 3.5: Rain
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Instanced rain streaks with wind slant, moving entirely on the GPU.
 - Builds: `src/components/canvas/GothamHero/Rain.tsx`, `src/shaders/rain.ts` (vertex-shader fall and wrap; count per quality tier)
 - Assets needed: none (procedural)
