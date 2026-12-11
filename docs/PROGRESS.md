@@ -2,6 +2,14 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.9: Glyph: Requirements Traceability
+- `src/lib/glyphs.ts`: `traceability`, two columns of three rounded rows; connectors cross in an X between the top two pairs (each requirement traced to a different item) and run straight between the bottom pair. In `sodium` (#FFB347), 0.8 KB (six rounded rows make the path longer; still under the 1 KB budget).
+- Revised after the first render: the connectors floated in gaps between the rows and read as a loose "X" and "–". They now attach to the rows and are longer.
+- Checked by screenshot at 1× and 2×.
+- Audit: 41 Simple Icons, 3 Devicon, 7 glyphs, 7 monograms left.
+- Lint, typecheck and build pass.
+- Need from you: nothing.
+
 ## 2026-12-11 · Step 1.8: Glyph: BRD Authoring
 - `src/lib/glyphs.ts`: `brd`, a document with a folded corner, a title bar and three bulleted section lines (different lengths) cut out of it, with a fountain-pen nib (breather hole and slit) tilted 14° toward the page. In `sodium` (#FFB347), 0.5 KB.
 - Revised after the first render: four evenly cut rows made the page look like a spreadsheet at 20 px (it would clash with the Excel glyph in 1.13a), so I added the folded corner and title bar and varied the line lengths.

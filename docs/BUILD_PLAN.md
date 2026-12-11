@@ -208,7 +208,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: as the glyph spec above.
 
 ### Step 1.9: Glyph: Requirements Traceability
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Original glyph for traceability (two columns of rows linked by connector lines).
 - Builds: `traceability` entry in `src/lib/glyphs.ts`
 - Assets needed: none (original)

@@ -32,7 +32,7 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 | Glyph: Wireframing | Skills | original (browser window + layout blocks, `sodium`) | own | `src/lib/glyphs.ts` | ≤ 1 KB · actual 0.5 KB | done (1.6) |
 | Glyph: User Flows | Skills | original (start node branching to two screens, `sodium`) | own | `src/lib/glyphs.ts` | ≤ 1 KB · actual 0.4 KB | done (1.7) |
 | Glyph: BRD Authoring | Skills | original (document with sections + pen nib, `sodium`) | own | `src/lib/glyphs.ts` | ≤ 1 KB · actual 0.5 KB | done (1.8) |
-| Glyph: Requirements Traceability | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.9) |
+| Glyph: Requirements Traceability | Skills | original (two linked columns of rows, `sodium`) | own | `src/lib/glyphs.ts` | ≤ 1 KB · actual 0.8 KB | done (1.9) |
 | Glyph: Unit-Economics Modeling | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.10) |
 | Glyph: OAuth 2.0 | Skills | not needed: Devicon has it (1.2) | n/a | n/a | n/a | skipped (1.11) |
 | Glyph: bcrypt | Skills | original | own | `src/lib/glyphs.ts` | ≤ 1 KB | todo (1.12) |
