@@ -9,7 +9,7 @@ export default function RoguesGallery() {
     <SectionShell id="rogues" kicker={s.kicker} title={s.title}>
       <ul className="mt-10 grid grid-cols-1 gap-8 min-[480px]:grid-cols-2 lg:grid-cols-4">
         {profiles.map((p) => (
-          <li key={p.platform}>
+          <li key={p.platform} className="mx-auto w-full max-w-72">
             <WantedPoster profile={p} />
           </li>
         ))}

@@ -2,6 +2,29 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 2.10: Footer: Light the Signal (DOM)
+- `src/components/sections/Footer.tsx`: a `<footer>` holding the Contact section and the bottom bar.
+  - Intro line.
+  - "Light the Signal" button with the emblem in an ellipse. It is a link to the form, so it works without JS; the animation is 9.1.
+  - Email: a `mailto:` link, or the "Classified" bar while it is TODO (now).
+  - Tech and Product résumé links (TODO → disabled "Classified").
+  - Profile icon links at 44 px, each named "<platform> (opens in a new tab)". The LinkedIn TODO is a dimmed icon, not a link.
+  - Bottom bar: "© <year> Rupam Mahato", plus a "Credits:" line that appears only when `credits` has entries.
+- `src/components/ui/ContactForm.tsx`: a plain `POST` form (works without JS once Formspree exists, 9.2).
+  - Visible labels wrap each field.
+  - Fields: name (`autocomplete="name"`), email (`type="email"`, `autocomplete="email"`) and message, all `required` with length limits.
+  - While `profile.contactForm` is TODO, "Send" is disabled and described by "The form opens soon.".
+- `src/data/portfolio.ts`:
+  - new `credits: Credit[]` (asset, author, license, url), empty because every asset so far is original;
+  - **DRAFT** `ui.contact` copy: intro "Got a case that needs cracking? Light the signal and I'll be there.", button and field labels, "The form opens soon.".
+- `src/App.tsx`: renders the 7 sections explicitly in `<main>`, then `<Footer />`. The leftover generic `SectionShell` loop is gone.
+- Fix from 2.9: posters are capped at 18 rem wide in the single-column phone layout.
+- Checks:
+  - 3 labelled fields with the right `autocomplete`, and Send disabled;
+  - no horizontal overflow at 360 and 1280;
+  - `node scripts/list-todos.ts` still lists only the known TODOs.
+- Lint (the impure `Date` warning was fixed by moving the year to module scope), typecheck and build pass.
+
 ## 2026-12-11 · Step 2.9: Rogues Gallery (DOM)
 - `src/components/ui/WantedPoster.tsx`: a placeholder wanted poster until the symbol posters of 1.26–1.29.
   - Front: warm paper, "WANTED", an original head-and-shoulders silhouette with a signal-yellow "?", the villain's name and "a.k.a. <platform>".

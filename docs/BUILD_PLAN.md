@@ -529,7 +529,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: Rogues section at desktop and mobile emulation; CHECK.
 
 ### Step 2.10: Footer: Light the Signal (DOM)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Email, profile icons, résumé buttons, a small "Credits" line for any CC-BY assets (from data), and the contact form markup (not yet submitting).
 - Builds: `src/components/sections/Footer.tsx`, `src/components/ui/ContactForm.tsx` (labelled fields, native validation, disabled submit until 9.2)
 - Assets needed: icons (1.1)

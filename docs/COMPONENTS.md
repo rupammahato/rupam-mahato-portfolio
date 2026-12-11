@@ -20,7 +20,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `ExternalLink` | UI | `href`, `children`, `className?` | URLs in data | 2.1 | done |
 | `StatCounter` | UI | `value`, `suffix`, `label` | `counters` | 2.3 | done |
 | `WantedPoster` | UI | `profile`, `stats?` | `profiles` | 2.9 | done (placeholder poster) |
-| `ContactForm` | UI | none | `ui`, `profile.email`, `profile.contactForm` | 2.10, 9.2 | todo |
+| `ContactForm` | UI | none | `ui`, `profile.email`, `profile.contactForm` | 2.10, 9.2 | done (markup; submit in 9.2) |
 | `ContributionGraph` | UI | `weeks` | GitHub stats | 8.5 | todo |
 | `Sparkline` | UI | `points` | Codeforces rating history | 8.5 | todo |
 | `Loader` | UI | none | `ui.boot` | 10.1 | todo |
@@ -45,7 +45,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `TrophyCard` | DOM | `trophy` | `trophies[]` | 2.8 | done |
 | `TrophyRoom` | DOM | none | `trophies` | 2.8, 7.3 | done (DOM) |
 | `RoguesGallery` | DOM (stats fetched from `/api/stats/*` after hydration) | none | `profiles`, live stats | 2.9, 8.5 | done (DOM) |
-| `Footer` | DOM | none | `profile`, `profiles`, `ui`, `credits` | 2.10, 9.1, 9.3 | todo |
+| `Footer` | DOM | none | `profile`, `profiles`, `ui`, `credits` | 2.10, 9.1, 9.3 | done (DOM) |
 
 ## 3D: Gotham Hero
 

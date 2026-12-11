@@ -104,6 +104,23 @@ export const ui = {
     noStats: "—", // until the stats API lands (Phase 8)
     visit: "View profile",
   },
+  contact: {
+    intro: "Got a case that needs cracking? Light the signal and I'll be there.", // (2.10)
+    signal: "Light the Signal", // the signal button (animated in 9.1)
+    email: "Email",
+    resumes: "Résumé",
+    resumeTech: "Tech résumé",
+    resumeProduct: "Product résumé",
+    profiles: "Profiles",
+    credits: "Credits", // before the CC-BY asset list in the footer
+    form: {
+      name: "Name",
+      email: "Email",
+      message: "Message",
+      submit: "Send",
+      pending: "The form opens soon.", // shown while profile.contactForm is TODO (until 9.2)
+    },
+  },
   newTab: "opens in a new tab", // screen-reader suffix on external links (2.1)
   placeholder: {
     redacted: "Classified",
@@ -451,6 +468,12 @@ export const profiles: Profile[] = [
   { platform: "Codeforces", villain: "Two-Face", handle: "DarkKnight05", url: "https://codeforces.com/profile/DarkKnight05", slug: "codeforces" },
   { platform: "LinkedIn", villain: "Penguin", handle: "TODO", url: "TODO", slug: "linkedin" }, // icon via react-icons/Devicon
 ];
+
+// ---------- Asset credits ----------
+// One entry per CC-BY asset (CC0 needs none); the footer lists them. Empty: every asset so far is original.
+export type Credit = { asset: string; author: string; license: string; url: string };
+
+export const credits: Credit[] = [];
 
 // ---------- Hero / About counters ----------
 export type Counter = { value: number; suffix: string; label: string };
