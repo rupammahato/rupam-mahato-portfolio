@@ -60,7 +60,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `Searchlights` | 3D canvas | none | none | 3.7 | done |
 | `PostFX` | 3D canvas | none | `useUI.quality` | 3.8 | done |
 | `Rooftop` | 3D canvas | none | none | 3.9 | done (with cape wind shader) |
-| `FigurePlaceholder` → `Figure` | 3D canvas | group props (`position`, `ref`, …) | none (GLB when supplied) | 1.20, 3.9, 1.24 | placeholder done; `Figure` todo |
+| `Figure` | 3D canvas | group props (`position`, `ref`, …) | none (built in code) | 1.20, 3.9, 1.24 | done (replaced `FigurePlaceholder`) |
 | `Lightning` | 3D canvas | none (dispatches a `lightning` window event) | `useUI.reducedMotion` | 3.10 | done |
 | `CameraRig` | 3D canvas | none | `useUI.reducedMotion` | 3.11 | done |
 

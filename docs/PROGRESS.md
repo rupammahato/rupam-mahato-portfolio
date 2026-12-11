@@ -2,6 +2,22 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.24: Realistic caped figure (built in code)
+- Done early, at your request: the hero's figure wasn't visible. You chose building it in code over a base mesh posed in Blender.
+- **`Figure.tsx`** replaces `FigurePlaceholder`. It's an original caped vigilante, not anyone's likeness.
+  - **Pose:** a deep crouch, with posed capsule limbs and ellipsoid torso and head. Left knee up with the forearm across it, right hand low, head forward.
+  - **Cowl:** two short ears.
+  - **Cape:** a procedural cloth sheet hung from a collar. It drapes over the hunched back with folds that deepen towards an uneven hem, and the 3.9 wind shader moves it (pivot moved to the new collar height).
+  - **Size:** about 11k triangles, with no asset file.
+- **Why it was invisible, and the fixes** (each checked on the real GPU at your 1913×908):
+  - **Albedo:** near-black albedo turned it into a hole. It's now dark grey: suit `#3b414d`, cape `#353a45`.
+  - **Angle:** seen from the back it was just a cape. It's now side-on, watching the signal, because a crouch reads best in profile.
+  - **Scale:** ×1.25, about 1.3 m crouched, so it holds the frame at 12 m.
+  - **Pier:** it crouches on a new stone corner pier, 1 m above the parapet, so it breaks the skyline.
+  - **Lights:** two narrow lights of its own: a warm spill from the signal lamp beside it, and a cold rim from beyond the parapet. Both cut off just past the figure, after the first try pooled on the wet roof.
+- The styleguide's 3D panel now shows `Figure` (budget 15k triangles).
+- **Not done:** a sculpted face or musculature. At hero distance (about 130 px) it doesn't show; a close-up would need a real mesh.
+
 ## 2026-12-11 · Fix: black hero on Intel GPUs
 - You reported the hero as empty and black. Reproduced on this laptop's Intel UHD Graphics (ANGLE/Direct3D 11): the hero canvas rendered solid black with no errors.
   - `?quality=low` (no post-FX) and `medium` (post-FX without MSAA) both rendered fine. Only high, the desktop default, was black.

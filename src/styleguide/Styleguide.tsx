@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Canvas } from '@react-three/fiber'
 import type { Object3D } from 'three'
 import BatmobilePlaceholder from '../components/canvas/Batmobile/BatmobilePlaceholder.tsx'
-import FigurePlaceholder from '../components/canvas/GothamHero/FigurePlaceholder.tsx'
+import Figure from '../components/canvas/GothamHero/Figure.tsx'
 import ExternalLink from '../components/ui/ExternalLink.tsx'
 import Placeholder from '../components/ui/Placeholder.tsx'
 import ScreenPlaceholder from '../components/ui/ScreenPlaceholder.tsx'
@@ -336,11 +336,11 @@ function Placeholders3D() {
     setTris((t) => (t[key] === n ? t : { ...t, [key]: n })) // same state bails out, so a fresh ref fn can't loop
   }
   const slots = [
-    { key: 'figure' as const, budget: 500, camera: [2.2, 1.6, 5.5], look: 0.8, ground: [4, 0.5, 1.2] },
+    { key: 'figure' as const, budget: 15000, camera: [2.2, 1.4, 4.5], look: 0.6, ground: [4, 0.5, 1.2] },
     { key: 'car' as const, budget: 800, camera: [-4.5, 2.4, 7], look: 0.5, ground: [9, 0.5, 4] },
   ]
   return (
-    <Panel title="3D placeholders">
+    <Panel title="3D figure and placeholders">
       <div className="grid gap-4 md:grid-cols-2">
         {slots.map((s) => (
           <div key={s.key} className="space-y-2">
@@ -356,11 +356,11 @@ function Placeholders3D() {
                   <boxGeometry args={s.ground as [number, number, number]} />
                   <meshStandardMaterial color={token('control')} roughness={1} />
                 </mesh>
-                {s.key === 'figure' ? <FigurePlaceholder ref={count('figure')} /> : <BatmobilePlaceholder ref={count('car')} />}
+                {s.key === 'figure' ? <Figure ref={count('figure')} /> : <BatmobilePlaceholder ref={count('car')} />}
               </Canvas>
             </div>
             <p className="font-mono text-xs text-muted">
-              {s.key === 'figure' ? 'FigurePlaceholder' : 'BatmobilePlaceholder'}: {tris[s.key]} triangles (budget {s.budget})
+              {s.key === 'figure' ? 'Figure' : 'BatmobilePlaceholder'}: {tris[s.key]} triangles (budget {s.budget})
             </p>
           </div>
         ))}

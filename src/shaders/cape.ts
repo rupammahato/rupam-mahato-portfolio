@@ -6,7 +6,7 @@ import type { WebGLProgramParametersWithUniforms } from 'three'
 
 export const capeWind = { uTime: { value: 0 } }
 
-const TOP = 1.3 // height of the shoulders in the cape's local space
+const TOP = 0.9 // height of the cape's collar in the figure's local space
 const AMP = 0.07 // hem sway, metres
 
 export function applyCapeWind(shader: WebGLProgramParametersWithUniforms) {

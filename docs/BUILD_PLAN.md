@@ -352,7 +352,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: `/styleguide.html` "Thunder" button; CHECK.
 
 ### Step 1.24: Realistic caped figure (original)
-- Status: [ ] todo
+- Status: [x] done (built in code instead of a GLB, by your choice; see PROGRESS)
 - Goal: Replace the figure placeholder with a realistic, original caped vigilante crouched on the ledge: not Batman's likeness, suit or logo.
 - Builds: `public/models/figure.glb` (optimised with `npx @gltf-transform/cli optimize --compress meshopt --texture-compress webp`), `src/components/canvas/GothamHero/Figure.tsx` (from `npx gltfjsx --types`), source and licence line in ASSETS.md.
 - Assets needed: a free human base mesh (CC0, e.g. a MakeHuman export, or CC-BY with credit), posed in a crouch, with my own cowl and cape added; or built entirely by me if no suitable base exists. How it gets posed (any tool beyond `npx`) is agreed with you before I start.
