@@ -92,7 +92,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `BeltCanvas` | 3D canvas | none | `skills`, `useUI.activeCategory` | 6.1 | done (6.1) |
 | `Belt` | 3D canvas | none (layout from `layout.ts`) | `skills` keys | 6.1 | done |
 | `Pouch` | 3D canvas | group props, `open`, `onSelect` | `skills[category]` | 6.1, 6.2 | done (lid opens, peeks on hover) |
-| `LogoChip` | 3D canvas | `slug`, `name` | icon registry | 6.3 | todo |
+| `LogoChip` | 3D canvas | `slug`, `name`, `out`, `delay`, `from`, `to` | icon registry via `logoShapes.ts` (cached per slug) | 6.3 | done |
 
 ## 3D: Trophy Room
 

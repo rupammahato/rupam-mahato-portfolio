@@ -2,6 +2,22 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 6.3: Pop-out logos and charge meters
+- **`UtilityBelt/logoShapes.ts`:** turns a slug into flat `ShapeGeometry` parts, one per fill colour, fitted to a 0.19-unit square. It is built once per slug and cached as a promise, so reopening a pouch builds nothing.
+  - **Source:** the same as the DOM icons (`lib/icons.ts`). Simple Icons and original glyphs come from their path. The two Devicon logos (AWS, OAuth) come from their local SVG, fetched once, and keep their own colours.
+  - **Colours:** brand colours too dark for the night background fall back to the text colour, the same rule as the DOM. A failed fetch or a monogram gives a blank coin, never a broken scene.
+- **`LogoChip.tsx`:** a dark gunmetal coin with the logo unlit on its face, so brand colours stay true.
+  - **Motion:** it springs from the pouch mouth to its place with a small overshoot, staggered 50 ms per chip. Once landed, a signal-yellow charge meter under it fills.
+  - **Close:** chips drop back faster than they came out, and the meter drains.
+  - **Hover:** the chip grows 15% and shows the skill name in a DOM tooltip (drei `Html`), never as 3D text.
+- **`Belt.tsx` `Fan`:** each category's chips form a shallow arch facing the camera. Its centre is pulled 70% of the way from the pouch towards the middle, so the far-left and far-right fans (up to 8 chips) stay in frame.
+- **Focus:** the canvas is `aria-hidden`, so keyboard and screen-reader users get the same names as text in the tab panel, the list the chips mirror.
+- Checks (prod preview, real GPU):
+  - **Logos:** opened all nine categories (5 to 8 skills each) and every skill appeared as a chip with its logo, the two Devicon files included.
+  - **Tooltips:** hovering three Languages chips showed "C++", "JavaScript" and "TypeScript", and leaving cleared it.
+  - **Console:** clean. (A `currentColor` warning from three in the first run is fixed: that fill now resolves to the text colour before parsing.)
+  - **Chunk:** belt 16.4 kB gzip.
+
 ## 2026-12-12 · Step 6.2: Pouch interaction synced with tabs
 - **Shared state:** `useUI.activeCategory` (an index into the `skills` keys) is the selected tab and the open pouch. `Skills.tsx` reads and writes it instead of local state, so clicks, arrows and Home/End on the tabs open the matching pouch, and only one pouch is ever open.
 - **`Pouch`:**

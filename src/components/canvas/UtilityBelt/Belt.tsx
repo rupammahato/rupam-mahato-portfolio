@@ -1,18 +1,57 @@
 import { RoundedBox } from '@react-three/drei'
+import { useThree } from '@react-three/fiber'
 import { useMemo } from 'react'
 import { BufferGeometry, ExtrudeGeometry, Float32BufferAttribute } from 'three'
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import { skills } from '../../../data/portfolio.ts'
 import { emblem } from '../../../lib/emblem.ts'
 import { strapTexture } from '../../../lib/textures/strap.ts'
 import { useUI } from '../../../store/useUI.ts'
 import { along, BAND, BRASS, GUNMETAL, LENGTH, NYLON, pouches } from './layout.ts'
+import LogoChip from './LogoChip.tsx'
 import Pouch from './Pouch.tsx'
 
 // The utility belt (6.1, 6.2): the strap, the buckle with the original emblem (1.14), and one pouch per skills
-// category. The open pouch is the selected Skills tab (useUI.activeCategory), so only one is ever open.
+// category. The open pouch is the selected Skills tab (useUI.activeCategory), so only one is ever open, and it fans
+// out that category's logo chips (6.3).
 
 const TILE = 0.9 // scene units of strap per repeat of the webbing texture
+// Chip fans: an arch in front of and above the belt, its centre pulled most of the way from the pouch towards the
+// middle (so the outer pouches' fans stay in frame), turned to face the camera. Chips start at the pouch mouth.
+const FAN = { spacing: 0.38, height: 0.8, sag: 0.05, pull: 0.7, forward: 0.55 }
+
+// A category's chips (6.3), out while its pouch is open.
+function Fan({ category, d, out }: { category: string; d: number; out: boolean }) {
+  const camera = useThree((s) => s.camera)
+  const pouch = along(d)
+  const cx = pouch.x * (1 - FAN.pull)
+  const cz = along(0).z + FAN.forward
+  const yaw = Math.atan2(camera.position.x - cx, camera.position.z - cz)
+  // the pouch mouth (top front of the pouch), in the fan's own frame
+  const mx = pouch.x + Math.sin(pouch.yaw) * 0.3 - cx
+  const mz = pouch.z + Math.cos(pouch.yaw) * 0.3 - cz
+  const mouth: [number, number, number] = [mx * Math.cos(yaw) - mz * Math.sin(yaw), 0.2, mx * Math.sin(yaw) + mz * Math.cos(yaw)]
+  const items = skills[category]
+  return (
+    <group position={[cx, 0, cz]} rotation-y={yaw}>
+      {items.map((s, i) => {
+        const x = (i - (items.length - 1) / 2) * FAN.spacing
+        return (
+          <LogoChip
+            key={s.slug}
+            slug={s.slug}
+            name={s.name}
+            out={out}
+            delay={i * 0.05}
+            from={mouth}
+            to={[x, FAN.height - FAN.sag * x * x, 0]}
+          />
+        )
+      })}
+    </group>
+  )
+}
 
 // The strap: a rectangular section swept along the arc. Each face is its own strip of vertices, so the corners stay
 // sharp while the faces shade smoothly round the curve. The outer face carries the webbing texture.
@@ -102,6 +141,9 @@ export default function Belt() {
           />
         )
       })}
+      {pouches.map(({ name, d }, i) => (
+        <Fan key={name} category={name} d={d} out={i === active} />
+      ))}
     </group>
   )
 }

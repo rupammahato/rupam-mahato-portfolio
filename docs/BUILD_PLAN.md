@@ -806,7 +806,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: Skills section: mouse and keyboard; CHECK.
 
 ### Step 6.3: Pop-out logos and charge meters
-- Status: [ ] todo
+- Status: [x] done
 - Goal: The open pouch fans out its tech logos as flat colored 3D chips with a "charge" meter.
 - Builds: `src/components/canvas/UtilityBelt/LogoChip.tsx` (SVG path → `ShapeGeometry` via three's `SVGLoader`, brand color, cached per slug), charge meter animation; names via DOM tooltip, never as 3D text
 - Assets needed: icons and glyphs (1.1–1.13)
