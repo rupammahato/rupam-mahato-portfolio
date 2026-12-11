@@ -2,6 +2,14 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 3.7: Distant searchlights
+- `src/components/canvas/GothamHero/Searchlights.tsx`: three open cones, 520 m long, standing 720–980 m out in the city. They are not lights: no shadows, no lighting cost.
+  - One shared additive `ShaderMaterial`: brightest through the middle of each cone and soft at its edges (view-facing term), fading along its length. Cool white at 3.5% strength.
+  - Each sweeps on its own rhythm (different speeds, phases, swings and leans), so they never line up. The far one leans left, clear of the Bat-Signal.
+- 3 draw calls; the scene is at 11 so far.
+- Checked by screenshot at 1280×720: the beams sit behind the skyline and stay faint next to the signal. The first try at 7% competed with it, so it was halved.
+- Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 3.6: Bat-Signal and beam
 - `src/components/canvas/GothamHero/BatSignal.tsx`:
   - **Lamp:** a metal housing on our rooftop, right of centre, aimed with `lookAt` at the cloud deck. Its lens is HDR, so it blooms in 3.8.

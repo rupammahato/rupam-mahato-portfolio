@@ -56,7 +56,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `CloudDeck` | 3D canvas | none | cloud sprite | 3.4 | done |
 | `Rain` | 3D canvas | `count?` | `useUI.quality` | 3.5 | done |
 | `BatSignal` | 3D canvas | none | gobo texture | 3.6 | done |
-| `Searchlights` | 3D canvas | none | none | 3.7 | todo |
+| `Searchlights` | 3D canvas | none | none | 3.7 | done |
 | `PostFX` | 3D canvas | none | `useUI.quality` | 3.8 | todo |
 | `Rooftop` | 3D canvas | none | none | 3.9 | todo |
 | `FigurePlaceholder` → `Figure` | 3D canvas | group props (`position`, `ref`, …) | none (GLB when supplied) | 1.20, 3.9, 1.24 | placeholder done; `Figure` todo |

@@ -6,6 +6,7 @@ import BatSignal from './BatSignal.tsx'
 import City from './City.tsx'
 import CloudDeck from './CloudDeck.tsx'
 import Rain from './Rain.tsx'
+import Searchlights from './Searchlights.tsx'
 import Sky, { FOG } from './Sky.tsx'
 
 const debug = new URLSearchParams(location.search).has('debug')
@@ -31,6 +32,7 @@ export default function HeroCanvas() {
       <Sky />
       <CloudDeck />
       <Rain />
+      <Searchlights />
       <BatSignal />
       <hemisphereLight args={['#3a4a66', '#0a0c10', 0.9]} />
       <City />

@@ -623,7 +623,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: hero on desktop; CHECK.
 
 ### Step 3.7: Distant searchlights
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Two or three slow-sweeping searchlight beams far off in the city (PLAN §4.1).
 - Builds: `src/components/canvas/GothamHero/Searchlights.tsx` (cheap additive cone meshes, no shadow-casting lights)
 - Assets needed: none (procedural)
