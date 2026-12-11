@@ -9,7 +9,8 @@ Newest first. One entry per step: date · step · what changed · what I need fr
 - Revised after the first render: I made the wings deeper and the ears shorter so the bat keeps its body at 16 px.
 - Checked by screenshot at 1× and 2× (on my own dev server on 5199, stopped afterwards).
 - Lint, typecheck and build pass.
-- Need from you: **approve the shape**, or say what to change (wing angle, scallop count, ears, tail). Your sign-off goes here and marks the step done.
+- Sign-off: you approved the shape on 2026-12-11. Step done.
+- Need from you: nothing.
 
 ## 2026-12-11 · Step 1.13e: Glyph: Microsoft Clarity (closes 1.13)
 - `src/lib/glyphs.ts`: `microsoftclarity`, a solid cursor arrow with a heat spot (a ring cut out around a hot core) at the centre of its body. An original motif, not the Clarity logo. In `sodium` (#FFB347), with the product-analytics family. 0.2 KB.
