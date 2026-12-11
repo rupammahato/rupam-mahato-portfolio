@@ -2,6 +2,21 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 2.6: Projects (DOM)
+- `src/components/sections/ProjectCard.tsx`:
+  - Screenshot on the left from `lg` up and on top on phones. Then context · period, title, tagline, bullets, 3 stats, logos and links.
+  - The `<img>` has width/height (16:10), `loading="lazy"` and alt text "<title>: screenshot". A project whose file isn't in `public/screens/` yet shows its "No signal" `ScreenPlaceholder`.
+  - Links are `ExternalLink`s with 44 px tall hit areas. An absent `live` is not shown; a TODO link renders as disabled "Classified".
+- `src/components/sections/Projects.tsx`: the Projects section with the 3 cards.
+- `vite.config.ts`: `define: { __SCREENS__ }` lists the files in `public/screens/` at build time, typed in `src/env.d.ts`. No runtime 404s and no broken images in the prerender. Restart the dev server after adding a screenshot.
+- `StatBlock` / `StatCounter`: values top-aligned, so they line up when labels wrap to different heights on phones.
+- `src/data/portfolio.ts`: **DRAFT** `ui.projects` labels: "Live", "GitHub", "screenshot", "Key numbers", "Stack".
+- Checked at 1280 and 360:
+  - 3 cards with 3 placeholders; all 5 TODO links disabled;
+  - stat values align (same top);
+  - no horizontal overflow.
+- Lint, typecheck and build pass. CLS is measured in 2.12.
+
 ## 2026-12-11 · Step 2.5: Evidence board layout (DOM)
 - `src/components/sections/CaseFiles.tsx`: the experience cards pinned to a board and joined by red string.
   - From md (768 px) up: two columns, with the right column staggered down 5 rem. Each card's pin sits on its inner edge, so every string runs through the centre gap and never crosses card text.

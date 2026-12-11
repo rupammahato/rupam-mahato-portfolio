@@ -493,7 +493,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: Experience section at 360/768/1280/1920; CHECK.
 
 ### Step 2.6: Projects (DOM)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Project cards: screenshot (or placeholder), tagline, bullets, stats, tech logos, Live ↗ / GitHub ↗.
 - Builds: `src/components/sections/Projects.tsx`, `src/components/sections/ProjectCard.tsx`
 - Assets needed: screen placeholders (1.19); screenshots awaiting user (1.30–1.32)

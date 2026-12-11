@@ -83,6 +83,13 @@ export const ui = {
     productAngle: "Product angle", // <details> summary (2.4)
     stack: "Stack", // accessible name of the logo list
   },
+  projects: {
+    live: "Live", // link labels (2.6)
+    github: "GitHub",
+    screenshot: "screenshot", // alt text suffix: "<title>: screenshot"
+    stats: "Key numbers",
+    stack: "Stack",
+  },
   newTab: "opens in a new tab", // screen-reader suffix on external links (2.1)
   placeholder: {
     redacted: "Classified",

@@ -35,7 +35,7 @@ export default function StatCounter({ value, suffix, label }: Props) {
   }, [value])
 
   return (
-    <div className="flex flex-col-reverse gap-1">
+    <div className="flex flex-col-reverse justify-end gap-1">
       <dt className="text-xs text-muted">{label}</dt>
       <dd ref={ref} className="font-mono text-3xl font-semibold text-signal tabular-nums">
         <span aria-hidden="true">
