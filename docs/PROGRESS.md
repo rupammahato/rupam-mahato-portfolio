@@ -14,6 +14,7 @@ Newest first. One entry per step: date · step · what changed · what I need fr
 - **Focus:** the canvas is `aria-hidden`, so keyboard and screen-reader users get the same names as text in the tab panel, the list the chips mirror.
 - Checks (prod preview, real GPU):
   - **Logos:** opened all nine categories (5 to 8 skills each) and every skill appeared as a chip with its logo, the two Devicon files included.
+  - **Keys:** pgvector shares PostgreSQL's logo by data, so chips are keyed by name, not slug (a follow-up fix after the step commit; slug keys collided in Databases).
   - **Tooltips:** hovering three Languages chips showed "C++", "JavaScript" and "TypeScript", and leaving cleared it.
   - **Console:** clean. (A `currentColor` warning from three in the first run is fixed: that fill now resolves to the text colour before parsing.)
   - **Chunk:** belt 16.4 kB gzip.

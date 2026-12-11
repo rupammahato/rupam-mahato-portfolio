@@ -39,7 +39,7 @@ function Fan({ category, d, out }: { category: string; d: number; out: boolean }
         const x = (i - (items.length - 1) / 2) * FAN.spacing
         return (
           <LogoChip
-            key={s.slug}
+            key={s.name} // not the slug: two skills can share a logo (pgvector uses postgresql's)
             slug={s.slug}
             name={s.name}
             out={out}
