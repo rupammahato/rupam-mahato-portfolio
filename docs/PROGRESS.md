@@ -2,6 +2,26 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 2.9: Rogues Gallery (DOM)
+- `src/components/ui/WantedPoster.tsx`: a placeholder wanted poster until the symbol posters of 1.26–1.29.
+  - Front: warm paper, "WANTED", an original head-and-shoulders silhouette with a signal-yellow "?", the villain's name and "a.k.a. <platform>".
+  - Back: platform logo, name, handle, a "Live stats" slot showing "—" until Phase 8, and a "View profile" link.
+- How the flip works: one `flipped` state, set by
+  - mouse hover (pointer enter/leave, mouse only);
+  - a tap anywhere on the poster (touch or pen; taps on the link just follow it);
+  - a visible "Flip" button with `aria-pressed` and accessible name "Flip: <villain>", for keyboard Enter/Space and screen readers;
+  - Tab reaching the back's link.
+  - It is a CSS 3D `rotateY` with `backface-visibility: hidden`. Under reduced motion it is an opacity crossfade, and the hidden back ignores taps.
+- Without JavaScript the front and back show one under the other, with no button.
+- `src/components/sections/RoguesGallery.tsx`: the 4 posters in 1 column on small phones, 2 from 480 px, 4 from lg.
+- LinkedIn's TODO handle shows the "Classified" bar and its link is disabled.
+- `src/data/portfolio.ts`: **DRAFT** `ui.rogues` labels: "Wanted", "a.k.a.", "Flip", "Live stats", "—", "View profile".
+- Checks:
+  - the button flips (and sets `aria-pressed`), focusing the back link flips, and a synthetic touch tap flips;
+  - reduced motion: front/back opacity 1/0 → 0/1, back taps none → auto, no transform;
+  - no horizontal overflow at 390 and 1280.
+- Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 2.8: Trophy Room (DOM)
 - `src/components/sections/TrophyCard.tsx`: role · period, title, story, then bullets and stats, styled as a lit display case (a faint sodium glow at the top).
   - An empty `period` drops the " · " too ("Hero CoLabs").

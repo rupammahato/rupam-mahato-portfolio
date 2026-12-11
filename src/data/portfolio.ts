@@ -96,6 +96,14 @@ export const ui = {
   trophies: {
     stats: "Key numbers", // accessible name of each trophy's numbers (2.8)
   },
+  rogues: {
+    wanted: "Wanted", // poster headline (2.9)
+    alias: "a.k.a.", // before the platform name on the poster
+    flip: "Flip", // flip button; its accessible name is "Flip: <villain>"
+    stats: "Live stats",
+    noStats: "—", // until the stats API lands (Phase 8)
+    visit: "View profile",
+  },
   newTab: "opens in a new tab", // screen-reader suffix on external links (2.1)
   placeholder: {
     redacted: "Classified",

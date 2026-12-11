@@ -520,7 +520,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: Trophy section; CHECK.
 
 ### Step 2.9: Rogues Gallery (DOM)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Wanted-poster cards that flip (hover, focus or tap) to the platform logo, handle and link.
 - Builds: `src/components/sections/RoguesGallery.tsx`, `src/components/ui/WantedPoster.tsx` (placeholder poster: "WANTED" type, villain name from data, original "?" silhouette; CSS 3D flip with `backface-visibility`), stats slot showing "—" until Phase 8
 - Assets needed: poster placeholders (this step); realistic posters made in 1.26–1.29
