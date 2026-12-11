@@ -2,6 +2,30 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 3.3: Window shader
+- `src/shaders/windows.ts`: `windowsMaterial()`, a `ShaderMaterial` with three's fog chunks, applied to the city `InstancedMesh`.
+  - Windows form a grid from each face's world position: one per 3 m bay and 3.6 m floor. Sizes are true to scale on every box, with no UV stretching.
+  - Lit, colour (sodium #FFB347 or cool white), brightness and flicker all come from a hash of (building seed, face, cell). There is no texture and no tiling.
+  - About 30% of windows are lit, varying per building from mostly dark to busy. Fewer are lit with distance (×0.55 by 900 m).
+  - Past 450 m windows blend to their average glow, to avoid sub-pixel shimmer.
+  - About 3% of lit windows flicker like a failing tube, at 4–10 Hz steps, each on its own rhythm.
+  - Windows stay clear of the top 2 m (parapet) and the bottom metre. Unlit glass is slightly lighter than the wall up close.
+  - Lit windows go above 1.0 (HDR), so only they bloom in 3.8.
+- Checked by screenshot at 1280×720: the warm/cool lit windows read as a city at night, with no repeating pattern. Still 1 draw call.
+- Lint, typecheck and build pass.
+
+## 2026-12-11 · Step 3.2: City skyline
+- `src/components/canvas/GothamHero/City.tsx`: one `InstancedMesh` of unit boxes (origin at the base) on a 24 m jittered lot grid.
+  - The grid runs 1.4 km wide by 0.9 km deep, with an avenue every 5th column and a cross street every 4th row. The view over our own parapet is kept open.
+  - Heights rise toward a downtown cluster and fall off toward the horizon; about 7% are towers.
+  - Lots near our rooftop stay below eye level (the cap rises from 26 m over the first ~700 m), so we look out over the city rather than into a wall.
+  - Seeded with `src/lib/random.ts` (mulberry32), so the layout is identical on every load.
+  - High quality: 1,384 buildings. Medium: 923 (every third dropped, same skyline).
+- `HeroCanvas`: hemisphere fill light, camera at 42 m pitched up 0.06 rad. Dev builds expose the R3F state as `window.__r3f` for scripted checks.
+- Fix found while building: the instanced geometry must be stable. A fresh `clone()` in `args` made R3F rebuild the mesh on every parent render, with empty matrices.
+- Checked with `?debug`: 1 draw call; 1,384 / 923 instances at high / medium.
+- Committed together with 3.3: the skyline was only judged with its window shader, since plain materials read as black on the night sky.
+
 ## 2026-12-11 · Step 3.1: 3D foundation
 - `src/store/useUI.ts` (Zustand): `device`, `quality`, `reducedMotion`, `webgl`, `sound`, `section`, plus `set`.
   - Defaults are the safe "no 3D" values for the prerender and hydration.

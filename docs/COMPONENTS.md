@@ -52,7 +52,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | Name | Type | Props | Data it reads | Built in step | Status |
 |---|---|---|---|---|---|
 | `HeroCanvas` | 3D canvas | none | `useUI` | 3.1 | done (3.1) |
-| `City` | 3D canvas | `count?`, `seed?` | `useUI.quality` | 3.2, 3.3 | todo |
+| `City` | 3D canvas | `count?`, `seed?` | `useUI.quality` | 3.2, 3.3 | done |
 | `CloudDeck` | 3D canvas | none | cloud sprite | 3.4 | todo |
 | `Rain` | 3D canvas | `count?` | `useUI.quality` | 3.5 | todo |
 | `BatSignal` | 3D canvas | none | gobo texture | 3.6 | todo |

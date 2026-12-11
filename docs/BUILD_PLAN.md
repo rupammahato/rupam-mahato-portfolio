@@ -578,7 +578,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: DevTools Network: the three chunk loads after first paint; emulate mobile and confirm no `<canvas>`; CHECK.
 
 ### Step 3.2: City skyline
-- Status: [ ] todo
+- Status: [x] done
 - Goal: A procedural skyline: one `InstancedMesh` of a few thousand boxes in depth layers.
 - Builds: `src/components/canvas/GothamHero/City.tsx` (seeded RNG layout, height falloff toward the horizon, instance count per quality tier)
 - Assets needed: none (procedural)
@@ -587,7 +587,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: hero on desktop; `?debug` shows drei `<Stats>` (draw calls); CHECK.
 
 ### Step 3.3: Window shader
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Randomly lit, occasionally flickering windows on every building, all in one shader.
 - Builds: `src/shaders/windows.ts` (window grid from UVs and instance id, sodium/cool-white mix, slow flicker), applied to `City`
 - Assets needed: none (procedural)
