@@ -18,7 +18,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `StatBlock` | UI | `value`, `label` | `*.stats`, `headlineStat` | 2.1 | done |
 | `Placeholder` | UI | `value`, `kind?` | any TODO value | 2.1 | done |
 | `ExternalLink` | UI | `href`, `children`, `className?` | URLs in data | 2.1 | done |
-| `StatCounter` | UI | `value`, `suffix`, `label` | `counters` | 2.3 | todo |
+| `StatCounter` | UI | `value`, `suffix`, `label` | `counters` | 2.3 | done |
 | `WantedPoster` | UI | `profile`, `stats?` | `profiles` | 2.9 | todo |
 | `ContactForm` | UI | none | `ui`, `profile.email`, `profile.contactForm` | 2.10, 9.2 | todo |
 | `ContributionGraph` | UI | `weeks` | GitHub stats | 8.5 | todo |
@@ -35,7 +35,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | Name | Type | Props | Data it reads | Built in step | Status |
 |---|---|---|---|---|---|
 | `Hero` | DOM | none | `profile` | 2.2, 3.12 | done (DOM) |
-| `WayneFile` | DOM | none | `profile`, `education`, `coursework`, `about`, `counters`, `profiles` | 2.3, 8.1 | todo |
+| `WayneFile` | DOM | none | `profile`, `education`, `coursework`, `about`, `counters`, `profiles` | 2.3, 8.1 | done (DOM) |
 | `CaseFileCard` | DOM | `caseFile`, `variant?` | `experience[]` | 2.4 | todo |
 | `CaseFiles` (evidence board) | DOM | none | `experience` | 2.5, 5.5 | todo |
 | `ProjectCard` | DOM | `project` | `projects[]` | 2.6 | todo |

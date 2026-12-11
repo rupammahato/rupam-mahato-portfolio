@@ -1,9 +1,10 @@
 import Hero from './components/sections/Hero.tsx'
+import WayneFile from './components/sections/WayneFile.tsx'
 import SectionShell from './components/sections/SectionShell.tsx'
 import { ui } from './data/portfolio.ts'
 
 // Page order follows PLAN.md §3 via the key order of ui.sections.
-const { hero: _hero, ...sections } = ui.sections
+const { hero: _hero, about: _about, ...sections } = ui.sections
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
       </a>
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
+        <WayneFile />
         {Object.entries(sections).map(([id, s]) => (
           <SectionShell key={id} id={id} kicker={s.kicker} title={s.title} />
         ))}

@@ -466,7 +466,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: http://localhost:5173 at widths 360/768/1280; toggle "Emulate prefers-reduced-motion" in DevTools Rendering; CHECK.
 
 ### Step 2.3: About: The Wayne File (DOM)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Dossier card with an accessible Bruce Wayne ⇄ Batman toggle and stat counters.
 - Builds: `src/components/sections/WayneFile.tsx`, `src/components/ui/StatCounter.tsx` (count-up on first view; final value immediately under reduced motion)
 - Assets needed: none

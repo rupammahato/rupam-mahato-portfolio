@@ -2,6 +2,23 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 2.3: About: The Wayne File (DOM)
+- `src/components/sections/WayneFile.tsx`: a dossier card with a Bruce Wayne ⇄ Batman switch.
+  - The switch is one real `<button>` with `aria-pressed`, accessible name "Batman mode". Both labels show beside it.
+  - Wayne mode shows the `about.wayne` intro, location, the 3 education entries and coursework.
+  - Batman mode shows the `about.batman` lines, the alias and the profile handles. A TODO handle (LinkedIn) is left out.
+  - Without JavaScript (the prerender, 2.11) both identities are shown one after the other and the switch is hidden. This uses `useHydrated`.
+- `src/components/ui/StatCounter.tsx`: counts up once (1.2 s, ease-out) the first time it scrolls into view.
+  - It shows the final value in the prerendered HTML, under reduced motion, and for counters already on screen at load.
+  - Screen readers always get the final value.
+- The 4 `counters` sit in a `<dl>` under the card.
+- `src/data/portfolio.ts`: **DRAFT** `ui.about` labels: "Classified · Personnel file", "Batman mode", "Base", "Education", "Coursework", "Computer science", "Mathematics", "Alias", "Handles", "By the numbers".
+- Checked at 1280 and 360:
+  - the click flips `aria-pressed` false → true and swaps the content;
+  - the counters were caught mid count-up (2, 1, 64+, 32K+);
+  - no horizontal overflow.
+- Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 2.2: Hero (DOM)
 - `src/components/sections/Hero.tsx` (replaces the inline hero in `App.tsx`):
   - Shows the name (the page's only `<h1>`), roles, one-liner, location and a "Scroll" cue linking to `#about`. Everything comes from `profile`.

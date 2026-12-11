@@ -65,6 +65,17 @@ export const ui = {
     rogues: { title: "Rogues Gallery", kicker: "Profiles" },
     contact: { title: "Light the Signal", kicker: "Contact" },
   },
+  about: {
+    fileLabel: "Classified · Personnel file", // dossier header (2.3)
+    toggle: "Batman mode", // accessible name of the Wayne ⇄ Batman switch (2.3)
+    location: "Base",
+    education: "Education",
+    coursework: "Coursework",
+    courseworkGroups: { computerScience: "Computer science", mathematics: "Mathematics" },
+    alias: "Alias",
+    handles: "Handles",
+    counters: "By the numbers",
+  },
   newTab: "opens in a new tab", // screen-reader suffix on external links (2.1)
   placeholder: {
     redacted: "Classified",
