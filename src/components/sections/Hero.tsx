@@ -1,5 +1,8 @@
 import { profile, ui } from '../../data/portfolio.ts'
 import { emblem } from '../../lib/emblem.ts'
+import LazyCanvas from '../canvas/shared/LazyCanvas.tsx'
+
+const heroScene = () => import('../canvas/GothamHero/HeroCanvas.tsx')
 
 // The no-WebGL hero (2.2): name, cycling roles, one-liner, location and a scroll cue over a static noir backdrop
 // (night sky, the signal on the clouds, a skyline). Phase 3 layers the 3D scene behind the same text.
@@ -49,6 +52,7 @@ export default function Hero() {
             <rect key={b.x} x={b.x} y={400 - b.h} width={b.w} height={b.h} className="fill-night" />
           ))}
         </svg>
+        <LazyCanvas scene={heroScene} className="absolute inset-0" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-night to-transparent" />
       </div>
 

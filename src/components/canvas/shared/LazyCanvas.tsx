@@ -1,0 +1,38 @@
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react'
+import { wants3D, watchCapability } from '../../../lib/capability.ts'
+import { useHydrated } from '../../../lib/useHydrated.ts'
+import { useUI } from '../../../store/useUI.ts'
+
+type Props = { scene: () => Promise<{ default: ComponentType }>; className?: string }
+
+// A 3D scene behind a section (3.1). Renders nothing in the prerender and the hydration pass; afterwards it downloads
+// and mounts the scene chunk only on capable devices (D15) while the wrapper is near the viewport (D12), and unmounts
+// it again when it scrolls away.
+export default function LazyCanvas({ scene, className = '' }: Props) {
+  const hydrated = useHydrated()
+  const capable = useUI(wants3D)
+  const [Scene] = useState(() => lazy(scene))
+  const box = useRef<HTMLDivElement>(null)
+  const [inView, setInView] = useState(false)
+
+  useEffect(watchCapability, [])
+
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { rootMargin: '25% 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [hydrated]) // the wrapper only exists once hydrated
+
+  if (!hydrated) return null
+  return (
+    <div ref={box} aria-hidden="true" className={className}>
+      {capable && inView && (
+        <Suspense fallback={null}>
+          <Scene />
+        </Suspense>
+      )}
+    </div>
+  )
+}

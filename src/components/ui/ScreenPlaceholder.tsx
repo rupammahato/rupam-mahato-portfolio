@@ -1,8 +1,8 @@
-// DOM twin of src/lib/textures/screenPlaceholder.ts: same layout numbers, sized with container query units.
+// DOM twin of src/lib/textures/screenPlaceholder.ts: same layout numbers (screenLayout.ts), sized with container query units.
 import type { CSSProperties } from 'react'
 import type { Project } from '../../data/portfolio.ts'
 import { ui } from '../../data/portfolio.ts'
-import { screenLayout as L } from '../../lib/textures/screenPlaceholder.ts'
+import { screenLayout as L } from '../../lib/textures/screenLayout.ts'
 
 const cqw = (f: number) => `${f * 100}cqw`
 const at = (y: number): CSSProperties => ({ top: `${y * 100}%`, transform: 'translateY(-50%)' })

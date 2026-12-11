@@ -2,6 +2,32 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 3.1: 3D foundation
+- `src/store/useUI.ts` (Zustand): `device`, `quality`, `reducedMotion`, `webgl`, `sound`, `section`, plus `set`.
+  - Defaults are the safe "no 3D" values for the prerender and hydration.
+- `src/lib/capability.ts`: `watchCapability()` sorts the device into phone, tablet or desktop per D15.
+  - Phone: shorter side < 600 px, Save-Data or no WebGL2. Tablet: coarse pointer. Desktop: everything else.
+  - It also reads `prefers-reduced-motion`.
+  - It re-evaluates on resize and orientation change, and when the motion or pointer media queries change.
+  - Quality follows the device class: desktop high, tablet medium, phone low. `?quality=high|medium|low` overrides it.
+  - `wants3D()`: not a phone, no reduced motion, and WebGL2.
+- `src/components/canvas/shared/LazyCanvas.tsx`:
+  - It renders nothing in the prerender and the hydration pass.
+  - After that it `React.lazy`-loads the scene only when `wants3D` and the wrapper is within 25% of the viewport, and unmounts it when scrolled away.
+- `src/components/canvas/GothamHero/HeroCanvas.tsx`: an R3F `<Canvas>` with a night background that fades in once created. DPR is 1–1.5 on high and 1 otherwise. `?debug` shows drei `<Stats>`.
+- `Hero.tsx`: the canvas sits over the static SVG backdrop and under the bottom fade.
+- `src/lib/textures/screenLayout.ts`: the placeholder-screen layout numbers moved out of the three.js texture module. In dev, the DOM `ScreenPlaceholder` was pulling all of three into the main graph. Production was already tree-shaken.
+- Fix found while testing: the IntersectionObserver effect now re-runs after hydration. In the prerendered build the wrapper didn't exist during the hydration pass, so the canvas never mounted.
+- Checks against the production build (preview):
+  - desktop 1280×800: canvas mounted, and the `HeroCanvas` chunk started at 609 ms, after first contentful paint (284 ms);
+  - scrolling to Skills unmounts it;
+  - tablet (touch emulation, 1024×1366, coarse pointer): canvas; phone (390×844): no canvas and no three, fiber or drei requests; reduced motion: no canvas.
+- Sizes:
+  - The main chunk grew 4 kB (Zustand, the wrapper) and has no three.js.
+  - `HeroCanvas` is 920 kB raw, 243 kB gzip (three + R3F + drei). It is lazy and only for capable devices; the budget is reviewed in Phase 11.
+- Console: one warning, `THREE.Clock` deprecated, which comes from inside R3F, not our code.
+- Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 2.12: DOM version audit
 - Lighthouse (`npx lighthouse`, its default mobile emulation, against `npm run preview` on :4173):
   - **Accessibility 100**, Best Practices 100, Performance 100 (CLS 0, LCP 1.1 s, TBT 0 ms).

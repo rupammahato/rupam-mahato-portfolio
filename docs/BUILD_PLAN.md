@@ -569,7 +569,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 ## Phase 3: Hero 3D scene
 
 ### Step 3.1: 3D foundation
-- Status: [ ] todo
+- Status: [x] done
 - Goal: The shared plumbing: capability detection, UI store, and a lazily mounted canvas behind the DOM hero.
 - Builds: `src/store/useUI.ts` (Zustand: `quality: 'high'|'medium'|'low'`, `reducedMotion`, `webgl`, `sound`, `section`), `src/lib/capability.ts` (device class per the D15 table: phone / tablet / desktop from screen size, pointer type, Save-Data and WebGL2; plus `prefers-reduced-motion`; re-evaluated on resize/orientation change), `src/components/canvas/shared/LazyCanvas.tsx` (`React.lazy` + `<Suspense>`; renders nothing on the first (hydration) render, then mounts only when capable and in view via IntersectionObserver, and unmounts off-screen), `src/components/canvas/GothamHero/HeroCanvas.tsx` (empty scene, night background).
 - Assets needed: none

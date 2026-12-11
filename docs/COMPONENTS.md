@@ -27,8 +27,8 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `SmoothScroll` | UI | `children` | `useUI.reducedMotion` | 10.2 | todo |
 | `SoundToggle` | UI | none | `useUI.sound` | 10.4 | todo |
 | `KonamiEgg` | UI | none | `ui.easterEgg` | 10.6 | todo |
-| `useUI` store (`src/store/useUI.ts`) | UI (state) | n/a | n/a | 3.1 | todo |
-| `LazyCanvas` | 3D canvas (wrapper) | `scene: () => import(...)`, `className` | `useUI` (quality, webgl) | 3.1, 11.3 | todo |
+| `useUI` store (`src/store/useUI.ts`) | UI (state) | n/a | n/a | 3.1 | done |
+| `LazyCanvas` | 3D canvas (wrapper) | `scene: () => import(...)`, `className` | `useUI` (quality, webgl) | 3.1, 11.3 | done (3.1) |
 
 ## DOM sections (content-first, also the fallback)
 
@@ -51,7 +51,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 
 | Name | Type | Props | Data it reads | Built in step | Status |
 |---|---|---|---|---|---|
-| `HeroCanvas` | 3D canvas | none | `useUI` | 3.1 | todo |
+| `HeroCanvas` | 3D canvas | none | `useUI` | 3.1 | done (3.1) |
 | `City` | 3D canvas | `count?`, `seed?` | `useUI.quality` | 3.2, 3.3 | todo |
 | `CloudDeck` | 3D canvas | none | cloud sprite | 3.4 | todo |
 | `Rain` | 3D canvas | `count?` | `useUI.quality` | 3.5 | todo |
