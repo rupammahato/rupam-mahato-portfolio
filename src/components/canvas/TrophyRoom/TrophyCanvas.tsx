@@ -17,10 +17,12 @@ washTarget.position.set(0, 1.2, -0.4) // aimed at the cases, not the floor in fr
 // The Trophy Room behind Leadership & Achievements (Phase 7). Lazy chunk, mounted by LazyCanvas only while the
 // section is near the viewport. A dim gallery: one display case per trophy in a row on a dark polished floor
 // before a back wall, a wide cool wash from above so the room reads, each case's own lamp (dormant until 7.3), and
-// three's procedural room environment, dimmed, for the metal to reflect.
+// three's procedural room environment, dimmed, for the metal to reflect. The active trophy's case is lit (7.3).
 export default function TrophyCanvas() {
   const quality = useUI((s) => s.quality)
   const [ready, setReady] = useState(false)
+  const active = useUI((s) => s.activeTrophy) // the lit case, shared with the story panel and mirror buttons (7.3)
+  const set = useUI((s) => s.set)
   return (
     <Canvas
       dpr={quality === 'high' ? [1, 1.5] : 1}
@@ -51,7 +53,12 @@ export default function TrophyCanvas() {
         <meshStandardMaterial color="#181c23" roughness={0.9} />
       </mesh>
       {trophies.map((t, i) => (
-        <DisplayCase key={t.id} position-x={(i - (trophies.length - 1) / 2) * SPACING}>
+        <DisplayCase
+          key={t.id}
+          position-x={(i - (trophies.length - 1) / 2) * SPACING}
+          lit={i === active}
+          onSelect={() => set({ activeTrophy: i })}
+        >
           <Trophy kind={t.kind} />
         </DisplayCase>
       ))}

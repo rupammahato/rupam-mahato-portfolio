@@ -846,7 +846,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: Trophy section; CHECK.
 
 ### Step 7.3: Light-up and story panel
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Hovering or focusing a case lights it and shows the story and numbers.
 - Builds: spotlight fade in `DisplayCase.tsx`; DOM panel reusing `TrophyCard` (2.8); hidden DOM buttons mirror the cases for keyboard use; capability fallback to the 2.8 grid
 - Assets needed: none

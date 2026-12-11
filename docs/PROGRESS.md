@@ -2,6 +2,23 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 7.3: Light-up and story panel
+- **State:** `useUI.activeTrophy` (index into `trophies`, default 0) is the lit case and the story shown, so there is always one lit case and never an empty panel.
+  - **Mouse:** pointing at a case or clicking it sets the state (with a pointer cursor). Moving off leaves it lit, so the story stays readable.
+  - **Keyboard:** each case has a visually hidden mirror button ("Light the case: <title>", string in `ui.trophies.show`, group named by `ui.trophies.cases`). It shows with the focus ring while focused, and its focus or click sets the state; `aria-pressed` marks the lit one.
+- **`DisplayCase`:** the lamp eases between 2.5 and 45 and the lens between 0.35 and 1, at rate 6.
+- **Story panel:** reuses `TrophyCard`. All four cards sit in one grid cell with the inactive ones `invisible` (hidden from screen readers too), so the panel always has the tallest card's height and the page doesn't jump between trophies.
+- **Fallback:** the 2.8 grid is the prerender, hydration pass and fallback for phones, reduced motion and no-WebGL. The gallery replaces it on capable devices.
+- **Fixed alongside (Projects too):** Tailwind's `not-sr-only` resets padding to 0, so a focused mirror button was a cramped 22 px pill. That had been wrong in the Batcomputer since 4.6. Both now add `focus-visible:px-4 py-2`, giving 38 px.
+- **First pass:** the lit lamp at 16 was too subtle next to the dormant ones, so I raised it to 45.
+- Checks (prod preview, real Intel GPU, CDP):
+  - **Mouse:** hovering each of the four cases showed its story (Megalith, DataQuest, IIT Bombay, Hero CoLabs), with exactly one card visible and the matching button pressed.
+  - **Keyboard:** focusing the first button showed Megalith, and real Tab presses moved through DataQuest and IIT Bombay.
+  - **Fallback modes:** phone, reduced motion and `--disable-3d-apis` get the 4-card grid with no story panel or buttons, and request no 3D chunk.
+  - **Desktop:** 4 cards in the panel and 4 mirror buttons.
+  - No errors. Chunk 2.9 kB gzip.
+- **Phase 7 complete.**
+
 ## 2026-12-12 · Step 7.2: Trophy objects
 - **Data:** each trophy gets a `kind` (`cup | shield | medal | star`). The 3D shape follows it, never the id.
   - Megalith → shield (a steering role)

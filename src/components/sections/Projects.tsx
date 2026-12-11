@@ -49,7 +49,7 @@ function Batcomputer() {
               onClick={() => set({ selectedProject: p.id })}
               onFocus={() => set({ focusedProject: p.id })}
               onBlur={() => set({ focusedProject: null })}
-              className="sr-only rounded-full border border-line bg-surface/90 px-4 py-2 font-mono text-sm focus-visible:not-sr-only"
+              className="sr-only rounded-full border border-line bg-surface/90 px-4 py-2 font-mono text-sm focus-visible:not-sr-only focus-visible:px-4 focus-visible:py-2"
             >
               {t.open} {p.title}
             </button>

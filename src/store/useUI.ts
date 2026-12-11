@@ -13,6 +13,7 @@ type UI = {
   selectedProject: string | null // Batcomputer screen flown in to (4.4)
   focusedProject: string | null // project whose keyboard mirror button has focus: its screen lights up like hover
   activeCategory: number // Skills: the selected tab and the open belt pouch (6.2), index into Object.keys(skills)
+  activeTrophy: number // Trophy Room: the lit case and the story shown (7.3), index into trophies
   set: (patch: Partial<Omit<UI, 'set'>>) => void
 }
 
@@ -28,5 +29,6 @@ export const useUI = create<UI>((set) => ({
   selectedProject: null,
   focusedProject: null,
   activeCategory: 0,
+  activeTrophy: 0,
   set,
 }))

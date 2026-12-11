@@ -99,6 +99,8 @@ export const ui = {
   },
   trophies: {
     stats: "Key numbers", // accessible name of each trophy's numbers (2.8)
+    show: "Light the case:", // hidden mirror button for each 3D display case, before its title (7.3)
+    cases: "Display cases", // accessible name of the mirror buttons' group (7.3)
   },
   rogues: {
     wanted: "Wanted", // poster headline (2.9)
