@@ -108,4 +108,10 @@ export const glyphs: Record<string, Glyph> = {
     hex: '7FA7C9', // fog
     path: 'M11 0h2v2.25h-2zM6.05 2.6h5.6v1.9a2.8 2.8 0 0 1-5.6 0zM12.35 2.6h5.6v1.9a2.8 2.8 0 0 1-5.6 0zM2.9 8h5.6v1.9a2.8 2.8 0 0 1-5.6 0zM9.2 8h5.6v1.9a2.8 2.8 0 0 1-5.6 0zM15.5 8h5.6v1.9a2.8 2.8 0 0 1-5.6 0zM6.05 13.4h5.6v1.9a2.8 2.8 0 0 1-5.6 0zM12.35 13.4h5.6v1.9a2.8 2.8 0 0 1-5.6 0zM9.2 18.8h5.6v1.9a2.8 2.8 0 0 1-5.6 0z',
   },
+  // Bound document cover with index tabs of the pages behind it down the right edge and page edges stacked below. Original motif, not the LlamaIndex logo.
+  llamaindex: {
+    title: 'LlamaIndex',
+    hex: '7FA7C9', // fog
+    path: 'M3.25 1h11a1.75 1.75 0 0 1 1.75 1.75v14a1.75 1.75 0 0 1-1.75 1.75h-11a1.75 1.75 0 0 1-1.75-1.75v-14a1.75 1.75 0 0 1 1.75-1.75zM5 16.75 6.5 16.75 6.5 2.75 5 2.75zM2.5 19.75 16 19.75 16 21.25 2.5 21.25zM3.5 22.5 15 22.5 15 24 3.5 24zM16.75 2.25h4.25a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5h-4.25zM16.75 8h4.25a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5h-4.25zM16.75 13.75h4.25a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5h-4.25z',
+  },
 }

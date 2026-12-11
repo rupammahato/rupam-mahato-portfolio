@@ -2,6 +2,15 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.13d: Glyph: LlamaIndex
+- `src/lib/glyphs.ts`: `llamaindex`, a bound document cover with a spine slit, three index tabs (of the pages behind it) down the right edge, and two page edges stacked below. An original motif, not the LlamaIndex logo. In `fog` (#7FA7C9), with the AI tools. 0.4 KB.
+- Revised after the first render: with the tabs attached flush to the cover, the shape read as a letter "E". A small gap now separates the tabs from the cover, so they read as tabs on the pages behind it.
+- `src/data/portfolio.ts`: LlamaIndex's "check availability" comment now says it is a custom glyph.
+- Checked by screenshot at 1× and 2×.
+- Audit: 41 Simple Icons, 3 Devicon, 13 glyphs, 1 monogram left.
+- Lint, typecheck and build pass.
+- Need from you: nothing.
+
 ## 2026-12-11 · Step 1.13c: Glyph: Pinecone
 - `src/lib/glyphs.ts`: `pinecone`, a pine cone of shingle scales (flat top, round bottom) in rows of 2-3-2-1 under a short stem. An original motif, not the Pinecone logo. In `fog` (#7FA7C9), with the databases. 0.3 KB.
 - Revised after the first render: 3-2-1 rows with a dot hole in each scale looked like grapes or a honeycomb. An egg-shaped 2-3-2-1 outline without the dots reads as a pine cone. The planned "vector-dot accents" were dropped.

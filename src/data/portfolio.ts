@@ -298,7 +298,7 @@ export const skills: Record<string, { name: string; slug: string }[]> = {
     { name: "OpenAI API", slug: "openai" },
     { name: "LangChain", slug: "langchain" },
     { name: "LangGraph", slug: "langgraph" },
-    { name: "LlamaIndex", slug: "llamaindex" }, // check availability
+    { name: "LlamaIndex", slug: "llamaindex" }, // custom glyph (not in Simple Icons or Devicon)
     { name: "RAG", slug: "rag" }, // concept → custom glyph
   ],
   "Data & Analytics": [
