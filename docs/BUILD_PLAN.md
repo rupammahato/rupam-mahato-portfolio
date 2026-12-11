@@ -699,7 +699,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: Projects section on desktop; CHECK.
 
 ### Step 4.3: CRT and scanline shader
-- Status: [ ] todo
+- Status: [x] done
 - Goal: The screens show screenshots (or placeholders) through a subtle CRT effect.
 - Builds: `src/shaders/crt.ts` (scanlines, slight barrel distortion, vignette, flicker), screen textures via `useTexture` with placeholder fallback
 - Assets needed: screenshots awaiting user (1.30–1.32), placeholders (1.19)

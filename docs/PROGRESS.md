@@ -2,6 +2,22 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 4.3: CRT and scanline shader
+- `src/shaders/crt.ts` puts a CRT look on every screen: slight barrel distortion, scanlines, a soft vignette, a faint rolling band and a 24 fps flicker.
+  - **Strength:** a single value drives everything: 1 at rest, up to 2 on hover (adding a hint of colour fringing), down to 0.2 when the screen is focused.
+  - **Easing:** `Monitor` eases hover and `active` per screen, so the effect swells and settles rather than snapping.
+  - **Scanlines:** drawn in screen space with a 3 px period, so they never moiré on small or distant screens.
+  - **Flicker safety:** at most ±2.5 % luminance, far below the WCAG 2.3.1 flash threshold. Flicker and roll scale with `uMotion`, which is 0 under reduced motion; the whole 3D scene is already off then, so this is belt and braces.
+- **Screenshots:** a main screen loads its project's screenshot when the file is in `public/screens` (the same build-time `__SCREENS__` list the DOM cards use), with anisotropic filtering for the angled screens. It shows the 1.19 placeholder until then.
+  - Loaded with `TextureLoader`, not `useTexture`: Suspense would hold the whole cave back until a 250 KB image arrived.
+- The canvas now renders every frame (it was on demand in 4.1–4.2), so 4.2's font-reload `invalidate()` is gone.
+- **Fixed a 4.2 regression:** the rect-area lights pulled in three's LTC lookup tables, 246 kB of the cave chunk (2.3 → 110 kB gzip). I missed it in 4.2. Replaced them with one point light in front of each screen group; the render looks the same and the chunk is 6 kB gzip.
+- Checks (prod preview, headless Chrome):
+  - **Hover:** the hovered screen visibly strengthens (mean pixel change 2.9 on it, 0.3 on others, which is just flicker).
+  - **Legibility:** a text-heavy stand-in image, temporarily placed in `public/screens` and viewed from 2.6 m (about where 4.4's fly-in lands), stays legible down to the small bullet text. The stand-in and the camera change were removed afterwards.
+  - Lint, typecheck and build pass.
+- To verify in 4.4: "calms when focused" (`active` is wired in the shader and Monitor, but nothing sets it until selection exists).
+
 ## 2026-12-11 · Step 4.2: Monitor wall
 - `MonitorWall.tsx`: every screen sits on one arc (radius 9 m) facing the operator's spot, so the bank curves around the viewer.
   - **Middle row:** one 3 m main screen per project, from `projects`, showing the 1.19 placeholder until 4.3 adds screenshots. A fourth project adds a fourth screen; the side columns, top row, desk and backboard all re-space from `projects.length`.

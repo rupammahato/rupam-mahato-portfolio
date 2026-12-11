@@ -53,7 +53,7 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 | Searchlight cones | hero | procedural, additive meshes | own | `src/components/canvas/GothamHero/Searchlights.tsx` | ≤ 1 KB | todo (3.7) |
 | Rooftop & ledge | hero | procedural primitives | own | `src/components/canvas/GothamHero/Rooftop.tsx` | ≤ 2 KB | todo (3.9) |
 | Cape wind shader | figure cape | procedural GLSL | own | `src/shaders/cape.ts` | ≤ 1 KB | todo (3.9) |
-| CRT/scanline shader | Batcomputer screens | procedural GLSL | own | `src/shaders/crt.ts` | ≤ 2 KB | todo (4.3) |
+| CRT/scanline shader | Batcomputer screens | procedural GLSL | own | `src/shaders/crt.ts` | ≤ 2 KB | done (4.3) |
 | Decorative screen textures | Batcomputer side and top screens | procedural (canvas, seeded) | own | `src/lib/textures/screenDecor.ts` | 0 KB shipped | done (4.2) |
 | Batcave rock & stalactites | Batcomputer | procedural, instanced | own | `src/components/canvas/Batcomputer/CaveBackdrop.tsx` | ≤ 2 KB · scene chunk 2.3 KB gzip | done (4.1) |
 | Road + lane-line shader | Experience road | procedural (curve + GLSL) | own | `src/shaders/road.ts` | ≤ 2 KB | todo (5.1) |

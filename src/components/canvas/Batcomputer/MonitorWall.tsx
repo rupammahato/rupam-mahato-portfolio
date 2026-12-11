@@ -1,18 +1,17 @@
-import { useThree } from '@react-three/fiber'
-import { useEffect, useLayoutEffect, useRef } from 'react'
-import type { RectAreaLight } from 'three'
-import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js'
-import { projects } from '../../../data/portfolio.ts'
+import { useFrame } from '@react-three/fiber'
+import { useEffect, useState } from 'react'
+import { SRGBColorSpace, TextureLoader, type Texture } from 'three'
+import { projects, type Project } from '../../../data/portfolio.ts'
 import { screenDecorTexture } from '../../../lib/textures/screenDecor.ts'
 import { screenLayout, screenPlaceholderTexture } from '../../../lib/textures/screenPlaceholder.ts'
+import { crt } from '../../../shaders/crt.ts'
+import { useUI } from '../../../store/useUI.ts'
 import Monitor from './Monitor.tsx'
-
-RectAreaLightUniformsLib.init()
 
 // The Batcomputer's monitor bank (4.2). Every screen sits on one arc that faces the operator's spot (ARC.centre),
 // so the bank curves around the viewer. The middle row has one main screen per project, straight from `projects`;
 // a column of two decorative screens flanks it on each side and a row of slim ones runs above it. Screens glow onto
-// their bezels, the desk and the floor through one area light per group.
+// the desk, the floor and the rock through a point light in front of each screen group.
 // ponytail: one row of project screens; past ~6 projects the arc wraps too far, so split into two rows then.
 
 const ARC = { radius: 9, centre: [0, 3] as const } // centre is (x, z); the bank sits ~9 m in front of it
@@ -30,10 +29,35 @@ const at = (a: number, y: number, r = ARC.radius) => ({
 })
 const span = (w: number) => (w + GAP) / ARC.radius // arc angle one screen takes up
 
+// The project's screenshot once it has loaded, the "no signal" placeholder until then (and for good if the file isn't
+// in public/screens yet: same build-time list the DOM cards use). Loaded by hand rather than with useTexture, so the
+// cave never waits on a 250 KB image.
+function useScreen(p: Project) {
+  const [map, setMap] = useState<Texture>(() => screenPlaceholderTexture(p))
+  useEffect(() => {
+    if (!__SCREENS__.includes(p.screenshot)) return
+    let live = true
+    new TextureLoader().load(p.screenshot, (t) => {
+      t.colorSpace = SRGBColorSpace
+      t.anisotropy = 8 // the curved bank views most screens at an angle; keeps their text sharp
+      if (live) setMap(t)
+      else t.dispose()
+    })
+    return () => void (live = false)
+  }, [p])
+  return map
+}
+
+function ProjectScreen({ p, ...props }: { p: Project } & Omit<Parameters<typeof Monitor>[0], 'map'>) {
+  return <Monitor {...props} map={useScreen(p)} />
+}
+
 export default function MonitorWall() {
-  const invalidate = useThree((s) => s.invalidate)
-  // The placeholder textures redraw once the webfonts load; on-demand rendering needs a nudge to show that.
-  useEffect(() => void document.fonts.ready.then(() => invalidate()), [invalidate])
+  const motion = useUI((s) => !s.reducedMotion)
+  useFrame((_, dt) => {
+    crt.uTime.value += Math.min(dt, 0.1)
+    crt.uMotion.value = motion ? 1 : 0
+  })
 
   const n = projects.length
   const main = projects.map((p, i) => ({ p, a: (i - (n - 1) / 2) * span(MAIN.w) }))
@@ -50,7 +74,7 @@ export default function MonitorWall() {
   return (
     <group>
       {main.map(({ p, a }) => (
-        <Monitor key={p.id} {...at(a, MAIN.y)} width={MAIN.w} height={MAIN.h} map={screenPlaceholderTexture(p)} />
+        <ProjectScreen key={p.id} p={p} {...at(a, MAIN.y)} width={MAIN.w} height={MAIN.h} />
       ))}
       {sides.map(({ a, y }, i) => (
         <Monitor key={`side${i}`} {...at(a, y)} width={SIDE.w} height={SIDE.h} map={screenDecorTexture(i, SIDE.w / SIDE.h)} />
@@ -65,9 +89,8 @@ export default function MonitorWall() {
       <ArcSlab from={-deskA} to={deskA} r={deskR} y={DESK.y} height={0.08} depth={DESK.depth} color="#14171c" />
       <ArcSlab from={-deskA} to={deskA} r={deskR - DESK.depth / 2 + 0.1} y={(DESK.y - 1) / 2} height={DESK.y + 1} depth={0.06} color="#101317" />
 
-      <GlowLight a={0} y={MAIN.y} width={2 * half * ARC.radius} height={MAIN.h + TOP.h} intensity={6} />
-      {[-1, 1].map((s) => (
-        <GlowLight key={s} a={s * sideA} y={MAIN.y} width={SIDE.w} height={SIDE.h * 2} intensity={4} />
+      {[...main.map(({ a }) => a), -sideA, sideA].map((a) => (
+        <pointLight key={a} {...at(a, MAIN.y - 0.7, ARC.radius - 1.4)} color={GLOW} intensity={5} distance={14} decay={2} />
       ))}
     </group>
   )
@@ -85,12 +108,4 @@ function ArcSlab({ from, to, r, y, height, depth, color }: Slab) {
       <meshStandardMaterial color={color} roughness={0.7} metalness={0.4} />
     </mesh>
   ))
-}
-
-// An area light on a screen group's face, shining toward the operator: lights bezels, desk, floor and nearby rock.
-function GlowLight({ a, y, width, height, intensity }: { a: number; y: number; width: number; height: number; intensity: number }) {
-  const ref = useRef<RectAreaLight>(null)
-  const { position } = at(a, y, ARC.radius - 0.1) // just in front of the screens, so their own bezels catch it
-  useLayoutEffect(() => ref.current!.lookAt(ARC.centre[0], y - 1, ARC.centre[1]), [y])
-  return <rectAreaLight ref={ref} position={position} width={width} height={height} color={GLOW} intensity={intensity} />
 }

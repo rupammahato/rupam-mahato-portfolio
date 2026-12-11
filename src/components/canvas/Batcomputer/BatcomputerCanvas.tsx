@@ -12,13 +12,11 @@ keyTarget.position.set(-6, 8, -20)
 const FOG = '#131b26' // a faint cold haze, so depth reads as distance rather than void
 
 // The Batcave behind Projects (Phase 4). Lazy chunk, mounted by LazyCanvas only while Projects is near the viewport.
-// Nothing moves yet, so it renders on demand (once, and on resize); 4.3's screen flicker switches it to 'always'.
 export default function BatcomputerCanvas() {
   const quality = useUI((s) => s.quality)
   const [ready, setReady] = useState(false)
   return (
     <Canvas
-      frameloop="demand"
       dpr={quality === 'high' ? [1, 1.5] : 1}
       gl={{ antialias: false, powerPreference: 'high-performance' }}
       camera={{ position: [0, 2.6, 6], rotation: [0.1, 0, 0], fov: 55, near: 0.1, far: 120 }}
