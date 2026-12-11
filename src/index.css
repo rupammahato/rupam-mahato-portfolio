@@ -170,6 +170,26 @@
     transform: rotate(-8deg) scale(0.96);
   }
 }
+/* Light the Signal (9.1): the beam sweeps up from the lamp, the emblem lights in its disc, then the night sky over
+   the form fades away. 1.1 s in all; Footer.tsx skips straight to the form under reduced motion. */
+@keyframes beam-up {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+}
+@keyframes signal-on {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes sky-out {
+  to {
+    opacity: 0;
+  }
+}
+
 @keyframes type-in {
   from {
     clip-path: inset(0 100% 0 0);

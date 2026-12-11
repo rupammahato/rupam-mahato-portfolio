@@ -2,6 +2,22 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 9.1: Light the Signal animation
+- **Without JavaScript and in the prerender:** unchanged. "Light the Signal" is a link to `#contact-form` and the form is visible.
+- **Hydrated:** the button becomes a real `<button>` (`aria-controls="contact-form"`, `aria-expanded`). The form waits under a night-sky panel: it is `inert`, so it can't be tabbed into unseen, and nothing shifts. The panel shows a dark searchlight at the bottom and is decorative and `aria-hidden`; a click on it lights the signal too.
+- **Firing:** the beam (a gradient cone) sweeps up from the lamp (450 ms), the emblem (1.14) lights in a signal-yellow disc (350 ms from 380 ms), and the sky fades away (300 ms from 800 ms). That is 1.1 s in all. Then `inert` is removed and focus moves to the Name field.
+- **Reduced motion:** reveals and focuses at once.
+- **Pressing again once lit:** just focuses the first field.
+- **Implementation:** CSS keyframes (`beam-up`, `signal-on`, `sky-out`) on an inline SVG. No GSAP, no WebGL.
+- Checks (prod preview, CDP):
+  - **Prerender:** `href="#contact-form"`, form present, no `inert`.
+  - **Before lighting:** the form is inert, and Tab from the button skips it to the next link.
+  - **Click:** 3 animations ending at 1100 ms, then the form is no longer inert, the sky is gone, `aria-expanded="true"` and focus is on `name` (1163 ms after the click, including test overhead).
+  - **Keyboard Enter:** the same (1119 ms).
+  - **Reduced motion:** 0 animations, revealed and focused in about 66 ms.
+  - **Look:** a frame frozen at 780 ms shows the beam and the lit emblem disc.
+  - No errors.
+
 ## 2026-12-12 · Step 8.6: Poster tilt and flip polish
 - **Tilt:** `WantedPoster` gets a tilt layer around the flipper, so tilt and flip compose. It is CSS transforms only, with no WebGL.
   - **Tracking:** mouse moves set `--rx`/`--ry` straight on the element (no React re-render per move), up to 7° on each axis, so under 10° even at a corner. A 100 ms linear transition smooths the tracking.

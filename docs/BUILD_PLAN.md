@@ -917,7 +917,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 ## Phase 9: Footer: Light the Signal and contact form
 
 ### Step 9.1: Light the Signal animation
-- Status: [ ] todo
+- Status: [x] done
 - Goal: The button fires a mini Bat-Signal beam into the footer sky, then reveals the contact form.
 - Builds: `src/components/sections/Footer.tsx` (SVG beam + emblem, CSS/GSAP, no WebGL)
 - Assets needed: emblem (1.14)
