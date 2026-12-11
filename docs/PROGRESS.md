@@ -2,6 +2,14 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.7: Glyph: User Flows
+- `src/lib/glyphs.ts`: `userflows`, a round start node joined to a vertical connector that branches into two arrows, each pointing at a screen (rounded box). In `sodium` (#FFB347), 0.4 KB.
+- Two revisions after rendering: the first draft was too light next to brand logos (thicker lines, bigger nodes), and the second had short branches that read as a `{` brace at small sizes (trunk moved left, longer branches, bigger arrowheads, start node joined to the line).
+- Checked by screenshot at 1× and 2×: arrows and both screens are clear at 20 px.
+- Audit: 41 Simple Icons, 3 Devicon, 5 glyphs, 9 monograms left.
+- Lint, typecheck and build pass.
+- Need from you: nothing.
+
 ## 2026-12-11 · Step 1.6: Glyph: Wireframing
 - `src/lib/glyphs.ts`: `wireframing`, a rounded browser window with three window dots cut out of the title bar, holding a tall image block and three text lines (the last one shorter). In `sodium` (#FFB347), 0.5 KB.
 - Colour plan for the remaining product glyphs (User Flows, BRD, Traceability, Unit Economics): `sodium` too, so the Product & Design skills read as one family. Tech-concept glyphs (SQL, RAG) use `fog`.

@@ -190,7 +190,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: as the glyph spec above.
 
 ### Step 1.7: Glyph: User Flows
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Original glyph for User Flows (three nodes joined by a branching arrow).
 - Builds: `userflows` entry in `src/lib/glyphs.ts`
 - Assets needed: none (original)
