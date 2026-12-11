@@ -56,14 +56,15 @@ export const ui = {
     scrollCue: "Scroll", // link to the next section (2.2)
   },
   sections: {
-    hero: { title: "Gotham Rooftop", kicker: "Home" },
-    about: { title: "The Wayne File", kicker: "About" },
-    experience: { title: "Case Files", kicker: "Experience" },
-    projects: { title: "The Batcomputer", kicker: "Projects" },
-    skills: { title: "Utility Belt", kicker: "Skills" },
-    trophies: { title: "Trophy Room", kicker: "Leadership & Achievements" },
-    rogues: { title: "Rogues Gallery", kicker: "Profiles" },
-    contact: { title: "Light the Signal", kicker: "Contact" },
+    // nav: the short label in the site header (2.10a)
+    hero: { title: "Gotham Rooftop", kicker: "Home", nav: "Home" },
+    about: { title: "The Wayne File", kicker: "About", nav: "About" },
+    experience: { title: "Case Files", kicker: "Experience", nav: "Experience" },
+    projects: { title: "The Batcomputer", kicker: "Projects", nav: "Projects" },
+    skills: { title: "Utility Belt", kicker: "Skills", nav: "Skills" },
+    trophies: { title: "Trophy Room", kicker: "Leadership & Achievements", nav: "Trophies" },
+    rogues: { title: "Rogues Gallery", kicker: "Profiles", nav: "Profiles" },
+    contact: { title: "Light the Signal", kicker: "Contact", nav: "Contact" },
   },
   about: {
     fileLabel: "Classified · Personnel file", // dossier header (2.3)
@@ -120,6 +121,11 @@ export const ui = {
       submit: "Send",
       pending: "The form opens soon.", // shown while profile.contactForm is TODO (until 9.2)
     },
+  },
+  nav: {
+    label: "Sections", // accessible name of the site navigation (2.10a)
+    open: "Menu", // phone/tablet menu button
+    close: "Close menu",
   },
   newTab: "opens in a new tab", // screen-reader suffix on external links (2.1)
   placeholder: {

@@ -2,6 +2,30 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 2.10a: Section navigation
+- `src/components/ui/SiteNav.tsx`: a fixed, translucent, blurred header containing:
+  - the emblem and name as the home link;
+  - `<nav aria-label="Sections">` with the 8 section links from `ui.sections`.
+- From lg (1024 px) up the links sit inline. Below that a 44 px "Menu" button (`aria-expanded`, `aria-controls`) opens a native modal `<dialog>` from the right.
+  - The browser provides the focus trap, Esc and focus return.
+  - Tapping a link or the backdrop closes it; there is also a 44 px "Close menu" button.
+- The current section is highlighted (`aria-current="location"`, signal yellow) by an IntersectionObserver on the middle band of the screen.
+- The header hides while scrolling down and returns on scroll up. It never hides while it has keyboard focus or the menu is open.
+- Safe-area aware: top inset padding and `px-safe`.
+- `SectionShell`: `scroll-margin-top` is now 4 rem plus the top safe-area inset. The skip link sits above the header (`z-loader`).
+- Without JavaScript the header shows the 8 links as a plain strip that scrolls sideways (checked with JS off in 2.12).
+- `src/data/portfolio.ts`: a `nav` short label on every `ui.sections` entry. **DRAFT** "Home", "About", "Experience", "Projects", "Skills", "Trophies", "Profiles", "Contact", plus `ui.nav` ("Sections", "Menu", "Close menu").
+- Checks:
+  - 1280: 8 inline links; jumping to #projects marks Projects current, and its heading lands at 205 px, below the 57 px header;
+  - scrolling down hides the header and scrolling up shows it; jumping up to #about shows the header and the heading is still clear (205 vs 57).
+  - 390 phone:
+    - the menu button is 44×44;
+    - the dialog opens modal with focus inside, and links are 44 px tall;
+    - a real Esc key closes it and focus returns to the button (`aria-expanded` back to false);
+    - tapping "Skills" closes the menu and lands the heading at 152 px.
+  - 768, 844×390 (landscape) and 1024: button / button / inline as intended, with no overflow in the header or the page.
+- Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 2.10: Footer: Light the Signal (DOM)
 - `src/components/sections/Footer.tsx`: a `<footer>` holding the Contact section and the bottom bar.
   - Intro line.

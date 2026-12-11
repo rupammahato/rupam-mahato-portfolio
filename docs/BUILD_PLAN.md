@@ -538,7 +538,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: Footer; Tab through every control; CHECK.
 
 ### Step 2.10a: Section navigation
-- Status: [ ] todo
+- Status: [x] done
 - Goal: A slim sticky header that lets visitors jump between the 8 sections: inline links on laptops, a menu button on phones and tablets.
 - Builds: `src/components/ui/SiteNav.tsx` (links from `ui.sections`; the phone menu is a native `<dialog>`/disclosure with focus trap and Esc to close; current section highlighted via IntersectionObserver; hides on scroll down and returns on scroll up; safe-area aware)
 - Assets needed: emblem (1.14) as the home link
