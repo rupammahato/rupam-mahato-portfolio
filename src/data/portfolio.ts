@@ -61,6 +61,7 @@ export const ui = {
     rogues: { title: "Rogues Gallery", kicker: "Profiles" },
     contact: { title: "Light the Signal", kicker: "Contact" },
   },
+  newTab: "opens in a new tab", // screen-reader suffix on external links (2.1)
   placeholder: {
     redacted: "Classified",
     screenReader: "Not yet available",

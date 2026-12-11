@@ -4,9 +4,13 @@ import { Canvas } from '@react-three/fiber'
 import type { Object3D } from 'three'
 import BatmobilePlaceholder from '../components/canvas/Batmobile/BatmobilePlaceholder.tsx'
 import FigurePlaceholder from '../components/canvas/GothamHero/FigurePlaceholder.tsx'
+import ExternalLink from '../components/ui/ExternalLink.tsx'
+import Placeholder from '../components/ui/Placeholder.tsx'
 import ScreenPlaceholder from '../components/ui/ScreenPlaceholder.tsx'
+import StatBlock from '../components/ui/StatBlock.tsx'
+import TechList from '../components/ui/TechList.tsx'
 import TechIcon from '../components/ui/TechIcon.tsx'
-import { projects } from '../data/portfolio.ts'
+import { experience, profile, profiles, projects } from '../data/portfolio.ts'
 import { contrast } from '../lib/color.ts'
 import { token } from '../lib/token.ts'
 import * as rain from '../lib/audio/rain.ts'
@@ -423,6 +427,31 @@ function Sound() {
   )
 }
 
+// Shared DOM primitives (2.1) with real data, plus TODO values to show the placeholders.
+function Primitives() {
+  const project = projects[0]
+  return (
+    <Panel title="Primitives">
+      <div className="space-y-6">
+        <TechList slugs={experience[1].stack} label="Stack" />
+        <dl className="grid grid-cols-3 gap-6">
+          {project.stats.map((s) => (
+            <StatBlock key={s.label} {...s} />
+          ))}
+        </dl>
+        <p>
+          Email: <Placeholder value={profile.email} /> · Real value: <Placeholder value={profile.name} />
+        </p>
+        <Placeholder value="TODO" kind="block" />
+        <p className="flex flex-wrap gap-6">
+          <ExternalLink href={profiles[0].url}>{profiles[0].platform}</ExternalLink>
+          <ExternalLink href={project.github ?? 'TODO'}>GitHub</ExternalLink>
+        </p>
+      </div>
+    </Panel>
+  )
+}
+
 // Each glyph at 20/32/48 px between brand logos, to check it reads and matches their weight.
 function Glyphs() {
   const neighbours = ['python', 'postgresql', 'docker']
@@ -474,6 +503,7 @@ export default function Styleguide() {
       <Palette />
       <Typography />
       <SpaceAndShape />
+      <Primitives />
       <Emblem />
       <AppIcons />
       <Cursor />

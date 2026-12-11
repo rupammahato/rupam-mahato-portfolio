@@ -448,7 +448,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the permanent mobile, reduced-motion and no-WebGL fallback, and what search engines index.
 
 ### Step 2.1: Shared DOM primitives
-- Status: [ ] todo
+- Status: [x] done
 - Goal: The small building blocks every section reuses.
 - Builds: `src/components/ui/{TechList,StatBlock,Placeholder,ExternalLink}.tsx` (`Placeholder` renders TODO values as a redacted "CLASSIFIED" bar with screen-reader text "not yet available"; `ExternalLink` disables itself for TODO URLs).
 - Assets needed: TechIcon (1.1)

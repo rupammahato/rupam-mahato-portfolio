@@ -2,6 +2,17 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 2.1: Shared DOM primitives
+- `src/components/ui/`:
+  - `TechList`: a labelled list of logos, names from `skills` with the first entry winning (so `postgresql` reads PostgreSQL), plus a hover title.
+  - `StatBlock`: a number and label as a `<dt>`/`<dd>` pair inside a `<dl>`.
+  - `Placeholder`: a TODO value becomes a redacted "CLASSIFIED" bar; screen readers hear "Not yet available".
+  - `ExternalLink`: opens in a new tab with `rel="noopener noreferrer"`, a visible ↗ and screen-reader text "(opens in a new tab)". A TODO URL renders as struck-through text with a "Classified" tag, not a link.
+- `src/lib/useHydrated.ts`: false in the prerendered HTML, true once React runs. Later widgets use it to show everything without JavaScript.
+- `src/data/portfolio.ts`: **DRAFT** `ui.newTab: "opens in a new tab"`.
+- `/styleguide.html`: new "Primitives" panel with real data (Datsol stack, load-balancer stats, GitHub link) and TODO examples (email, a block bar, a TODO GitHub link). Checked by screenshot.
+- Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 1.23: Thunder sound (procedural)
 - `src/lib/audio/thunder.ts`: `play(distance)`, where 0 is overhead and 1 is far.
   - Each strike is a short high-passed white-noise crack (overhead to mid-distance only, duller with distance) plus a 3–9 s low-passed brown-noise rumble.
