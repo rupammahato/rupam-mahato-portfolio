@@ -15,7 +15,7 @@ Stack: Vite 8, React 19.3, TypeScript 7, Tailwind v4 (`@tailwindcss/vite`), oxli
 - Every R3F canvas is its own `React.lazy` chunk inside `<Suspense>`, so three.js never sits in the initial bundle. The first render is always the DOM version (it must match the prerendered HTML from 2.11); capability checks run in an effect and only then swap in 3D. The DOM content of every section stays in the HTML.
 - No libraries beyond the Phase 0 list without asking. Dev-only CLIs run through `npx` (not added to `package.json`) unless agreed.
 
-Standard checks, referenced below as **CHECK**: `npm run lint` passes, `npm run build` passes (typecheck + Vite build + prerender once 2.11 exists), `npm run dev` serves http://localhost:5173 with no console errors. Production checks use `npm run build && npm run preview` (http://localhost:4173).
+Standard checks, referenced below as **CHECK**: `npm run lint` passes, `npm run build` passes (typecheck + Vite build + SSR build + prerender), `npm run dev` serves http://localhost:5173 with no console errors. Production checks use `npm run build && npm run preview` (http://localhost:4173).
 
 ## Decisions (resolved 2026-12-11)
 
@@ -547,7 +547,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: RESPONSIVE check; open and close the menu with tap, keyboard and Esc; JavaScript disabled; CHECK.
 
 ### Step 2.11: Prerender to static HTML
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Bake the DOM version of every section into `dist/index.html` at build time, so the page has real content before (and without) JavaScript (D1).
 - Builds: `src/entry-server.tsx` (`renderToString(<App />)` from `react-dom/server`), `scripts/prerender.ts` (injects the HTML into `dist/index.html`), `src/main.tsx` switched to `hydrateRoot`; `build` script becomes `tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.ts`. No new dependencies (this is Vite's documented SSR/prerender pattern).
 - Assets needed: none

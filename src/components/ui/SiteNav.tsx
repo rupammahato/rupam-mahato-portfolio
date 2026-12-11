@@ -14,7 +14,7 @@ const linkClass =
 // Without JavaScript it is a plain strip of anchor links.
 export default function SiteNav() {
   const hydrated = useHydrated()
-  const [current, setCurrent] = useState('hero')
+  const [current, setCurrent] = useState('') // set by the observer; nothing is marked in the static HTML
   const [hidden, setHidden] = useState(false)
   const header = useRef<HTMLElement>(null)
   const menu = useRef<HTMLDialogElement>(null)

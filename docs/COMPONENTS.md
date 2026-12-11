@@ -8,7 +8,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 |---|---|---|---|---|---|
 | `index.html` + meta plugin (`vite.config.ts`) | DOM | n/a | `ui.meta.title`, `profile.oneLiner` (OG, JSON-LD in 11.8) | 0.5, 11.8 | done (0.5 part) |
 | `App` (`src/App.tsx`) | DOM | none | `ui` (section titles, skip link), `profile.name` | 0.5 | done |
-| `entry-server` + prerender script | DOM (build time) | n/a | renders `App` | 2.11 | todo |
+| `entry-server` + prerender script | DOM (build time) | n/a | renders `App` | 2.11 | done |
 | `Styleguide` (`styleguide.html` → `src/styleguide/Styleguide.tsx`, dev only, never built) | DOM | none | tokens now; assets and primitives as they land | 0.4 | done (grows each step) |
 | `SectionShell` | DOM | `id`, `kicker`, `title`, `children?` | `ui.sections` (via App) | 0.5 | done |
 | `SiteNav` (sticky header + phone/tablet menu) | UI | none | `ui.sections` | 2.10a | done |

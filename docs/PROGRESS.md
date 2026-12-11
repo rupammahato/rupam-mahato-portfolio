@@ -2,6 +2,22 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 2.11: Prerender to static HTML
+- `src/entry-server.tsx`: `render()` = `renderToString(<StrictMode><App /></StrictMode>)`.
+- `scripts/prerender.ts`: imports the SSR bundle and replaces `<div id="root"></div>` in `dist/index.html` with the rendered page. It fails the build if the root isn't found.
+- `package.json`: `build` is now `tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.ts`. No new dependencies.
+- `src/main.tsx`: `hydrateRoot` when the root has prerendered HTML (production), `createRoot` otherwise (the dev server's root is empty, so dev logs no mismatch error).
+- `dist-ssr/` was already git-ignored and isn't in `dist/`, so it is never deployed.
+- `SiteNav`: no section is marked current in the static HTML; the observer sets it after hydration.
+- Results:
+  - `dist/index.html` contains 8 `<section>` elements and every section's text (spot-checked across all sections).
+  - The HTML adds 181 kB raw, 44 kB gzip, mostly inline logo SVG paths. Reviewed in the Phase 11 budget.
+  - Preview (http://localhost:4173):
+    - hydration logs no warnings or errors, and the widgets become interactive (menu button, toggle, 9 tabs);
+    - the deep link `/#projects` lands on the heading (205 px from the top, below the header).
+    - With JavaScript disabled at 360 px: 8 sections, the 9 skill categories as headed lists, both dossier identities, all 4 poster backs, and 9 header links.
+- Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 2.10a: Section navigation
 - `src/components/ui/SiteNav.tsx`: a fixed, translucent, blurred header containing:
   - the emblem and name as the home link;
