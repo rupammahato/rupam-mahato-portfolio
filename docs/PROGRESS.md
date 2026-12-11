@@ -2,6 +2,14 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.18: Cloud sprite texture (procedural)
+- `src/lib/textures/cloud.ts`: `cloudTextureUrl()` draws a 256² white puff once and returns it as a cached `data:` PNG URL. The alpha is four octaves of seeded value noise (the same puff on every load), each octave rotated so lattice lines never line up, multiplied by a smooth radial falloff that reaches zero before the edge. It returns a URL because drei's `<Clouds texture>` prop only takes a URL string (it loads it with `useTexture`). Usage in 3.x: `<Clouds texture={cloudTextureUrl()}>`.
+- `/styleguide.html`: new "Cloud puff (procedural)" panel shows the puff alone and 20 overlapping sprites at random sizes and opacities.
+- Revised after the first render: high-contrast noise on an 8-cell grid gave blocky dark holes. A 4-cell base grid, rotated octaves and a softer density curve give a smooth puff, and the layered sprites blend with no visible edges.
+- Network check: a Chrome net-log of the styleguide shows no requests to `githack` or `drei-assets` (the only outside requests are Chrome's own update checks).
+- Lint, typecheck and build pass. The site bundle is unchanged.
+- Need from you: nothing.
+
 ## 2026-12-11 · Step 1.17: Signal gobo texture (procedural)
 - `src/lib/textures/gobo.ts`: `goboTexture()` draws a 512² canvas on first call (black background, a white ellipse 94% × 60% of the square fading to black over its outer 18%, and the emblem in black, 64% of the width, centred) and wraps it in a `THREE.CanvasTexture` (sRGB). Later calls return the same cached texture. No image file is shipped.
 - Used a normal `<canvas>` rather than `OffscreenCanvas`: the styleguide preview reads it back with `toDataURL`, and the texture is only built in the browser.

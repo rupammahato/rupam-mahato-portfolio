@@ -296,7 +296,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: `/styleguide.html` gobo preview; CHECK.
 
 ### Step 1.18: Cloud sprite texture (procedural)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Our own soft cloud puff so drei `<Clouds>` never loads its default texture from a CDN.
 - Builds: `src/lib/textures/cloud.ts` (noise-based radial puff, 256²), preview on `/styleguide.html`.
 - Assets needed: none (original)

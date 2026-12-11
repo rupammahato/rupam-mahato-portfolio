@@ -1,8 +1,9 @@
 // Dev-only token and asset gallery (see main.tsx). Later steps add panels here.
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import TechIcon from '../components/ui/TechIcon.tsx'
 import { contrast } from '../lib/color.ts'
 import { emblem } from '../lib/emblem.ts'
+import { cloudTextureUrl } from '../lib/textures/cloud.ts'
 import { goboTexture } from '../lib/textures/gobo.ts'
 import { glyphs } from '../lib/glyphs.ts'
 import { resolveIcon, usedIcons } from '../lib/icons.ts'
@@ -254,6 +255,35 @@ function Gobo() {
   )
 }
 
+// The cloud puff (src/lib/textures/cloud.ts) alone, and 20 overlapping sprites to check it layers without edges.
+function CloudPuff() {
+  const layered = useRef<HTMLCanvasElement>(null)
+  const url = cloudTextureUrl()
+  useEffect(() => {
+    const ctx = layered.current?.getContext('2d')
+    const img = new Image()
+    img.src = url
+    img.decode().then(() => {
+      if (!ctx) return
+      let seed = 3
+      const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
+      for (let i = 0; i < 20; i++) {
+        const size = 140 + rand() * 160
+        ctx.globalAlpha = 0.35 + rand() * 0.3
+        ctx.drawImage(img, rand() * 560 - size / 2 + 40, rand() * 220 - size / 2 + 60, size, size)
+      }
+    })
+  }, [url])
+  return (
+    <Panel title="Cloud puff (procedural)">
+      <div className="flex flex-wrap items-end gap-6">
+        <img src={url} width={256} height={256} alt="Cloud puff, 256 px" className="bg-night" />
+        <canvas ref={layered} width={640} height={340} className="max-w-full bg-surface" aria-label="20 layered puffs" />
+      </div>
+    </Panel>
+  )
+}
+
 // Each glyph at 20/32/48 px between brand logos, to check it reads and matches their weight.
 function Glyphs() {
   const neighbours = ['python', 'postgresql', 'docker']
@@ -309,6 +339,7 @@ export default function Styleguide() {
       <AppIcons />
       <Cursor />
       <Gobo />
+      <CloudPuff />
       <Glyphs />
       <Icons />
     </main>
