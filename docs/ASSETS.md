@@ -54,7 +54,7 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 | Rooftop & ledge | hero | procedural primitives | own | `src/components/canvas/GothamHero/Rooftop.tsx` | ≤ 2 KB | todo (3.9) |
 | Cape wind shader | figure cape | procedural GLSL | own | `src/shaders/cape.ts` | ≤ 1 KB | todo (3.9) |
 | CRT/scanline shader | Batcomputer screens | procedural GLSL | own | `src/shaders/crt.ts` | ≤ 2 KB | todo (4.3) |
-| Batcave rock & stalactites | Batcomputer | procedural, instanced | own | `src/components/canvas/Batcomputer/CaveBackdrop.tsx` | ≤ 2 KB | todo (4.1) |
+| Batcave rock & stalactites | Batcomputer | procedural, instanced | own | `src/components/canvas/Batcomputer/CaveBackdrop.tsx` | ≤ 2 KB · scene chunk 2.3 KB gzip | done (4.1) |
 | Road + lane-line shader | Experience road | procedural (curve + GLSL) | own | `src/shaders/road.ts` | ≤ 2 KB | todo (5.1) |
 | Utility belt + pouches | Skills | procedural primitives | own | `src/components/canvas/UtilityBelt/*` | ≤ 3 KB | todo (6.1) |
 | Display cases + trophies | Trophy Room | procedural primitives, fake glass | own | `src/components/canvas/TrophyRoom/*` | ≤ 3 KB | todo (7.1, 7.2) |

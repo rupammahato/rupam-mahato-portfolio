@@ -10,7 +10,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `App` (`src/App.tsx`) | DOM | none | `ui` (section titles, skip link), `profile.name` | 0.5 | done |
 | `entry-server` + prerender script | DOM (build time) | n/a | renders `App` | 2.11 | done |
 | `Styleguide` (`styleguide.html` → `src/styleguide/Styleguide.tsx`, dev only, never built) | DOM | none | tokens now; assets and primitives as they land | 0.4 | done (grows each step) |
-| `SectionShell` | DOM | `id`, `kicker`, `title`, `children?` | `ui.sections` (via App) | 0.5 | done |
+| `SectionShell` | DOM | `id`, `kicker`, `title`, `children?`, `backdrop?` (3D scene behind the content, 4.1) | `ui.sections` (via App) | 0.5, 4.1 | done |
 | `SiteNav` (sticky header + phone/tablet menu) | UI | none | `ui.sections` | 2.10a | done |
 | `TechIcon` | UI | `slug`, `name?` (defaults to the logo title), `size?` (24) | icon registry (`src/lib/icons.ts`, `glyphs.ts`) | 1.1 | done |
 | `ScreenPlaceholder` | UI | `id`, `title` | `projects[].id`, `projects[].title`, `ui.placeholder` | 1.19 | done |
@@ -68,8 +68,8 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 
 | Name | Type | Props | Data it reads | Built in step | Status |
 |---|---|---|---|---|---|
-| `BatcomputerCanvas` | 3D canvas | `onSelect` | `projects` | 4.1, 4.6 | todo |
-| `CaveBackdrop` | 3D canvas | none | none | 4.1 | todo |
+| `BatcomputerCanvas` | 3D canvas | none for now (`onSelect` in 4.4) | `useUI.quality`; `projects` from 4.2 | 4.1, 4.6 | done (4.1) |
+| `CaveBackdrop` | 3D canvas | none | `useUI.quality` | 4.1 | done |
 | `MonitorWall` | 3D canvas | `projects`, `selectedId` | `projects` | 4.2 | todo |
 | `Monitor` | 3D canvas | `project`, `active` | `projects[]` (screenshot/title) | 4.2, 4.3 | todo |
 | `BatcomputerControls` | 3D canvas | `selectedId` | none | 4.4 | todo |

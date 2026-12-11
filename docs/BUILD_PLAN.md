@@ -681,7 +681,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 ## Phase 4: Projects (Batcomputer)
 
 ### Step 4.1: Batcave scene
-- Status: [ ] todo
+- Status: [x] done
 - Goal: The cave around the Batcomputer: dark rock, hanging stalactites, cold rim light, fog.
 - Builds: `src/components/canvas/Batcomputer/BatcomputerCanvas.tsx` (via `LazyCanvas`), `CaveBackdrop.tsx` (procedural rock planes, instanced stalactites)
 - Assets needed: none (procedural)

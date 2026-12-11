@@ -2,6 +2,33 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 4.1: Batcave scene
+- `src/components/canvas/Batcomputer/CaveBackdrop.tsx`:
+  - **Rock:** one shell, an icosphere seen from inside and stretched into a 40 × 13 × 52 m ellipsoid. three's `ImprovedNoise` fBm pushes it inward, stretched vertically to give flowstone streaks.
+  - **Floor:** the bottom is flattened into low rubble.
+  - **Shading:** vertices are merged so the normals are smooth. Face normals made the walls glitter.
+  - **Stalactites:** instanced 7-sided cones rooted at the displaced ceiling. High quality gets 170 and medium 90; the shell detail drops from 34 to 22.
+  - **Monitor bay:** nothing hangs below 7 m within ±9 m of centre in front of z −16, so 4.2's monitors stay clear.
+  - Seeded, so the cave is the same on every load.
+- `BatcomputerCanvas.tsx` lighting:
+  - cold rim light from deep in the cave, behind the stalactites;
+  - a raking cold key from high on the right, across the back wall and the stalactites;
+  - a dim hemisphere fill;
+  - a blue point light standing in for the monitor glow until 4.2.
+- Fog `FogExp2(#131b26, 0.035)`: a faint cold haze, so the stalactites silhouette against depth instead of vanishing into black.
+- The canvas uses `frameloop="demand"` because nothing moves yet, so it renders once and on resize. 4.3's flicker will switch it to `always`.
+- **Projects:** `SectionShell` takes a `backdrop`. The cave is a sticky full-viewport `LazyCanvas` behind the cards, with its top and bottom edges masked soft. Cards have solid backgrounds, so they stay readable. 4.6 decides the final 3D/DOM layout.
+- Things that went wrong on the way:
+  - Dark rock albedo plus PBR rendered as pure black. The rock is now a realistic grey (#565c66) and the darkness comes from the light.
+  - A semi-gloss floor disc reflected the rim light as a white blob. The disc is deleted; the shell's flattened bottom is the floor.
+  - A spotlight `target` only counts once it's in the scene, so the key light was aiming at the origin, which is the floor.
+- Bundle: three.js moved into a lazy chunk shared by both scenes (Rolldown names it `random-*` after `src/lib/random.ts`; cosmetic). Initial JS is unchanged at 108 kB gzip. The cave chunk is 2.3 kB gzip.
+- Checks (prod preview, headless Chrome 1440×900):
+  - one canvas at a time: hero on load, only the cave at Projects (the hero unmounted), hero again after scrolling back;
+  - no errors; only three's `Clock` deprecation notice;
+  - `?quality=medium` renders the lighter cave.
+- Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 3.12: Hero text overlay
 - **Name reveal:** `Hero.tsx` loads gsap + SplitText on demand, in their own chunks (27.6 kB + 3.4 kB gzip), not in the main bundle.
   - The characters rise out of masks once, starting about 0.8 s after load.
