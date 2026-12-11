@@ -41,7 +41,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `ProjectCard` | DOM | `project` | `projects[]` | 2.6 | done |
 | `Projects` | DOM | none | `projects` | 2.6, 4.6 | done (DOM) |
 | `ProjectPanel` | DOM | `project`, `onClose` | `projects[]` | 4.5 | todo |
-| `Skills` | DOM | none | `skills` | 2.7, 6.2, 6.4 | todo |
+| `Skills` | DOM | none | `skills` | 2.7, 6.2, 6.4 | done (DOM) |
 | `TrophyCard` | DOM | `trophy` | `trophies[]` | 2.8 | todo |
 | `TrophyRoom` | DOM | none | `trophies` | 2.8, 7.3 | todo |
 | `RoguesGallery` | DOM (stats fetched from `/api/stats/*` after hydration) | none | `profiles`, live stats | 2.9, 8.5 | todo |

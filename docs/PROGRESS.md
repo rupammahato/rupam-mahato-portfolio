@@ -2,6 +2,26 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 2.7: Skills (DOM)
+- `src/components/sections/Skills.tsx`: one tab per `skills` key (9 categories, D8), following the WAI-ARIA tabs pattern.
+  - `role="tablist"`/`tab`/`tabpanel` with `aria-selected`/`aria-controls`/`aria-labelledby`, and a roving `tabIndex`.
+  - ←/→ move between tabs (wrapping at the ends); Home/End jump to the first and last.
+  - Inactive panels are `hidden`.
+- Logos only, with no visible text labels:
+  - each tile is focusable;
+  - the name shows on hover, keyboard focus and tap (`:focus`, so touch works too);
+  - screen readers read the name from the logo's `aria-label`.
+  - Tooltips are capped at 6 rem wide and wrap, so long names stay on screen at 320 px.
+- Phones: the tab strip scrolls sideways with snap points (bleeding to the screen edge, scrollbar hidden). From md up it wraps.
+- Without JavaScript every category is listed under its own heading with its logos.
+- `src/data/portfolio.ts`: **DRAFT** `ui.skills.tabs: "Skill categories"`.
+- Checks:
+  - keyboard → / ← / Home moved focus and selection correctly: Frontend, then wrapping to Tools & Auth, then Languages.
+  - Exactly 1 panel is visible.
+  - The focus tooltip shows (screenshot).
+  - At 360 and 320 px every tab's tooltips stay within the screen; at 390 the strip scrolls sideways and there is no page overflow.
+- Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 2.6: Projects (DOM)
 - `src/components/sections/ProjectCard.tsx`:
   - Screenshot on the left from `lg` up and on top on phones. Then context · period, title, tagline, bullets, 3 stats, logos and links.

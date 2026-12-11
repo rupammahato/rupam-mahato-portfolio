@@ -502,7 +502,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: Projects section; Lighthouse CLS for the section is ~0; CHECK.
 
 ### Step 2.7: Skills (DOM)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Category tabs (data keys, D8) with logo grids; names shown on hover and focus only.
 - Builds: `src/components/sections/Skills.tsx` (WAI-ARIA tablist with arrow-key navigation; tooltip via CSS `:hover`/`:focus-visible`; `aria-label` on each logo)
 - Assets needed: all icons and glyphs (1.1–1.13)

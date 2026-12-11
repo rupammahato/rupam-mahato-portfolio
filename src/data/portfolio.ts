@@ -90,6 +90,9 @@ export const ui = {
     stats: "Key numbers",
     stack: "Stack",
   },
+  skills: {
+    tabs: "Skill categories", // accessible name of the tab strip (2.7)
+  },
   newTab: "opens in a new tab", // screen-reader suffix on external links (2.1)
   placeholder: {
     redacted: "Classified",
