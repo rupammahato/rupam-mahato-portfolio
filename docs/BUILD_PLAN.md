@@ -484,7 +484,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: Experience section; CHECK.
 
 ### Step 2.5: Evidence board layout (DOM)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Pinned case-file cards joined by red string: the mobile and fallback experience view (Option B).
 - Builds: `src/components/sections/CaseFiles.tsx` (CSS grid board; SVG string lines computed from card positions, redrawn on resize; stacked timeline under 768 px)
 - Assets needed: none

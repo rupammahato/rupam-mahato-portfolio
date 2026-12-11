@@ -37,7 +37,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `Hero` | DOM | none | `profile` | 2.2, 3.12 | done (DOM) |
 | `WayneFile` | DOM | none | `profile`, `education`, `coursework`, `about`, `counters`, `profiles` | 2.3, 8.1 | done (DOM) |
 | `CaseFileCard` | DOM | `caseFile`, `variant?` | `experience[]` | 2.4 | done |
-| `CaseFiles` (evidence board) | DOM | none | `experience` | 2.5, 5.5 | todo |
+| `CaseFiles` (evidence board) | DOM | none | `experience` | 2.5, 5.5 | done (DOM) |
 | `ProjectCard` | DOM | `project` | `projects[]` | 2.6 | todo |
 | `Projects` | DOM | none | `projects` | 2.6, 4.6 | todo |
 | `ProjectPanel` | DOM | `project`, `onClose` | `projects[]` | 4.5 | todo |

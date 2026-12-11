@@ -2,6 +2,17 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 2.5: Evidence board layout (DOM)
+- `src/components/sections/CaseFiles.tsx`: the experience cards pinned to a board and joined by red string.
+  - From md (768 px) up: two columns, with the right column staggered down 5 rem. Each card's pin sits on its inner edge, so every string runs through the centre gap and never crosses card text.
+  - Below 768 px: cards stack and the pins and string run down a left gutter like a timeline.
+  - The string is one SVG path behind the cards, measured from the pins' centres. Each span sags 8% of its length.
+  - A `ResizeObserver` on the board and each card redraws it on resize, font load or opening a `<details>`.
+  - DOM and reading order stay newest first. Without JavaScript the pins show but no string.
+- `CaseFileCard`: the headline stat is left-aligned when it wraps under the logos on phones.
+- Checked at 360, 768, 1280 and 1920: 3 string spans each time and no horizontal overflow. Screenshots at 1280 and 360.
+- Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 2.4: Case File card (DOM)
 - `src/components/sections/CaseFileCard.tsx`: each card shows:
   - kicker, company (`<h3>`), role · period, objective, 3 impact bullets;

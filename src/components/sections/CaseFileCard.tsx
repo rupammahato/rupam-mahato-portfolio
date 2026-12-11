@@ -53,7 +53,7 @@ export default function CaseFileCard({ caseFile: c, variant = c.type }: Props) {
       <div className="mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-4">
         <TechList slugs={c.stack} label={t.stack} size={22} />
         {c.headlineStat && (
-          <p className="text-right">
+          <p className="sm:text-right">
             <span className="block font-mono text-xl font-semibold text-signal">{c.headlineStat.value}</span>
             <span className="text-xs text-muted">{c.headlineStat.label}</span>
           </p>
