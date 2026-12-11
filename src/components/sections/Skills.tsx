@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { skills, ui } from '../../data/portfolio.ts'
 import { wants3D, watchCapability } from '../../lib/capability.ts'
 import { useHydrated } from '../../lib/useHydrated.ts'
@@ -40,7 +40,9 @@ export default function Skills() {
   const hydrated = useHydrated()
   const capable = useUI(wants3D)
   useEffect(watchCapability, [])
-  const [active, setActive] = useState(0)
+  const active = useUI((s) => s.activeCategory) // shared with the belt's pouches (6.2)
+  const set = useUI((s) => s.set)
+  const setActive = (i: number) => set({ activeCategory: i })
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
 
   const onKey = (e: KeyboardEvent) => {
@@ -69,7 +71,8 @@ export default function Skills() {
 
   return (
     <SectionShell id="skills" kicker={s.kicker} title={s.title}>
-      {/* the utility belt (6.1) above the tabs on capable devices; 6.2 links pouches and tabs */}
+      {/* the utility belt (6.1) above the tabs on capable devices: clicking a pouch selects its tab and the tabs
+          open pouches, through useUI.activeCategory (6.2) */}
       {capable && (
         <LazyCanvas
           scene={beltScene}

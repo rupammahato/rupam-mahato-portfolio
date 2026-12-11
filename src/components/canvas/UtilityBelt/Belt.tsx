@@ -5,10 +5,12 @@ import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { emblem } from '../../../lib/emblem.ts'
 import { strapTexture } from '../../../lib/textures/strap.ts'
+import { useUI } from '../../../store/useUI.ts'
 import { along, BAND, BRASS, GUNMETAL, LENGTH, NYLON, pouches } from './layout.ts'
 import Pouch from './Pouch.tsx'
 
-// The utility belt (6.1): the strap, the buckle with the original emblem (1.14), and one pouch per skills category.
+// The utility belt (6.1, 6.2): the strap, the buckle with the original emblem (1.14), and one pouch per skills
+// category. The open pouch is the selected Skills tab (useUI.activeCategory), so only one is ever open.
 
 const TILE = 0.9 // scene units of strap per repeat of the webbing texture
 
@@ -67,6 +69,8 @@ function emblemGeometry() {
 }
 
 export default function Belt() {
+  const active = useUI((s) => s.activeCategory)
+  const set = useUI((s) => s.set)
   const strap = useMemo(() => strapGeometry(), [])
   const badge = useMemo(() => emblemGeometry(), [])
   const map = strapTexture()
@@ -85,9 +89,18 @@ export default function Belt() {
           <meshStandardMaterial {...BRASS} />
         </mesh>
       </group>
-      {pouches.map(({ name, d }) => {
+      {pouches.map(({ name, d }, i) => {
         const p = along(d)
-        return <Pouch key={name} name={name} position={[p.x, 0, p.z]} rotation-y={p.yaw} />
+        return (
+          <Pouch
+            key={name}
+            name={name}
+            position={[p.x, 0, p.z]}
+            rotation-y={p.yaw}
+            open={i === active}
+            onSelect={() => set({ activeCategory: i })}
+          />
+        )
       })}
     </group>
   )

@@ -797,7 +797,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: Skills section on desktop; CHECK.
 
 ### Step 6.2: Pouch interaction synced with tabs
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Hovering, focusing or clicking a pouch opens it; the DOM tabs (2.7) and the pouches drive the same state.
 - Builds: `activeCategory` in `useUI`, lid animation in `Pouch.tsx`, tabs wired in `Skills.tsx`
 - Assets needed: none

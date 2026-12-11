@@ -2,6 +2,20 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 6.2: Pouch interaction synced with tabs
+- **Shared state:** `useUI.activeCategory` (an index into the `skills` keys) is the selected tab and the open pouch. `Skills.tsx` reads and writes it instead of local state, so clicks, arrows and Home/End on the tabs open the matching pouch, and only one pouch is ever open.
+- **`Pouch`:**
+  - **Click:** selects that category.
+  - **Hover:** a peek. The lid lifts 0.4 rad and the cursor becomes a pointer, reset on leave and on unmount.
+  - **Open:** the lid swings up and back (−1.95 rad) on its hinge group, damped at rate 9.
+- **Keyboard and screen readers:** the pouches aren't focusable themselves (the canvas is `aria-hidden`); keyboard and screen-reader users drive them through the tabs, which they already were. Step 6.4 adds the live announcement.
+- Checks (prod preview, real GPU, CDP mouse and keys):
+  - **Clicks:** a click on the AI / ML pouch selected "AI / ML"; one on the far-right pouch selected "Tools & Auth".
+  - **Keys:** ArrowLeft on the focused tab moved to "Product & Design", with focus following, and that pouch opened.
+  - **Hover:** a closed pouch peeked, with the pointer cursor set and then cleared on leaving.
+  - **Panels:** exactly one visible throughout.
+  - No errors. Belt chunk 12.3 kB gzip.
+
 ## 2026-12-12 · Step 6.1: Belt geometry
 - **`UtilityBelt/layout.ts`:** the strap follows an open, wide, shallow elliptical arc (3.1 × 1.45, ±105°), as if worn on an invisible waist.
   - **Spacing:** the buckle and pouches are spaced by arc length; equal angles would bunch them at the sides.

@@ -42,7 +42,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `ProjectCard` (+ exported `ProjectDetails`: `project`, `id`, `headingRef?`) | DOM | `project` | `projects[]` | 2.6, 4.5 | done |
 | `Projects` | DOM | none | `projects`, `ui.projects.open/back`, `useUI` | 2.6, 4.4, 4.6 | done (3D Batcomputer on capable devices, cards otherwise) |
 | `ProjectPanel` | DOM | `project`, `onClose`, `headingRef` | `projects[]`, `ui.projects.back` | 4.5 | done |
-| `Skills` | DOM | none | `skills` | 2.7, 6.2, 6.4 | done (DOM) |
+| `Skills` | DOM | none | `skills` | 2.7, 6.2, 6.4 | done (tabs share `useUI.activeCategory` with the belt; 6.4 adds the switch) |
 | `TrophyCard` | DOM | `trophy` | `trophies[]` | 2.8 | done |
 | `TrophyRoom` | DOM | none | `trophies` | 2.8, 7.3 | done (DOM) |
 | `RoguesGallery` | DOM (stats fetched from `/api/stats/*` after hydration) | none | `profiles`, live stats | 2.9, 8.5 | done (DOM) |
@@ -91,7 +91,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 |---|---|---|---|---|---|
 | `BeltCanvas` | 3D canvas | none | `skills`, `useUI.activeCategory` | 6.1 | done (6.1) |
 | `Belt` | 3D canvas | none (layout from `layout.ts`) | `skills` keys | 6.1 | done |
-| `Pouch` | 3D canvas | group props (`open`, `onSelect` in 6.2) | `skills[category]` | 6.1, 6.2 | 6.1 done (lid on a hinge group) |
+| `Pouch` | 3D canvas | group props, `open`, `onSelect` | `skills[category]` | 6.1, 6.2 | done (lid opens, peeks on hover) |
 | `LogoChip` | 3D canvas | `slug`, `name` | icon registry | 6.3 | todo |
 
 ## 3D: Trophy Room
