@@ -2,6 +2,15 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.13c: Glyph: Pinecone
+- `src/lib/glyphs.ts`: `pinecone`, a pine cone of shingle scales (flat top, round bottom) in rows of 2-3-2-1 under a short stem. An original motif, not the Pinecone logo. In `fog` (#7FA7C9), with the databases. 0.3 KB.
+- Revised after the first render: 3-2-1 rows with a dot hole in each scale looked like grapes or a honeycomb. An egg-shaped 2-3-2-1 outline without the dots reads as a pine cone. The planned "vector-dot accents" were dropped.
+- `src/data/portfolio.ts`: Pinecone's "check availability" comment now says it is a custom glyph.
+- Checked by screenshot at 1× and 2×.
+- Audit: 41 Simple Icons, 3 Devicon, 12 glyphs, 2 monograms left.
+- Lint, typecheck and build pass.
+- Need from you: nothing.
+
 ## 2026-12-11 · Step 1.13b: Glyph: OpenAI API
 - `src/lib/glyphs.ts`: `openai`, a rounded chat bubble (tail at bottom left) with a six-point spark cut out of it, for generative AI behind an API. In `text` (#E8EAED), since OpenAI's own colours are black and white. 0.2 KB.
 - Changed motif from the plan: I drew the planned six-lobed knot twice. As plain overlapping rings it looked like a flower; with over-under gaps it looked too much like the real OpenAI logo (also a six-fold woven knot) and was 1.4 KB. The bubble with a spark is clearly original and reads at 20 px. BUILD_PLAN 1.13b updated.

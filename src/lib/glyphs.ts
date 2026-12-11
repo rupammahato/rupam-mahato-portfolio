@@ -102,4 +102,10 @@ export const glyphs: Record<string, Glyph> = {
     hex: 'E8EAED', // text
     path: 'M5 1.5h14a4 4 0 0 1 4 4v8.5a4 4 0 0 1-4 4h-14a4 4 0 0 1-4-4v-8.5a4 4 0 0 1 4-4zM4.5 16 10.5 16 4.25 22.75zM12 3.5Q11.3 8.54 6.59 6.62Q10.6 9.75 6.59 12.88Q11.3 10.96 12 16Q12.7 10.96 17.41 12.88Q13.4 9.75 17.41 6.62Q12.7 8.54 12 3.5z',
   },
+  // Pine cone of shingle scales (2-3-2-1 rows) under a stem. Original motif, not the Pinecone logo.
+  pinecone: {
+    title: 'Pinecone',
+    hex: '7FA7C9', // fog
+    path: 'M11 0h2v2.25h-2zM6.05 2.6h5.6v1.9a2.8 2.8 0 0 1-5.6 0zM12.35 2.6h5.6v1.9a2.8 2.8 0 0 1-5.6 0zM2.9 8h5.6v1.9a2.8 2.8 0 0 1-5.6 0zM9.2 8h5.6v1.9a2.8 2.8 0 0 1-5.6 0zM15.5 8h5.6v1.9a2.8 2.8 0 0 1-5.6 0zM6.05 13.4h5.6v1.9a2.8 2.8 0 0 1-5.6 0zM12.35 13.4h5.6v1.9a2.8 2.8 0 0 1-5.6 0zM9.2 18.8h5.6v1.9a2.8 2.8 0 0 1-5.6 0z',
+  },
 }

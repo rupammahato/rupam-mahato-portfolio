@@ -284,7 +284,7 @@ export const skills: Record<string, { name: string; slug: string }[]> = {
     { name: "PostgreSQL", slug: "postgresql" },
     { name: "MongoDB", slug: "mongodb" },
     { name: "pgvector", slug: "postgresql" },
-    { name: "Pinecone", slug: "pinecone" }, // check availability
+    { name: "Pinecone", slug: "pinecone" }, // custom glyph (not in Simple Icons or Devicon)
     { name: "Neo4j", slug: "neo4j" },
   ],
   "Cloud & DevOps": [
