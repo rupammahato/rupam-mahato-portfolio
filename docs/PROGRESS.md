@@ -2,6 +2,24 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 4.5: Project detail panel
+- `ProjectPanel.tsx`: opens on the right of the stage with the selected project: Back, then the same details as the card. It is at most 30rem wide, 45 % of the stage at most, scrolls if long, and slides in (0 ms under reduced motion).
+  - `ProjectCard`'s text half is now an exported `ProjectDetails` used by both, so the content comes from data and TODO links are disabled exactly as on the card.
+  - The heading id is a parameter, because card and panel coexist and ids must stay unique (checked: no duplicate ids).
+  - It's a non-modal `role="region"` labelled by its title: the cave stays clickable and Tab can leave it.
+- **Focus:** opening moves focus to the panel title (`tabindex=-1`) so it is read first. Closing by any route returns focus to the screen's mirror button (4.4's single effect).
+- **Close-up camera:** it now depends on the canvas aspect. It stands back until the screen plus margin fits the 55 % of the width left of the panel, then slides along the screen's own x axis to centre it there.
+  - My first fixed pose (3.6 m, 1.1 m shift) left the screen's right edge under the panel on a 1072×720 stage.
+  - `FOV` moved to `layout.ts`, shared by the canvas and the maths.
+- Checks (prod preview, headless Chrome, scripted input):
+  - **Open:** clicking screen 1 opens the panel with its title focused.
+  - **Links:** 0 live links; 1, 2 and 2 disabled TODO links for the three projects, matching the data.
+  - **Tab out and back:** Tab from the title goes on to the next section; Shift+Tab comes back to Back.
+  - **Closing:** Esc returns focus to button 1. Tab, then Enter, opens Megalith with its title focused; Shift+Tab then Enter on Back returns focus to button 2. A click on the cave while Membition is open closes it and focus returns to button 3.
+  - **Layout:** the screen sits fully left of the panel.
+  - No errors. Main bundle 108.9 kB gzip (+0.2), cave chunk 6.4 kB.
+- Known limit (`ponytail:` comment): the panel is always a right-hand column. A portrait-tablet stage would want a bottom sheet.
+
 ## 2026-12-11 · Step 4.4: Screen selection and camera fly-in
 - **Layout change (please check):** the cave left the backdrop and now sits in a framed stage at the top of Projects (80svh, max 52rem), above the cards.
   - Behind the cards the screens could never be clicked.

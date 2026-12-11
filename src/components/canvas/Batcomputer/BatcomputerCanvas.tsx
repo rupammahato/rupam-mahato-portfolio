@@ -5,7 +5,7 @@ import { Object3D } from 'three'
 import { useUI } from '../../../store/useUI.ts'
 import BatcomputerControls from './BatcomputerControls.tsx'
 import CaveBackdrop from './CaveBackdrop.tsx'
-import { OVERVIEW } from './layout.ts'
+import { FOV, OVERVIEW } from './layout.ts'
 import MonitorWall from './MonitorWall.tsx'
 
 const debug = new URLSearchParams(location.search).has('debug')
@@ -21,7 +21,7 @@ export default function BatcomputerCanvas() {
     <Canvas
       dpr={quality === 'high' ? [1, 1.5] : 1}
       gl={{ antialias: false, powerPreference: 'high-performance' }}
-      camera={{ position: OVERVIEW.position, fov: 55, near: 0.1, far: 120 }}
+      camera={{ position: OVERVIEW.position, fov: FOV, near: 0.1, far: 120 }}
       onCreated={() => setReady(true)}
       onPointerMissed={() => useUI.getState().set({ selectedProject: null })} // click the cave: back to the overview
       className={`transition-opacity duration-(--duration-slow) ${ready ? 'opacity-100' : 'opacity-0'}`}

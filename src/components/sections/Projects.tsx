@@ -5,6 +5,7 @@ import { useHydrated } from '../../lib/useHydrated.ts'
 import { useUI } from '../../store/useUI.ts'
 import LazyCanvas from '../canvas/shared/LazyCanvas.tsx'
 import ProjectCard from './ProjectCard.tsx'
+import ProjectPanel from './ProjectPanel.tsx'
 import SectionShell from './SectionShell.tsx'
 
 const caveScene = () => import('../canvas/Batcomputer/BatcomputerCanvas.tsx')
@@ -12,23 +13,23 @@ const t = ui.projects
 
 // The 3D Batcomputer (4.1–4.4) on capable devices: the cave in a framed stage, plus its DOM mirror. The canvas is
 // aria-hidden; keyboard and screen-reader users get one visually hidden button per project (shown, with the focus
-// ring, while focused; its screen lights up too). A click on a screen or Enter on its button flies the camera in.
-// Back or Esc flies out and returns focus to the button. Phones, reduced motion and no-WebGL never render it.
+// ring, while focused; its screen lights up too). A click on a screen or Enter on its button flies the camera in and
+// opens the detail panel (4.5). Back, Esc or a click on the cave flies out and returns focus to the button. Phones, reduced motion and no-WebGL never render it.
 function Batcomputer() {
   useEffect(watchCapability, [])
   const hydrated = useHydrated()
   const capable = useUI(wants3D)
   const selected = useUI((s) => s.selectedProject)
   const set = useUI((s) => s.set)
-  const back = useRef<HTMLButtonElement>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
   const buttons = useRef(new Map<string, HTMLButtonElement>())
   const last = useRef<string | null>(null)
 
-  // Focus follows the camera. Flying in: Back (4.5 puts the panel first). Flying out by any route (Back, Esc, a click
-  // on the cave): the screen's mirror button, unless focus has already moved to another control. When Back unmounts
+  // Focus follows the camera. Flying in: the panel's title, so it is read first. Flying out by any route (Back, Esc, a click
+  // on the cave): the screen's mirror button, unless focus has already moved to another control. When the panel unmounts
   // focus drops to <body>; a click on the canvas focuses <main> (tabindex -1, the skip-link target).
   useEffect(() => {
-    if (selected) back.current?.focus()
+    if (selected) heading.current?.focus()
     else if (last.current && document.activeElement?.matches('body, [tabindex="-1"]')) buttons.current.get(last.current)?.focus()
     last.current = selected
     if (!selected) return
@@ -38,6 +39,7 @@ function Batcomputer() {
   }, [selected, set])
 
   if (!hydrated || !capable) return null
+  const open = projects.find((p) => p.id === selected)
   return (
     <div className="relative mt-10 h-[min(80svh,52rem)] min-h-[28rem] overflow-hidden rounded-card border border-line bg-night">
       <LazyCanvas scene={caveScene} className="absolute inset-0" />
@@ -58,16 +60,7 @@ function Batcomputer() {
           </li>
         ))}
       </ul>
-      {selected && (
-        <button
-          ref={back}
-          type="button"
-          onClick={() => set({ selectedProject: null })}
-          className="absolute top-4 left-4 rounded-full border border-line bg-surface/90 px-4 py-2 font-mono text-sm"
-        >
-          ← {t.back}
-        </button>
-      )}
+      {open && <ProjectPanel project={open} onClose={() => set({ selectedProject: null })} headingRef={heading} />}
     </div>
   )
 }

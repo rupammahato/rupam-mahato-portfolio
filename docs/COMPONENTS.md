@@ -39,9 +39,9 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `WayneFile` | DOM | none | `profile`, `education`, `coursework`, `about`, `counters`, `profiles` | 2.3, 8.1 | done (DOM) |
 | `CaseFileCard` | DOM | `caseFile`, `variant?` | `experience[]` | 2.4 | done |
 | `CaseFiles` (evidence board) | DOM | none | `experience` | 2.5, 5.5 | done (DOM) |
-| `ProjectCard` | DOM | `project` | `projects[]` | 2.6 | done |
+| `ProjectCard` (+ exported `ProjectDetails`: `project`, `id`, `headingRef?`) | DOM | `project` | `projects[]` | 2.6, 4.5 | done |
 | `Projects` | DOM | none | `projects`, `ui.projects.open/back`, `useUI` | 2.6, 4.4, 4.6 | done (DOM + 3D stage with mirror buttons; 4.6 finishes) |
-| `ProjectPanel` | DOM | `project`, `onClose` | `projects[]` | 4.5 | todo |
+| `ProjectPanel` | DOM | `project`, `onClose`, `headingRef` | `projects[]`, `ui.projects.back` | 4.5 | done |
 | `Skills` | DOM | none | `skills` | 2.7, 6.2, 6.4 | done (DOM) |
 | `TrophyCard` | DOM | `trophy` | `trophies[]` | 2.8 | done |
 | `TrophyRoom` | DOM | none | `trophies` | 2.8, 7.3 | done (DOM) |

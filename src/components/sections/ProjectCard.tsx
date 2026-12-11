@@ -1,3 +1,4 @@
+import type { Ref } from 'react'
 import type { Project } from '../../data/portfolio.ts'
 import { ui } from '../../data/portfolio.ts'
 import ExternalLink from '../ui/ExternalLink.tsx'
@@ -31,35 +32,43 @@ export default function ProjectCard({ project: p }: { project: Project }) {
           <ScreenPlaceholder id={p.id} title={p.title} />
         )}
       </div>
-      <div>
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
-          {p.context} · <time>{p.period}</time>
-        </p>
-        <h3 id={`project-${p.id}`} className="mt-2 text-2xl font-bold">
-          {p.title}
-        </h3>
-        <p className="mt-2 text-lg text-text/90">{p.tagline}</p>
-        <ul className="mt-4 space-y-2 text-sm text-text/90">
-          {p.bullets.map((b) => (
-            <li key={b} className="flex gap-3">
-              <span aria-hidden="true" className="mt-[0.55em] size-1.5 shrink-0 bg-fog" />
-              {b}
-            </li>
-          ))}
-        </ul>
-        <dl aria-label={t.stats} className="mt-5 grid grid-cols-3 gap-4 border-y border-line py-4">
-          {p.stats.map((s) => (
-            <StatBlock key={s.label} {...s} />
-          ))}
-        </dl>
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-          <TechList slugs={p.stack} label={t.stack} size={22} />
-          <p className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
-            {p.live && <ExternalLink href={p.live} className="inline-flex min-h-11 items-center">{t.live}</ExternalLink>}
-            {p.github && <ExternalLink href={p.github} className="inline-flex min-h-11 items-center">{t.github}</ExternalLink>}
-          </p>
-        </div>
-      </div>
+      <ProjectDetails project={p} id={`project-${p.id}`} />
     </article>
+  )
+}
+
+// The text half of a project (2.6, 4.5): context, title, tagline, bullets, stats, stack and links. Shared by the card
+// and the Batcomputer's detail panel; `id` labels its container, and `headingRef` makes the title a focus target.
+export function ProjectDetails({ project: p, id, headingRef }: { project: Project; id: string; headingRef?: Ref<HTMLHeadingElement> }) {
+  return (
+    <div>
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
+        {p.context} · <time>{p.period}</time>
+      </p>
+      <h3 id={id} ref={headingRef} tabIndex={headingRef ? -1 : undefined} className="mt-2 text-2xl font-bold outline-none">
+        {p.title}
+      </h3>
+      <p className="mt-2 text-lg text-text/90">{p.tagline}</p>
+      <ul className="mt-4 space-y-2 text-sm text-text/90">
+        {p.bullets.map((b) => (
+          <li key={b} className="flex gap-3">
+            <span aria-hidden="true" className="mt-[0.55em] size-1.5 shrink-0 bg-fog" />
+            {b}
+          </li>
+        ))}
+      </ul>
+      <dl aria-label={t.stats} className="mt-5 grid grid-cols-3 gap-4 border-y border-line py-4">
+        {p.stats.map((s) => (
+          <StatBlock key={s.label} {...s} />
+        ))}
+      </dl>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+        <TechList slugs={p.stack} label={t.stack} size={22} />
+        <p className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
+          {p.live && <ExternalLink href={p.live} className="inline-flex min-h-11 items-center">{t.live}</ExternalLink>}
+          {p.github && <ExternalLink href={p.github} className="inline-flex min-h-11 items-center">{t.github}</ExternalLink>}
+        </p>
+      </div>
+    </div>
   )
 }

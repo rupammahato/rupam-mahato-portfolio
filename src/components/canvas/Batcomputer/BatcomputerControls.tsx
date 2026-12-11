@@ -1,4 +1,4 @@
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { Vector3 } from 'three'
 import { projects } from '../../../data/portfolio.ts'
@@ -12,11 +12,12 @@ const DAMP = 3 // per second: the fly-in covers ~95 % of the way in one second a
 // screens (click), the DOM mirror buttons (Enter) and Esc/Back (Projects.tsx) all drive it the same way.
 export default function BatcomputerControls() {
   const selected = useUI((s) => s.selectedProject)
+  const aspect = useThree((s) => s.size.width / s.size.height)
   const goal = useMemo(() => {
     const i = projects.findIndex((p) => p.id === selected)
-    const pose = i < 0 ? OVERVIEW : closeUp(i, projects.length)
+    const pose = i < 0 ? OVERVIEW : closeUp(i, projects.length, aspect)
     return { position: new Vector3(...pose.position), look: new Vector3(...pose.look) }
-  }, [selected])
+  }, [selected, aspect])
   const look = useRef(new Vector3(...OVERVIEW.look))
 
   useFrame(({ camera }, dt) => {

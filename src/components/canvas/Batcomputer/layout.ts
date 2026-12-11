@@ -20,10 +20,19 @@ export const at = (a: number, y: number, r = ARC.radius) => ({
 export const span = (w: number) => (w + GAP) / ARC.radius // arc angle one screen takes up
 export const mainAngle = (i: number, n: number) => (i - (n - 1) / 2) * span(MAIN.w)
 
-// Camera poses: the whole bank, and square in front of project screen i, close enough that body text reads (4.3).
+// Camera poses: the whole bank, and square in front of project screen i. The close-up depends on the view's aspect:
+// it stands back until the screen (plus a margin) fits the share of the width left of the detail panel (4.5), then
+// slides sideways along the screen so it is centred in that share instead of sitting behind the panel.
+export const FOV = 55 // vertical, degrees
 export const OVERVIEW = { position: [0, 2.6, 6] as Vec3, look: [0, 3.6, -4] as Vec3 }
-const READ_DISTANCE = 2.6
-export function closeUp(i: number, n: number) {
+const FREE = 0.55 // share of the stage width left of the panel (ProjectPanel is at most 45 % wide)
+const FIT = { w: MAIN.w + 0.6, h: MAIN.h + 0.6 } // screen, bezel and breathing room, metres
+export function closeUp(i: number, n: number, aspect: number) {
   const a = mainAngle(i, n)
-  return { position: at(a, MAIN.y, ARC.radius - READ_DISTANCE).position, look: at(a, MAIN.y).position }
+  const t = Math.tan((FOV / 2) * (Math.PI / 180))
+  const distance = Math.max(FIT.w / (FREE * 2 * t * aspect), FIT.h / (2 * t))
+  const offset = (0.5 - FREE / 2) * 2 * distance * t * aspect // view centre → centre of the free share
+  const side = [Math.cos(a) * offset, 0, Math.sin(a) * offset] // along the screen's own x axis
+  const shift = (v: Vec3) => v.map((c, k) => c + side[k]) as Vec3
+  return { position: shift(at(a, MAIN.y, ARC.radius - distance).position), look: shift(at(a, MAIN.y).position) }
 }

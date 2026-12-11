@@ -717,7 +717,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: Projects section: mouse, Tab plus Enter, then Esc; CHECK.
 
 ### Step 4.5: Project detail panel
-- Status: [ ] todo
+- Status: [x] done
 - Goal: A side panel with the selected project's details and Live/GitHub links.
 - Builds: `src/components/sections/ProjectPanel.tsx` (reuses `ProjectCard` content blocks, focus moves into the panel on open)
 - Assets needed: none
