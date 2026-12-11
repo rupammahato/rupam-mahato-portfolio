@@ -2,6 +2,16 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.19: Project screen placeholder texture (procedural)
+- `src/lib/textures/screenPlaceholder.ts`: `screenPlaceholderTexture({ id, title })` draws a 1024×640 (16:10) canvas texture, cached per project. It has a `surface` background with scanlines, a red dot and "NO SIGNAL" top left, the project title in Montserrat 800 (wrapped and centred), a tilted signal-yellow "CLASSIFIED" stamp, and the project id bottom left. It redraws once the webfonts are ready, so the first frame may use a fallback font. The layout numbers live in the exported `screenLayout`.
+- `src/components/ui/ScreenPlaceholder.tsx`: the DOM twin for Phase 2, built from the same `screenLayout` numbers in container-query units so it scales like the texture. Screen readers hear "<title>: Not yet available".
+- `src/lib/token.ts`: `token()` (reads a palette CSS variable) moved here from the styleguide so the texture can share it. It is browser-only, so it stays out of `color.ts`, which the Node audit script also type-checks.
+- `src/data/portfolio.ts`: **DRAFT** label `ui.placeholder.noSignal: "No signal"`. The stamp reuses `ui.placeholder.redacted` ("Classified").
+- `/styleguide.html`: new "Screen placeholders" panel shows texture and DOM side by side for all 3 projects. Each has its own title and id, and the pairs match (checked by screenshot at 1200 px).
+- Your dev server on 5173 was down, so I used my own on 5199 and stopped it afterwards.
+- Lint, typecheck and build pass. Site JS 221.16 kB (+0.02 kB for the new label).
+- Need from you: approve the DRAFT "No signal" label (or reword it).
+
 ## 2026-12-11 · Step 1.18: Cloud sprite texture (procedural)
 - `src/lib/textures/cloud.ts`: `cloudTextureUrl()` draws a 256² white puff once and returns it as a cached `data:` PNG URL. The alpha is four octaves of seeded value noise (the same puff on every load), each octave rotated so lattice lines never line up, multiplied by a smooth radial falloff that reaches zero before the edge. It returns a URL because drei's `<Clouds texture>` prop only takes a URL string (it loads it with `useTexture`). Usage in 3.x: `<Clouds texture={cloudTextureUrl()}>`.
 - `/styleguide.html`: new "Cloud puff (procedural)" panel shows the puff alone and 20 overlapping sprites at random sizes and opacities.

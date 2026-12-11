@@ -64,6 +64,7 @@ export const ui = {
   placeholder: {
     redacted: "Classified",
     screenReader: "Not yet available",
+    noSignal: "No signal", // project screen placeholder status line (1.19)
   },
 };
 

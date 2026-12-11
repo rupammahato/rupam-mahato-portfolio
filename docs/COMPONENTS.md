@@ -13,7 +13,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `SectionShell` | DOM | `id`, `kicker`, `title`, `children?` | `ui.sections` (via App) | 0.5 | done |
 | `SiteNav` (sticky header + phone/tablet menu) | UI | none | `ui.sections` | 2.10a | todo |
 | `TechIcon` | UI | `slug`, `name?` (defaults to the logo title), `size?` (24) | icon registry (`src/lib/icons.ts`, `glyphs.ts`) | 1.1 | done |
-| `ScreenPlaceholder` | UI | `title` | `projects[].title` | 1.19 | todo |
+| `ScreenPlaceholder` | UI | `id`, `title` | `projects[].id`, `projects[].title`, `ui.placeholder` | 1.19 | done |
 | `TechList` | UI | `slugs: string[]` | `skills` (slug → name) | 2.1 | todo |
 | `StatBlock` | UI | `value`, `label` | `*.stats`, `headlineStat` | 2.1 | todo |
 | `Placeholder` | UI | `value`, `kind?` | any TODO value | 2.1 | todo |

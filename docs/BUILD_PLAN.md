@@ -305,7 +305,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: `/styleguide.html` cloud preview; DevTools Network panel filtered for "cloud" is empty; CHECK.
 
 ### Step 1.19: Project screen placeholder texture (procedural)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: A "NO SIGNAL / CLASSIFIED" screen used until real project screenshots arrive.
 - Builds: `src/lib/textures/screenPlaceholder.ts` (canvas texture showing the project title from data, 1600×1000 aspect), plus a DOM equivalent `src/components/ui/ScreenPlaceholder.tsx` for Phase 2.
 - Assets needed: none (original)

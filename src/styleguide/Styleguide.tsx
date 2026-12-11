@@ -1,10 +1,14 @@
 // Dev-only token and asset gallery (see main.tsx). Later steps add panels here.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import ScreenPlaceholder from '../components/ui/ScreenPlaceholder.tsx'
 import TechIcon from '../components/ui/TechIcon.tsx'
+import { projects } from '../data/portfolio.ts'
 import { contrast } from '../lib/color.ts'
+import { token } from '../lib/token.ts'
 import { emblem } from '../lib/emblem.ts'
 import { cloudTextureUrl } from '../lib/textures/cloud.ts'
 import { goboTexture } from '../lib/textures/gobo.ts'
+import { screenPlaceholderTexture } from '../lib/textures/screenPlaceholder.ts'
 import { glyphs } from '../lib/glyphs.ts'
 import { resolveIcon, usedIcons } from '../lib/icons.ts'
 
@@ -24,9 +28,6 @@ const foregrounds = [
   { name: 'control', cls: 'text-control', min: 3 },
   { name: 'line', cls: 'text-line', min: 0 },
 ]
-
-const token = (name: string) =>
-  getComputedStyle(document.documentElement).getPropertyValue(`--color-${name}`).trim()
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -284,6 +285,29 @@ function CloudPuff() {
   )
 }
 
+// Each project's placeholder screen: the canvas texture (left) next to its DOM twin (right), to check they match.
+function ScreenPlaceholders() {
+  const [ready, setReady] = useState(false)
+  useEffect(() => {
+    document.fonts.ready.then(() => setReady(true))
+  }, [])
+  return (
+    <Panel title="Screen placeholders">
+      {projects.map((p) => (
+        <div key={p.id} className="grid gap-4 sm:grid-cols-2">
+          <img
+            src={ready ? (screenPlaceholderTexture(p).image as HTMLCanvasElement).toDataURL() : undefined}
+            alt={`${p.title} placeholder texture`}
+            className="w-full rounded-card"
+            style={{ aspectRatio: 16 / 10 }}
+          />
+          <ScreenPlaceholder id={p.id} title={p.title} />
+        </div>
+      ))}
+    </Panel>
+  )
+}
+
 // Each glyph at 20/32/48 px between brand logos, to check it reads and matches their weight.
 function Glyphs() {
   const neighbours = ['python', 'postgresql', 'docker']
@@ -340,6 +364,7 @@ export default function Styleguide() {
       <Cursor />
       <Gobo />
       <CloudPuff />
+      <ScreenPlaceholders />
       <Glyphs />
       <Icons />
     </main>
