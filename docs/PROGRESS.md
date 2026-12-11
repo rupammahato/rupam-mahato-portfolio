@@ -2,6 +2,25 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 8.1: Wayne File motion polish
+- **Stamp:** a red, angled "CLASSIFIED" rubber stamp (string in `ui.about.stamp`) overlaps the dossier's top edge. It is `aria-hidden`, since the file label already says "Classified", and can't be selected.
+  - **Motion:** it thumps down (scale 1.8 → settle, 450 ms) the first time the dossier scrolls into view, triggered by an IntersectionObserver.
+  - **At rest:** the prerender, reduced motion and a dossier already on screen at load show it without animating.
+- **Typed toggle:** switching Bruce Wayne ⇄ Batman types the new identity in. Each line is uncovered left to right with `clip-path` in 28 character-sized steps, all lines at once, so the whole swap takes 420 ms (under the 600 ms target).
+  - **Screen readers and selection:** only clip-path animates, so the text stays real text nodes, selectable and read normally.
+  - **Live region:** the `aria-live` region stays mounted; only an inner keyed wrapper remounts, so the animation restarts. A freshly inserted live region isn't reliably announced.
+  - **When it plays:** not on first render, and never under reduced motion (`prefers-reduced-motion: no-preference` only). Clicking the current identity's label does nothing.
+- **Counters:** these already counted up on scroll from 2.3 (`StatCounter`), so nothing new was needed.
+- **No GSAP:** the plan said GSAP. CSS keyframes do this with no JS chunk, and GSAP's SplitText would have wrapped every character in its own element, hidden behind an aria-label that screen readers don't reliably read on paragraphs and list items.
+- **Bugs caught in testing:**
+  - The typing keyframe ran from `inset()` to the default `none`, which can't interpolate, so it flipped at the halfway point instead of typing. It now has an explicit `to { inset(0 0 0 0) }`. Pausing the animations at 210 ms confirmed `inset(0 50% 0 0)` and half-typed lines.
+  - The stamp's `opacity-0` waiting state was overridden by `opacity-90`.
+- Checks (prod preview, CDP, 1440×900):
+  - **Desktop stamp:** opacity 0 before scrolling, animating at 0.64 just after, at rest at 0.9.
+  - **Desktop toggle:** 10 line animations ending at 420 ms. 587 characters selectable, `user-select: auto`. The live region was the same DOM node before and after a toggle. The no-op click started nothing.
+  - **Reduced motion:** stamp at 0.9 throughout with no animation, and the toggle swaps instantly with 0 animations.
+  - No errors.
+
 ## 2026-12-12 · Step 7.3: Light-up and story panel
 - **State:** `useUI.activeTrophy` (index into `trophies`, default 0) is the lit case and the story shown, so there is always one lit case and never an empty panel.
   - **Mouse:** pointing at a case or clicking it sets the state (with a pointer cursor). Moving off leaves it lit, so the story stays readable.

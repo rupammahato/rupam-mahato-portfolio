@@ -36,7 +36,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | Name | Type | Props | Data it reads | Built in step | Status |
 |---|---|---|---|---|---|
 | `Hero` | DOM | none | `profile`, `useUI.reducedMotion` | 2.2, 3.12 | done |
-| `WayneFile` | DOM | none | `profile`, `education`, `coursework`, `about`, `counters`, `profiles` | 2.3, 8.1 | done (DOM) |
+| `WayneFile` | DOM | none | `profile`, `education`, `coursework`, `about`, `counters`, `profiles` | 2.3, 8.1 | done (8.1: stamp, typed toggle; CSS, no GSAP) |
 | `CaseFileCard` | DOM | `caseFile`, `variant?` | `experience[]` | 2.4 | done |
 | `CaseFiles` (evidence board) | DOM | none | `experience` | 2.5, 5.5 | done (road on capable devices, evidence board otherwise) |
 | `ProjectCard` (+ exported `ProjectDetails`: `project`, `id`, `headingRef?`) | DOM | `project` | `projects[]` | 2.6, 4.5 | done |

@@ -68,6 +68,7 @@ export const ui = {
   },
   about: {
     fileLabel: "Classified · Personnel file", // dossier header (2.3)
+    stamp: "Classified", // rubber stamp on the dossier (8.1), decorative: the file label already says it
     toggle: "Batman mode", // accessible name of the Wayne ⇄ Batman switch (2.3)
     location: "Base",
     education: "Education",

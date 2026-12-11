@@ -859,7 +859,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 ## Phase 8: About (Wayne File) and Rogues Gallery with live stats
 
 ### Step 8.1: Wayne File motion polish
-- Status: [ ] todo
+- Status: [x] done
 - Goal: The dossier gets its character: a "CLASSIFIED" stamp, typewriter text on mode toggle, counters triggered by scroll.
 - Builds: `src/components/sections/WayneFile.tsx` (GSAP), `StatCounter.tsx`
 - Assets needed: none

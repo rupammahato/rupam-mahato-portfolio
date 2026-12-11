@@ -156,3 +156,30 @@
     transform: translateX(1.5rem);
   }
 }
+
+/* Wayne File (8.1). The stamp thumps down once when the dossier scrolls into view. On a Wayne ⇄ Batman toggle the
+   new text is typed out: each line is uncovered left to right in character-sized steps (all lines at once, so the
+   whole swap takes 420 ms). Only clip-path moves, so the text stays real, selectable and read normally. */
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: rotate(-8deg) scale(1.8);
+  }
+  70% {
+    opacity: 0.9;
+    transform: rotate(-8deg) scale(0.96);
+  }
+}
+@keyframes type-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0); /* explicit: inset() can't interpolate to the default `none`, it would just flip */
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .type-in :is(p, li, dt, dd:not(:has(li))) {
+    animation: type-in 420ms steps(28, end) both;
+  }
+}

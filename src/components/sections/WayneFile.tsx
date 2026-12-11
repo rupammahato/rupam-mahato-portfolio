@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { about, counters, coursework, education, profile, profiles, ui } from '../../data/portfolio.ts'
 import { useHydrated } from '../../lib/useHydrated.ts'
 import { isTodo } from '../../lib/todo.ts'
@@ -74,31 +74,70 @@ function Batman() {
   )
 }
 
-// About (2.3): a dossier card with a Bruce Wayne ⇄ Batman toggle, then the counters. Without JavaScript both
-// identities are shown one after the other and the toggle is hidden.
+// The CLASSIFIED stamp (8.1) thumps down the first time the dossier scrolls into view. The prerender, reduced
+// motion and a dossier already on screen at load show it at rest.
+function Stamp() {
+  const ref = useRef<HTMLParagraphElement>(null)
+  const [waiting, setWaiting] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches || el.getBoundingClientRect().top < innerHeight) return
+    setWaiting(true)
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      io.disconnect()
+      setWaiting(false)
+    })
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      setWaiting(false)
+    }
+  }, [])
+  return (
+    <p
+      ref={ref}
+      aria-hidden="true"
+      className={`pointer-events-none absolute -top-4 right-4 rotate-[-8deg] rounded-control border-2 border-evidence px-3 py-1 font-mono text-sm font-bold uppercase tracking-[0.3em] text-evidence select-none sm:right-10 ${waiting ? 'opacity-0' : 'opacity-90 motion-safe:animate-[stamp_450ms_var(--ease-noir)_both]'}`}
+    >
+      {t.stamp}
+    </p>
+  )
+}
+
+// About (2.3, 8.1): a dossier card with a Bruce Wayne ⇄ Batman toggle, then the counters. Without JavaScript both
+// identities are shown one after the other and the toggle is hidden. Toggling types the new identity in (CSS
+// .type-in, not on first render, never under reduced motion).
 export default function WayneFile() {
   const hydrated = useHydrated()
   const [batman, setBatman] = useState(false)
+  const [toggled, setToggled] = useState(false)
+  const toggle = (b: boolean) => {
+    if (b === batman) return
+    setBatman(b)
+    setToggled(true)
+  }
   const s = ui.sections.about
 
   return (
     <SectionShell id="about" kicker={s.kicker} title={s.title}>
       <article
-        className={`mt-10 rounded-card border bg-surface shadow-card transition-colors duration-(--duration-base) ${batman ? 'border-signal/50' : 'border-line'}`}
+        className={`relative mt-10 rounded-card border bg-surface shadow-card transition-colors duration-(--duration-base) ${batman ? 'border-signal/50' : 'border-line'}`}
       >
+        <Stamp />
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line px-5 py-4 sm:px-8">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-evidence">{t.fileLabel}</p>
           {hydrated && (
             // "Bruce Wayne" sits outside the button so its visible text ("Batman") stays inside its name ("Batman mode").
             <div className="flex items-center gap-1 text-sm font-semibold">
-            <span aria-hidden="true" onClick={() => setBatman(false)} className={`cursor-pointer px-2 ${batman ? 'text-muted' : 'text-text'}`}>
+            <span aria-hidden="true" onClick={() => toggle(false)} className={`cursor-pointer px-2 ${batman ? 'text-muted' : 'text-text'}`}>
               {about.wayne.label}
             </span>
             <button
               type="button"
               aria-pressed={batman}
               aria-label={t.toggle}
-              onClick={() => setBatman((b) => !b)}
+              onClick={() => toggle(!batman)}
               className="group inline-flex min-h-11 items-center gap-3 rounded-control px-2"
             >
               <span
@@ -116,9 +155,13 @@ export default function WayneFile() {
         </header>
         <div className="px-5 py-6 sm:px-8 sm:py-8">
           {hydrated ? (
+            // the live region stays mounted (a newly inserted one isn't reliably announced); the keyed inner wrapper
+            // remounts on each toggle so the typing animation restarts
             <div aria-live="polite">
-              <h3 className="sr-only">{batman ? about.batman.label : about.wayne.label}</h3>
-              {batman ? <Batman /> : <Wayne />}
+              <div key={String(batman)} className={toggled ? 'type-in' : undefined}>
+                <h3 className="sr-only">{batman ? about.batman.label : about.wayne.label}</h3>
+                {batman ? <Batman /> : <Wayne />}
+              </div>
             </div>
           ) : (
             <div className="space-y-10">
