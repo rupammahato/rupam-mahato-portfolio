@@ -5,7 +5,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { glassMaterial } from '../../../shaders/glass.ts'
 
 // One display case (7.1): a dark stone plinth, a glass vitrine on it with slim gunmetal corner posts, a velvet riser
-// inside for the trophy (7.2), and a lamp cap whose spotlight shines down into the case. The lamp is dormant here,
+// inside holding the trophy (its children, 7.2), and a lamp cap whose spotlight shines down into the case. The lamp is dormant here,
 // just enough to find the case in the dark; 7.3 fades it up on hover and focus. Origin at the plinth's foot.
 
 const PLINTH = { width: 0.9, height: 1.05, depth: 0.9 }
@@ -29,7 +29,7 @@ const posts = mergeGeometries(
   ),
 )
 
-export default function DisplayCase(props: ThreeElements['group']) {
+export default function DisplayCase({ children, ...props }: ThreeElements['group']) {
   const [target] = useState(() => new Object3D()) // the lamp's aim, on the riser; a target only counts in the scene
   const top = PLINTH.height + GLASS.height
   return (
@@ -42,6 +42,7 @@ export default function DisplayCase(props: ThreeElements['group']) {
         <boxGeometry args={[RISER.width, RISER.height, RISER.width]} />
         <meshStandardMaterial {...VELVET} />
       </mesh>
+      <group position-y={PLINTH.height + RISER.height}>{children}</group>
       <mesh position-y={PLINTH.height + GLASS.height / 2} material={glass}>
         <boxGeometry args={[GLASS.width, GLASS.height, GLASS.depth]} />
       </mesh>

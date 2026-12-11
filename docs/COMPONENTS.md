@@ -100,4 +100,4 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 |---|---|---|---|---|---|
 | `TrophyCanvas` | 3D canvas | `onSelect` (7.3) | `trophies` | 7.1, 7.3 | 7.1 done (gallery, one case per trophy) |
 | `DisplayCase` | 3D canvas | group props (`trophy`, `lit` in 7.2–7.3) | `trophies[]` | 7.1, 7.3 | 7.1 done (fake glass, plinth, dormant lamp) |
-| `Trophy` | 3D canvas | `kind` | `trophies[].kind` | 7.2 | todo |
+| `Trophy` | 3D canvas | `kind` | `trophies[].kind` | 7.2 | done (cup, shield, medal, star) |

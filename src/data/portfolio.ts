@@ -409,11 +409,13 @@ export type Trophy = {
   story: string;
   bullets: string[];
   stats: { value: string; label: string }[];
+  kind: "cup" | "shield" | "medal" | "star"; // the original abstract trophy in its 3D case (7.2)
 };
 
 export const trophies: Trophy[] = [
   {
     id: "megalith",
+    kind: "shield",
     title: "Megalith, IIT Kharagpur",
     role: "Steering Committee Member · Core Team Head",
     period: "Jun 2023 – Apr 2026",
@@ -431,6 +433,7 @@ export const trophies: Trophy[] = [
   },
   {
     id: "dataquest",
+    kind: "star",
     title: "DataQuest — National Data Science Hackathon",
     role: "Founder & Lead",
     period: "Megalith",
@@ -444,6 +447,7 @@ export const trophies: Trophy[] = [
   },
   {
     id: "iitb-action-plan",
+    kind: "medal",
     title: "IIT Bombay Action Plan 2024",
     role: "Finalist",
     period: "2024",
@@ -453,6 +457,7 @@ export const trophies: Trophy[] = [
   },
   {
     id: "hero-colabs",
+    kind: "cup",
     title: "Hero CoLabs Design Challenge 5.0",
     role: "2nd Runner-Up",
     period: "",

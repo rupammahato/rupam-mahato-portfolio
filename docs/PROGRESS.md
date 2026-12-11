@@ -2,6 +2,28 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 7.2: Trophy objects
+- **Data:** each trophy gets a `kind` (`cup | shield | medal | star`). The 3D shape follows it, never the id.
+  - Megalith → shield (a steering role)
+  - DataQuest → star (founded it)
+  - IIT Bombay Action Plan → medal (finalist)
+  - Hero CoLabs → cup (placed)
+- **`Trophy.tsx`:** original abstract pieces from primitives, each on the same small black base on the case's velvet riser, scaled 1.3 to fill the case without reaching the lamp.
+  - **Cup:** a lathed gold cup with two half-torus handles.
+  - **Shield:** a bevelled extruded silver heater shield with a gold boss, on a post.
+  - **Medal:** a silver disc with a rim, a gold star relief and a V of red ribbon, on an easel post.
+  - **Star:** a bevelled extruded gold five-point star on a post.
+  - **Materials:** polished gold and silver (metalness 1, roughness about 0.2), so they pick up each case's lamp and the room environment.
+  - **Geometry:** the built shape is memoised per `kind`.
+- **`DisplayCase`:** renders its children on the riser.
+- **Fixed during tuning:** the first render's trophies were small, and the plain medal face read as a white disc. Adding the 1.3 scale and the gold star relief fixed both.
+- Checks (prod preview, real Intel GPU):
+  - **Look:** four distinct trophies, one per case, with lamp highlights on the gold and silver.
+  - **Draw calls:** 44.
+  - **Speed:** 145 fps (unthrottled).
+  - **Chunk:** 2.6 kB gzip.
+  - No errors.
+
 ## 2026-12-12 · Step 7.1: Display cases
 - **`shaders/glass.ts`:** cheap display-case glass, an unlit transparent `ShaderMaterial` with no transmission pass.
   - **Look:** nearly clear face-on, brightening towards grazing angles (fresnel). A bright rim along each pane's cut edges, from the box's per-face UVs, gives the thick-glass look. Two soft diagonal reflection streaks are fixed in world space, so they differ case to case and slide as the view changes.

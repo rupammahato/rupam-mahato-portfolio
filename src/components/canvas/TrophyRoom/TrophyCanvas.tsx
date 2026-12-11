@@ -6,6 +6,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { trophies } from '../../../data/portfolio.ts'
 import { useUI } from '../../../store/useUI.ts'
 import DisplayCase from './DisplayCase.tsx'
+import Trophy from './Trophy.tsx'
 
 const debug = new URLSearchParams(location.search).has('debug')
 const BG = '#0a0d12'
@@ -50,7 +51,9 @@ export default function TrophyCanvas() {
         <meshStandardMaterial color="#181c23" roughness={0.9} />
       </mesh>
       {trophies.map((t, i) => (
-        <DisplayCase key={t.id} position-x={(i - (trophies.length - 1) / 2) * SPACING} />
+        <DisplayCase key={t.id} position-x={(i - (trophies.length - 1) / 2) * SPACING}>
+          <Trophy kind={t.kind} />
+        </DisplayCase>
       ))}
       {debug && <Stats />}
     </Canvas>

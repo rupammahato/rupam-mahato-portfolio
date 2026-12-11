@@ -59,7 +59,7 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 | Road + lane-line shader | Experience road | procedural (curve + GLSL) | own | `src/shaders/road.ts` | ≤ 2 KB | done (5.1) |
 | Utility belt + pouches | Skills | procedural primitives, emblem extruded from `lib/emblem.ts` | own | `src/components/canvas/UtilityBelt/*` | ≤ 3 KB of code · chunk 12.1 kB gzip incl. SVGLoader | done (6.1) |
 | Strap webbing texture | belt strap (colour + bump) | procedural canvas | own | `src/lib/textures/strap.ts` | 0 KB shipped · 256×128 GPU | done (6.1) |
-| Display cases + trophies | Trophy Room | procedural primitives, fake glass (`shaders/glass.ts`) | own | `src/components/canvas/TrophyRoom/*` | ≤ 3 KB · chunk 1.8 kB gzip | cases done (7.1); trophies todo (7.2) |
+| Display cases + trophies | Trophy Room | procedural primitives, fake glass (`shaders/glass.ts`) | own | `src/components/canvas/TrophyRoom/*` | ≤ 3 KB · chunk 2.6 kB gzip | done (7.1 cases, 7.2 trophies) |
 | Wanted-poster placeholder | Rogues Gallery | original CSS/SVG design | own | `src/components/ui/WantedPoster.tsx` | ≤ 2 KB | todo (2.9) |
 
 ## Audio (procedural, D6)

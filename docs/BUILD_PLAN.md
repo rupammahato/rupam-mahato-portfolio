@@ -837,7 +837,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: Trophy section on desktop; `?debug` stats; CHECK.
 
 ### Step 7.2: Trophy objects
-- Status: [ ] todo
+- Status: [x] done
 - Goal: An original abstract trophy inside each case (cup, shield, medal, star), built from primitives.
 - Builds: `src/components/canvas/TrophyRoom/Trophy.tsx` (shape chosen from a `kind` field added to `trophies` in data, so there is no id-based hardcoding)
 - Assets needed: none (procedural)
