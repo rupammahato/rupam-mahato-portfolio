@@ -748,7 +748,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: Experience section on desktop; `?debug` stats; CHECK.
 
 ### Step 5.2: Scroll-driven Batmobile
-- Status: [ ] todo
+- Status: [x] done
 - Goal: The Batmobile placeholder drives along the road as you scroll (D5).
 - Builds: pinned section with GSAP ScrollTrigger, progress mapped to a curve position and heading in `RoadCanvas.tsx`; chase camera
 - Assets needed: car placeholder (1.21); realistic car (1.25)

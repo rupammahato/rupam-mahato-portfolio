@@ -21,7 +21,7 @@ export default function CaseFiles() {
   const board = useRef<HTMLOListElement>(null)
   const [string, setString] = useState('')
   useEffect(watchCapability, [])
-  // ponytail: 5.1 shows the road as a stage above the board on capable devices; 5.2 pins it, 5.5 makes the switch.
+  // ponytail: the road shows above the board on capable devices until 5.5 makes it a switch.
   const hydrated = useHydrated()
   const capable = useUI(wants3D)
 
@@ -55,10 +55,13 @@ export default function CaseFiles() {
   return (
     <SectionShell id="experience" kicker={s.kicker} title={s.title}>
       {hydrated && capable && (
-        <LazyCanvas
-          scene={roadScene}
-          className="relative mt-10 h-[min(70svh,40rem)] overflow-hidden rounded-card border border-line bg-night"
-        />
+        // The road track (5.2): tall enough for ¾ of a screen of scrolling per case file; the stage stays pinned
+        // below the header while you scroll through it, and Drive turns its position into the car's progress.
+        <div data-road-track className="relative mt-10" style={{ height: `${(experience.length + 1) * 75 + 100}svh` }}>
+          <div className="sticky top-[calc(5rem+env(safe-area-inset-top))] h-[calc(100svh-6rem)] overflow-hidden rounded-card border border-line bg-night">
+            <LazyCanvas scene={roadScene} className="absolute inset-0" />
+          </div>
+        </div>
       )}
       <ol ref={board} className="relative mt-10 grid gap-10 pl-8 md:grid-cols-2 md:gap-x-20 md:gap-y-12 md:pl-0">
         <svg aria-hidden="true" className="pointer-events-none absolute inset-0 size-full overflow-visible">

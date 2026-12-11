@@ -1,11 +1,12 @@
-import { Color, ShaderMaterial, UniformsLib, UniformsUtils } from 'three'
+import { Color, ShaderMaterial, UniformsLib, UniformsUtils, Vector3 } from 'three'
 import { LAMP, ROAD } from '../components/canvas/Batmobile/track.ts'
 
 // Road surface (5.1). Unlit: all the light is painted here, so the street needs no real lights. The ribbon's uv is
 // (metres across from the centre line, metres along the road), and from that the shader draws wet asphalt, worn
 // double-yellow centre lines and white edge lines, concrete sidewalk slabs, and the sodium pool under every lamp,
 // placed by the same rule as the lamp posts (track.ts): bay k's lamp at (k + ½)·spacing, right for even k. Puddle
-// patches add a bright smear of each lamp stretched along the road, the way wet tarmac reflects it.
+// patches add a bright smear of each lamp stretched along the road, the way wet tarmac reflects it. The car's
+// headlights (5.2) are painted the same way, from its nose position in roadCar.
 
 const vertex = /* glsl */ `
   varying vec2 vRoad;
@@ -25,6 +26,7 @@ const fragment = /* glsl */ `
   uniform float uSpacing;
   uniform float uReach;
   uniform vec3 uSodium;
+  uniform vec3 uCar; // nose: metres along, metres right of centre, 1 if there is a car
   varying vec2 vRoad;
   varying vec2 vGround;
   #include <fog_pars_fragment>
@@ -69,6 +71,13 @@ const fragment = /* glsl */ `
     }
     vec3 color = albedo * (vec3(0.3, 0.36, 0.48) + uSodium * 8.0 * pool) + uSodium * 0.22 * streak * wet;
 
+    // Headlights: a cone widening ahead of the car's nose, fading over ~25 m.
+    float ds = s - uCar.x;
+    float spread = 0.8 + 0.2 * max(ds, 0.0);
+    float beam = uCar.z * step(0.0, ds) * smoothstep(0.0, 3.0, ds) * exp(-ds / 22.0)
+      * exp(-(x - uCar.y) * (x - uCar.y) / (2.0 * spread * spread));
+    color += beam * (albedo * vec3(7.0, 7.4, 8.0) + vec3(0.06, 0.065, 0.07) * wet);
+
     gl_FragColor = vec4(color, 1.0);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -76,8 +85,10 @@ const fragment = /* glsl */ `
   }
 `
 
+export const roadCar = { value: new Vector3(0, 0, 0) } // shared: Drive sets it every frame
+
 export function roadMaterial() {
-  return new ShaderMaterial({
+  const m = new ShaderMaterial({
     vertexShader: vertex,
     fragmentShader: fragment,
     fog: true,
@@ -91,4 +102,6 @@ export function roadMaterial() {
       },
     ]),
   })
+  m.uniforms.uCar = roadCar // shared object (UniformsUtils.merge would clone it)
+  return m
 }

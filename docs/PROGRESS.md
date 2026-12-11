@@ -2,6 +2,21 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 5.2: Scroll-driven Batmobile
+- **Pinning:** the road stage now sits in a tall track (`[data-road-track]`, ¾ of a screen per case file plus one screen), pinned under the header with CSS `position: sticky`. The pin lets go by itself where the track ends.
+- **`Drive.tsx`:** progress is the stage's offset inside its track over the distance it can travel, read from the DOM each frame.
+  - **Car:** eases towards that point (rate 4/s) on the right-hand lane, metres 12 to 70 short of the end. It glides on wheel notches and reverses when you scroll back, and the wheels roll by the distance covered.
+  - **Chase camera:** a point on the road 10 m behind and 3.4 m up, looking 14 m ahead, so it follows the bends. Damped.
+- **Not ScrollTrigger:** D5 named GSAP ScrollTrigger, but its point was page-scroll progress, not drei's `ScrollControls`. Sticky plus a rect read does that natively, with no library code in the chunk and nothing that can scroll-jack.
+- **Headlights:** painted by the road shader from a shared `roadCar` uniform: a cone widening ahead of the nose, fading over about 25 m.
+- **Car lighting:** two real point lights ride the two lamps either side of the car, so the car body catches the sodium light. The road's pools stay painted.
+- Checks (prod preview, real GPU, 1913×908):
+  - **Pin:** the stage held at 80 px at 0 / 25 / 50 / 75 / 100 % and back at 40 %. 400 px past the end it had moved up 400 px, so the pin released.
+  - **Drive:** each stop shows a different stretch, and scrolling back reversed the car.
+  - **Wheel:** a 300 px wheel scrolled exactly 300 px.
+  - **Draw calls:** 15. That's the street's 6 plus the placeholder car's 9 parts; 5.1's ≤ 10 was for the street. The real car (1.25) should merge into a few.
+  - No errors. Road chunk 4.7 kB gzip.
+
 ## 2026-12-12 · Step 5.1: Road and night street
 - **`track.ts`:** the road is one centripetal Catmull-Rom curve, about 650 m of S-bends. Everything along it is placed by arc length, so it all lines up and 5.2's car can follow the same path:
   - the road ribbon;
