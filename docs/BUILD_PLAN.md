@@ -163,7 +163,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: as the glyph spec above.
 
 ### Step 1.4: Glyph: Recharts
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Original glyph for Recharts (bar and line chart motif; not the Recharts logo).
 - Builds: `recharts` entry in `src/lib/glyphs.ts`
 - Assets needed: none (original)

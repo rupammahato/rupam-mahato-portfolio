@@ -2,6 +2,13 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.4: Glyph: Recharts
+- `src/lib/glyphs.ts`: `recharts`, four bars with a line series and dot markers floating above them, in `sodium` (#FFB347). Not the Recharts logo. One path of separate shapes (bars, line segments, dots), 0.4 KB. The line is kept at least 2 units clear of the bars so they don't merge at small sizes.
+- Checked by screenshot at 1× and 2× on the styleguide's "Glyphs" panel: bars and line stay separate at 20 px.
+- Audit: 41 Simple Icons, 3 Devicon, 2 glyphs, 12 monograms left.
+- Lint, typecheck and build pass.
+- Need from you: nothing (shape or colour can change any time).
+
 ## 2026-12-11 · Step 1.3: Glyph: SQL
 - `src/lib/glyphs.ts`: `sql`, an original database cylinder (top cap + two bands) with a query chevron `>` to its right, in `fog` (#7FA7C9). One path (4 separate shapes, no overlaps), about 200 bytes.
 - Styleguide: new "Glyphs (original)" panel showing each glyph at 20/32/48 px between Python, PostgreSQL and Docker logos, to compare weight.
