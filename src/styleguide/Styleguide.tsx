@@ -2,6 +2,7 @@
 import type { ReactNode } from 'react'
 import TechIcon from '../components/ui/TechIcon.tsx'
 import { contrast } from '../lib/color.ts'
+import { glyphs } from '../lib/glyphs.ts'
 import { resolveIcon, usedIcons } from '../lib/icons.ts'
 
 // Class names are written out in full so Tailwind generates them.
@@ -140,6 +141,28 @@ function SpaceAndShape() {
   )
 }
 
+// Each glyph at 20/32/48 px between brand logos, to check it reads and matches their weight.
+function Glyphs() {
+  const neighbours = ['python', 'postgresql', 'docker']
+  return (
+    <Panel title="Glyphs (original)">
+      {Object.keys(glyphs).map((slug) => (
+        <div key={slug} className="space-y-3">
+          <p className="font-mono text-xs text-muted">{slug}</p>
+          {[20, 32, 48].map((size) => (
+            <div key={size} className="flex flex-wrap items-center gap-4">
+              <span className="w-10 font-mono text-xs text-muted">{size}px</span>
+              {[neighbours[0], slug, neighbours[1], slug, neighbours[2]].map((s, i) => (
+                <TechIcon key={i} slug={s} size={size} />
+              ))}
+            </div>
+          ))}
+        </div>
+      ))}
+    </Panel>
+  )
+}
+
 function Icons() {
   const rows = [...usedIcons()]
     .map(([slug, { name }]) => ({ slug, name, source: resolveIcon(slug).source }))
@@ -169,6 +192,7 @@ export default function Styleguide() {
       <Palette />
       <Typography />
       <SpaceAndShape />
+      <Glyphs />
       <Icons />
     </main>
   )

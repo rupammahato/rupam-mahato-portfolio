@@ -154,7 +154,7 @@ Every asset gets its own step. Procedural 3D scene assets (city, windows, fog, c
 The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled path in the Simple Icons style, optical weight matched to neighbouring brand icons, one assigned noir-palette color, stored as `{ title, path, hex }` in `src/lib/glyphs.ts` so `TechIcon` treats them like Simple Icons. Each glyph is done when it reads clearly at 20 px and 48 px next to brand icons on `/styleguide.html`, and the audit shows it as `glyph`. To verify each one: `/styleguide.html`, "Glyphs" row at 20/32/48 px; CHECK.
 
 ### Step 1.3: Glyph: SQL
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Original glyph for SQL (database cylinder with a query bracket).
 - Builds: `sql` entry in `src/lib/glyphs.ts`
 - Assets needed: none (original)

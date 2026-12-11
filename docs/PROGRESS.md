@@ -2,6 +2,14 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.3: Glyph: SQL
+- `src/lib/glyphs.ts`: `sql`, an original database cylinder (top cap + two bands) with a query chevron `>` to its right, in `fog` (#7FA7C9). One path (4 separate shapes, no overlaps), about 200 bytes.
+- Styleguide: new "Glyphs (original)" panel showing each glyph at 20/32/48 px between Python, PostgreSQL and Docker logos, to compare weight.
+- Checked by screenshot at 1× and 2×: the bands and chevron stay distinct at 20 px. I made the chevron a little bolder after the first render so it matches the cylinder's weight.
+- Audit: 41 Simple Icons, 3 Devicon, 1 glyph, 13 monograms left.
+- Lint, typecheck and build pass.
+- Need from you: tell me if you'd like a different colour or shape (it can be changed any time).
+
 ## 2026-12-11 · Step 1.2: Devicon fallback logos
 - `public/icons/devicon/`: `amazonwebservices.svg` (1.7 KB), `linkedin.svg` (0.5 KB), `oauth.svg` (3.2 KB), each with a one-line MIT credit comment. Registered in `src/lib/icons.ts`. Checked: no scripts or links inside.
 - Recoloured for the dark theme: AWS's dark lettering and the all-black OAuth badge now use `text` (#E8EAED). LinkedIn's blue box is unchanged.
