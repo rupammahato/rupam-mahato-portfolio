@@ -2,6 +2,19 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 3.4: Fog and clouds
+- `HeroCanvas`:
+  - `FogExp2` (#151A22, density 0.0021): about 50% fog at 400 m and 80% at 600 m, so the far city dissolves.
+  - A dark ground plane, so streets read as ground rather than sky.
+  - The background colour matches the fog.
+- `src/components/canvas/GothamHero/Sky.tsx`: a sky dome. The horizon colour equals the fog colour, then a thin warm light-pollution band (#221D1A), fading to near-black (#06080C) by about 12° up. There is no seam between the fogged city and the sky.
+- `src/components/canvas/GothamHero/CloudDeck.tsx`: drei `<Clouds>` with our own puff from 1.18, served as a `data:` URL.
+  - Three banks about 230 m up and 460–640 m out, with a 260-sprite limit.
+  - Lambert material, so the signal (3.6) and lightning (3.10) light them.
+  - The deck drifts 1.2 m/s left to right and wraps every 400 m.
+- Checks: no requests leave the origin (no CDN cloud texture); the deck moved about 2.4 m in 2 s; 3 draw calls at this step. Screenshot at 1280×720.
+- Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 3.3: Window shader
 - `src/shaders/windows.ts`: `windowsMaterial()`, a `ShaderMaterial` with three's fog chunks, applied to the city `InstancedMesh`.
   - Windows form a grid from each face's world position: one per 3 m bay and 3.6 m floor. Sizes are true to scale on every box, with no UV stretching.

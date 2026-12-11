@@ -3,8 +3,9 @@ import { Canvas } from '@react-three/fiber'
 import { useState } from 'react'
 import { useUI } from '../../../store/useUI.ts'
 import City from './City.tsx'
+import CloudDeck from './CloudDeck.tsx'
+import Sky, { FOG } from './Sky.tsx'
 
-const NIGHT = '#0a0c10'
 const debug = new URLSearchParams(location.search).has('debug')
 
 // The Gotham rooftop scene behind the hero (Phase 3). Lazy chunk: three.js and everything below load only here.
@@ -22,9 +23,16 @@ export default function HeroCanvas() {
       }}
       className={`transition-opacity duration-(--duration-slow) ${ready ? 'opacity-100' : 'opacity-0'}`}
     >
-      <color attach="background" args={[NIGHT]} />
+      <color attach="background" args={[FOG]} />
+      <fogExp2 attach="fog" args={[FOG, 0.0021]} />
+      <Sky />
+      <CloudDeck />
       <hemisphereLight args={['#3a4a66', '#0a0c10', 0.9]} />
       <City />
+      <mesh rotation-x={-Math.PI / 2} position={[0, -0.1, -800]}>
+        <planeGeometry args={[4000, 2000]} />
+        <meshBasicMaterial color="#06080b" />
+      </mesh>
       {debug && <Stats />}
     </Canvas>
   )

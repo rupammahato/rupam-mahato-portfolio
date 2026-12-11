@@ -596,7 +596,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: hero on desktop, watch for 30 s; CHECK.
 
 ### Step 3.4: Fog and clouds
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Exponential fog and a slow, low cloud deck for the signal to hit.
 - Builds: scene `FogExp2` tuned per palette, `src/components/canvas/GothamHero/CloudDeck.tsx` (drei `<Clouds>` with our sprite from 1.18), sky gradient backdrop
 - Assets needed: cloud sprite (1.18)
