@@ -2,6 +2,20 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 4.2: Monitor wall
+- `MonitorWall.tsx`: every screen sits on one arc (radius 9 m) facing the operator's spot, so the bank curves around the viewer.
+  - **Middle row:** one 3 m main screen per project, from `projects`, showing the 1.19 placeholder until 4.3 adds screenshots. A fourth project adds a fourth screen; the side columns, top row, desk and backboard all re-space from `projects.length`.
+  - **Decorative screens:** a column of two on each side and a row of slim ones above (4 with 3 projects).
+- `screenDecor.ts`: seeded telemetry textures (grid, line traces, bar meters, text dashes) in the cold palette colour, with a rare signal-yellow trace. There are no words in them, so nothing to translate or read aloud.
+- **Structure:** an `ArcSlab` helper bends straight segments along the arc for the backboard the screens hang on, the desk, and the desk's front panel.
+- **Glow:** one rect-area light per screen group shines on the desk, floor and rock; this replaces 4.1's stand-in point light.
+  - **Bezels:** they sit in the screens' own plane, which no light can reach, so a faint emissive tint stands in for the screens' light bouncing off the frame.
+  - **Placeholder fonts:** the textures redraw once the webfonts load, so the wall calls `invalidate()` then (the canvas renders on demand).
+- Camera moved closer (z 11 → 6) so the project titles read in the overview.
+- **Tuning on the way:** a glossy desk showed a white specular streak (now matte metal), and the bezels rendered pure black (metal with no environment to reflect, plus the emissive fix above).
+- Known limit (`ponytail:` comment in the code): there's one row of project screens, and past about 6 projects the arc wraps too far. Split into two rows then.
+- Checks (prod preview, headless Chrome): 3 project screens, 4 side and 4 top screens render; titles are in Montserrat; no errors. Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 4.1: Batcave scene
 - `src/components/canvas/Batcomputer/CaveBackdrop.tsx`:
   - **Rock:** one shell, an icosphere seen from inside and stretched into a 40 × 13 × 52 m ellipsoid. three's `ImprovedNoise` fBm pushes it inward, stretched vertically to give flowstone streaks.

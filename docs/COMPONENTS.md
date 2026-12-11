@@ -70,8 +70,8 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 |---|---|---|---|---|---|
 | `BatcomputerCanvas` | 3D canvas | none for now (`onSelect` in 4.4) | `useUI.quality`; `projects` from 4.2 | 4.1, 4.6 | done (4.1) |
 | `CaveBackdrop` | 3D canvas | none | `useUI.quality` | 4.1 | done |
-| `MonitorWall` | 3D canvas | `projects`, `selectedId` | `projects` | 4.2 | todo |
-| `Monitor` | 3D canvas | `project`, `active` | `projects[]` (screenshot/title) | 4.2, 4.3 | todo |
+| `MonitorWall` | 3D canvas | none for now (`selectedId` in 4.4) | `projects` (one main screen each) | 4.2 | done (4.2) |
+| `Monitor` | 3D canvas | `width`, `height`, `map` + group props (`active` in 4.3) | texture from the wall | 4.2, 4.3 | done (4.2) |
 | `BatcomputerControls` | 3D canvas | `selectedId` | none | 4.4 | todo |
 
 ## 3D: Batmobile road (Experience)

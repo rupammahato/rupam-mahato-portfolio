@@ -690,7 +690,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: scroll to Projects; DevTools → Performance → Memory or `?debug` shows one active canvas; CHECK.
 
 ### Step 4.2: Monitor wall
-- Status: [ ] todo
+- Status: [x] done
 - Goal: A curved bank of monitors, one main screen per project from data plus decorative side screens.
 - Builds: `src/components/canvas/Batcomputer/MonitorWall.tsx`, `Monitor.tsx`
 - Assets needed: screen placeholders (1.19)
