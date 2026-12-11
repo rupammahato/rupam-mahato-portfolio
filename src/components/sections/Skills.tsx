@@ -1,10 +1,14 @@
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { skills, ui } from '../../data/portfolio.ts'
+import { wants3D, watchCapability } from '../../lib/capability.ts'
 import { useHydrated } from '../../lib/useHydrated.ts'
+import { useUI } from '../../store/useUI.ts'
+import LazyCanvas from '../canvas/shared/LazyCanvas.tsx'
 import TechIcon from '../ui/TechIcon.tsx'
 import SectionShell from './SectionShell.tsx'
 
 const categories = Object.entries(skills)
+const beltScene = () => import('../canvas/UtilityBelt/BeltCanvas.tsx')
 
 // Logos only: the name appears on hover, keyboard focus or tap (each tile is focusable), and screen readers read it
 // from the logo's aria-label.
@@ -34,6 +38,8 @@ function LogoGrid({ items }: { items: (typeof skills)[string] }) {
 export default function Skills() {
   const s = ui.sections.skills
   const hydrated = useHydrated()
+  const capable = useUI(wants3D)
+  useEffect(watchCapability, [])
   const [active, setActive] = useState(0)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
 
@@ -63,6 +69,13 @@ export default function Skills() {
 
   return (
     <SectionShell id="skills" kicker={s.kicker} title={s.title}>
+      {/* the utility belt (6.1) above the tabs on capable devices; 6.2 links pouches and tabs */}
+      {capable && (
+        <LazyCanvas
+          scene={beltScene}
+          className="relative mt-10 h-[min(55svh,30rem)] overflow-hidden rounded-card border border-line bg-night"
+        />
+      )}
       <div
         role="tablist"
         aria-label={ui.skills.tabs}

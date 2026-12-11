@@ -2,6 +2,24 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 6.1: Belt geometry
+- **`UtilityBelt/layout.ts`:** the strap follows an open, wide, shallow elliptical arc (3.1 × 1.45, ±105°), as if worn on an invisible waist.
+  - **Spacing:** the buckle and pouches are spaced by arc length; equal angles would bunch them at the sides.
+  - **Order:** one pouch per `skills` key in data order, ceil(n/2) left of the buckle and the rest to the right. With 9 categories the right-hand strap has one empty slot's length, like a belt's spare end.
+  - **Palette:** noir, not the classic yellow belt: matte black nylon, brass, gunmetal.
+- **`Belt.tsx`:** the strap is a rectangular section swept along the arc, one vertex strip per face so the corners stay sharp. The outer face carries a procedural webbing texture (`lib/textures/strap.ts`) as colour and bump: weave, edge binding and stitching.
+  - **Buckle:** a gunmetal plate with the 1.14 emblem extruded in brass via `SVGLoader`. y and z are both flipped so the faces keep their winding.
+- **`Pouch.tsx`:** a rounded nylon box, with a lid and front flap on a hinge group at the top back edge (6.2 turns it) and a brass press-stud.
+- **`BeltCanvas`:** warm key spot from high left, cold rim from behind, and dim hemisphere fill.
+  - **Environment:** three's procedural `RoomEnvironment` through PMREM at intensity 0.6, so the metal reflects something. drei's `<Environment>` first put the chunk at 29.8 kB gzip by bundling HDR/EXR loaders; the swap brought it to 12.1 kB.
+- **Mount:** a stage above the tabs in Skills, capable devices only; 6.2 links pouches and tabs.
+- **Framing iterations:** the first framing was too small and shallow. A closer, more side-on camera then stacked the five left pouches behind each other on the receding side, so I flattened the ellipse until all nine face the camera.
+- Checks (prod preview, real GPU):
+  - **Look:** reads as a belt in 3/4 view, with all nine pouches separately visible.
+  - **Draw calls:** 39.
+  - **Chunk:** desktop loads `BeltCanvas`; a phone loads no 3D chunk.
+  - No errors (I switched off the deprecated `SVGLoader.createShapes`).
+
 ## 2026-12-12 · Step 5.5: Experience fallback switch
 - **The switch** (`CaseFiles`: `RoadDrive` on capable devices, `EvidenceBoard` otherwise, and the board in the prerender) was built in 5.3 to avoid duplicate card ids. This step verifies it.
 - Checks: prod preview, headless Chrome on the real GPU, scrolling the whole page in 600 px steps while recording every network request.

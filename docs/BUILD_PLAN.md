@@ -788,7 +788,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 ## Phase 6: Skills (Utility Belt)
 
 ### Step 6.1: Belt geometry
-- Status: [ ] todo
+- Status: [x] done
 - Goal: A procedural utility belt: curved band, original emblem buckle, one pouch per skill category.
 - Builds: `src/components/canvas/UtilityBelt/BeltCanvas.tsx`, `Belt.tsx`, `Pouch.tsx` (count = number of `skills` keys)
 - Assets needed: emblem (1.14)
