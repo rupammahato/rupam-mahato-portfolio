@@ -868,7 +868,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: About section, with and without reduced motion; CHECK.
 
 ### Step 8.2: Stats API plumbing and GitHub stats
-- Status: [ ] todo
+- Status: [x] done
 - Goal: The first Vercel function: live GitHub numbers and the contribution graph, fetched server-side and cached at the CDN (D3, D4).
 - Builds: `api/stats/github.ts` (Web-standard `GET(request) → Response` handler; GraphQL contribution calendar when `GITHUB_TOKEN` is set, REST repos/stars/followers otherwise; `Cache-Control: s-maxage=3600, stale-while-revalidate=86400`; typed JSON or `{ ok: false }`), a small dev/preview plugin in `vite.config.ts` that serves `api/*` from the same handlers locally (no Vercel CLI login needed), `src/lib/stats.ts` (typed client fetchers)
 - Assets needed: `GITHUB_TOKEN` env var from you (optional, read-only fine-grained token; local `.env.local` + Vercel; never `VITE_`-prefixed)

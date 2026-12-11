@@ -2,6 +2,23 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 8.2: Stats API plumbing and GitHub stats
+- **`api/stats/github.ts`:** the first Vercel function, a Web-standard `GET() → Response`. The GitHub handle comes from `profiles` in the content file, so it isn't hardcoded and the endpoint isn't an open proxy for any user.
+  - **Without `GITHUB_TOKEN`:** the public REST API gives repos and stars (owned, non-fork) and followers.
+  - **With the token:** one GraphQL call adds the contribution calendar (total and daily counts, oldest first). A rejected token falls back to REST.
+  - **Success:** cached `s-maxage=3600, stale-while-revalidate=86400`.
+  - **Failure:** any upstream error, rate limit or unexpected shape answers **200 `{ ok: false }`**, cached for only 60 s so one bad minute doesn't stick for an hour.
+  - **Limit:** the first 100 repos only, marked with a `ponytail:` comment.
+- **`src/lib/stats.ts`:** the shared response types and `fetchStats(name)`, which returns `{ ok: false }` if offline, on non-200 or on bad JSON. 8.5 uses it.
+- **`vite.config.ts` `apiFunctions` plugin:** serves `api/**/*.ts` under both `vite` and `vite preview` through Node's built-in TypeScript loading, with a fresh import per request so edits apply. Server-only env vars come from `.env.local` via `loadEnv`, as on Vercel, so no Vercel CLI or login is needed.
+- **`tsconfig.node.json`:** now type-checks `api/`.
+- **`scripts/check-api.ts`** (`node scripts/check-api.ts`): runs the handler against a mocked `fetch` and covers no token (forks excluded), rate limit, network error, wrong shape (each 200 `{ ok: false }` with the short cache), the token path (bearer sent, calendar flattened), and a rejected token falling back to REST. All pass.
+- Checks:
+  - **Live, without a token:** the preview (4173) and dev (5198) servers both returned `{"ok":true,"repos":18,"stars":1,"followers":4}` with the 1 h cache header. An unknown `/api/stats/nope` falls through to the page.
+  - **Token leak:** a build with a canary `GITHUB_TOKEN=ghp_LEAKCANARY…` had 0 hits for the canary, `ghp_` or `GITHUB_TOKEN` in `dist/` and `dist-ssr/`.
+  - **With a real token:** covered by the mocked check only, since no token has been supplied (optional; see ASSETS).
+- **Risk to check on the first Vercel deploy:** the function imports `src/data/portfolio.ts` directly. That works locally through Node's native TypeScript, and the build's prerender already relies on it. If Vercel's bundler rejects the `.ts` import, the fix is a one-line change of the import.
+
 ## 2026-12-12 · Step 8.1: Wayne File motion polish
 - **Stamp:** a red, angled "CLASSIFIED" rubber stamp (string in `ui.about.stamp`) overlaps the dossier's top edge. It is `aria-hidden`, since the file label already says "Classified", and can't be selected.
   - **Motion:** it thumps down (scale 1.8 → settle, 450 ms) the first time the dossier scrolls into view, triggered by an IntersectionObserver.

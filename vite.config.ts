@@ -1,7 +1,9 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { readdirSync } from 'node:fs'
-import { defineConfig, type Plugin } from 'vite'
+import { existsSync, readdirSync } from 'node:fs'
+import type { IncomingMessage, ServerResponse } from 'node:http'
+import { pathToFileURL } from 'node:url'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import { profile, ui } from './src/data/portfolio.ts'
 
 const escapeHtml = (s: string) =>
@@ -19,9 +21,34 @@ const siteMeta = (): Plugin => ({
   },
 })
 
+// Serves the Vercel functions in api/ under `vite` and `vite preview` (8.2), so no Vercel CLI or login is needed
+// locally: /api/stats/github → the GET export of api/stats/github.ts, loaded by Node's own TypeScript support (a
+// fresh copy per request in dev, so edits apply). Server-only env vars come from .env.local, as on Vercel.
+const apiFunctions = (): Plugin => {
+  const handle = async (req: IncomingMessage, res: ServerResponse, next: () => void) => {
+    const path = req.url?.split('?')[0] ?? ''
+    const file = `${process.cwd()}/api${path.slice(4)}.ts`
+    if (!path.startsWith('/api/') || path.includes('..') || !existsSync(file)) return next()
+    const { GET } = (await import(`${pathToFileURL(file).href}?t=${Date.now()}`)) as { GET?: (r: Request) => Promise<Response> }
+    if (!GET) return next()
+    const response = await GET(new Request(`http://localhost${req.url}`))
+    res.statusCode = response.status
+    response.headers.forEach((value, key) => res.setHeader(key, value))
+    res.end(Buffer.from(await response.arrayBuffer()))
+  }
+  return {
+    name: 'api-functions',
+    config(_, { mode }) {
+      for (const [key, value] of Object.entries(loadEnv(mode, process.cwd(), ''))) process.env[key] ??= value
+    },
+    configureServer: (server) => void server.middlewares.use((req, res, next) => void handle(req, res, next)),
+    configurePreviewServer: (server) => void server.middlewares.use((req, res, next) => void handle(req, res, next)),
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), siteMeta()],
+  plugins: [react(), tailwindcss(), siteMeta(), apiFunctions()],
   // Project screenshots that exist in public/screens/ ("/screens/x.webp"); a project whose file is missing shows its
   // placeholder screen. Restart the dev server after adding a screenshot.
   define: {
