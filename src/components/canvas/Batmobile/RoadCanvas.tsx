@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber'
 import { useMemo, useState } from 'react'
 import { useUI } from '../../../store/useUI.ts'
 import City from '../GothamHero/City.tsx'
+import Checkpoints from './Checkpoints.tsx'
 import Drive from './Drive.tsx'
 import Road from './Road.tsx'
 import StreetLamps from './StreetLamps.tsx'
@@ -12,7 +13,7 @@ const debug = new URLSearchParams(location.search).has('debug')
 const FOG = '#0e131b'
 
 // The Experience road (5.1, 5.2): a dim street at night, all procedural, and the car driving it as you scroll (the
-// camera belongs to Drive). Draw calls: road, lamp posts, lamp heads, lamp cones, buildings, ground, plus the car. Lazy chunk, mounted by LazyCanvas only while Experience is near the viewport.
+// camera belongs to Drive). Draw calls: road, lamp posts, lamp heads, lamp cones, buildings, ground, gate frames, gate strips, plus the car. Lazy chunk, mounted by LazyCanvas only while Experience is near the viewport.
 export default function RoadCanvas() {
   const quality = useUI((s) => s.quality)
   const [ready, setReady] = useState(false)
@@ -31,6 +32,7 @@ export default function RoadCanvas() {
       <Road />
       <StreetLamps />
       <City lots={lots} />
+      <Checkpoints />
       <Drive />
       <mesh rotation-x={-Math.PI / 2} position-y={-0.02}>
         <planeGeometry args={[2000, 2000]} />

@@ -2,6 +2,26 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 5.3: Checkpoints and case-file pop-ups
+- **`lib/road.ts`** (DOM-only, no three.js) holds the shared drive maths, so the section reads it without loading the road chunk:
+  - `trackProgress`, moved out of Drive;
+  - checkpoint i of n at progress (i + 1)/(n + 1);
+  - `activeCheckpoint`: a card shows from just before its gate (lead 0.05 of a spacing) to ¾ of the way to the next, and is gone in between;
+  - `scrollForCheckpoint`.
+  - Checked with a one-off assert script (the repo has no test runner): run-up, lead, gap, each gate, run-out.
+- **`Checkpoints.tsx`:** one gate per `experience` entry, so adding an entry adds a gate with no code change. Posts and a crossbar span the road, with a lit evidence-red strip. Two instanced meshes, so two draw calls at any count. The drive range moved to `track.ts` (`DRIVE`), shared with Drive.
+- **Overlay** (`CaseFiles` → `RoadDrive`): the active `CaseFileCard` pops in (CSS `case-in`, motion-safe) over the left of the pinned stage. The car keeps to the right-hand lane; the first try put cards on the right and they covered the car.
+  - **Accessibility:** all cards stay in the DOM, in order; inactive ones are `sr-only`. Moving keyboard focus into a hidden card scrolls the drive to its checkpoint, so it shows.
+  - **Not GSAP:** the plan said a GSAP pop-in; CSS does it without the library in this path.
+- **Switch, brought forward from 5.5:** the overlay reuses `CaseFileCard`, so showing the board too would duplicate the cards' ids. Capable devices now get the road; everyone else, and the prerender, gets the evidence board (split out as `EvidenceBoard`). 5.5 is left to verify the three fallback modes and the network.
+- Checks (prod preview, real GPU):
+  - **Pop-ups:** none on the run-up; Neosophical at gate 1; none in the gap; Datsol, 10X and Zyke at their gates; none at the run-out.
+  - **DOM:** 4 articles at every stop, no duplicate ids.
+  - **Focus:** focusing Zyke's "Product angle" from the run-up scrolled to p 0.820, as expected, and showed Zyke. Headless needed CDP focus emulation for focus events to fire.
+  - **Phone:** board with 4 cards and 4 pins, no track.
+  - No errors. Road chunk 4.8 kB gzip.
+- **Known:** cards with no expandable section have nothing focusable. Keyboard users reach them by scrolling (Space or arrows drive the road), and screen readers read them in place.
+
 ## 2026-12-12 · Step 5.2: Scroll-driven Batmobile
 - **Pinning:** the road stage now sits in a tall track (`[data-road-track]`, ¾ of a screen per case file plus one screen), pinned under the header with CSS `position: sticky`. The pin lets go by itself where the track ends.
 - **`Drive.tsx`:** progress is the stage's offset inside its track over the distance it can travel, read from the DOM each frame.

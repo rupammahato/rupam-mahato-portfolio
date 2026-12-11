@@ -1,16 +1,16 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useRef } from 'react'
 import { type Group, type Mesh, type PointLight, Vector3 } from 'three'
+import { trackProgress } from '../../../lib/road.ts'
 import { roadCar } from '../../../shaders/road.ts'
 import BatmobilePlaceholder from './BatmobilePlaceholder.tsx'
-import { frame, LAMP, LENGTH, ROAD } from './track.ts'
+import { DRIVE as S, frame, LAMP, ROAD } from './track.ts'
 
 // The drive (5.2, D5). Page scroll is the throttle: the section's road track is a tall block with the stage pinned
 // inside it (CSS sticky), and how far the stage has travelled down its track is the progress, 0 at the top and 1 at
 // the bottom. The car eases towards that point each frame, so it glides on wheel notches and reverses when you scroll
 // back, and scrolling itself is untouched: native speed, no hijacking, and the pin lets go where the track ends.
 
-const S = { from: 12, to: LENGTH - 70 } // metres of road driven; stops short of the end so the view never runs out
 const LANE = 2.2 // right-hand lane centre, metres right of the centre line
 const EASE = 4 // per second
 const WHEEL_R = 0.42
@@ -21,17 +21,6 @@ const lanePoint = (s: number, right: number, y = 0) => {
   return new Vector3(point.x - side.x * right, y, point.z - side.z * right)
 }
 
-// Progress from the DOM: the stage's offset inside its track over the distance it can travel.
-function progress(canvas: HTMLElement) {
-  const track = canvas.closest('[data-road-track]')
-  const stage = track?.firstElementChild
-  if (!track || !stage) return 0
-  const t = track.getBoundingClientRect()
-  const s = stage.getBoundingClientRect()
-  const range = t.height - s.height
-  return range > 0 ? Math.min(1, Math.max(0, (s.top - t.top) / range)) : 0
-}
-
 export default function Drive() {
   const canvas = useThree((s) => s.gl.domElement)
   const car = useRef<Group>(null)
@@ -40,7 +29,7 @@ export default function Drive() {
   const look = useRef(new Vector3())
 
   useFrame(({ camera }, dt) => {
-    const goal = S.from + (S.to - S.from) * progress(canvas)
+    const goal = S.from + (S.to - S.from) * trackProgress(canvas.closest('[data-road-track]'))
     const first = at.current === null
     const prev = at.current ?? goal
     const s = first ? goal : prev + (goal - prev) * (1 - Math.exp(-EASE * Math.min(dt, 0.1)))

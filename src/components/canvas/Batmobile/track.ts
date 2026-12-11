@@ -17,6 +17,7 @@ export const LENGTH = TRACK.getLength()
 
 export const ROAD = { half: 5, walk: 3 } // asphalt half-width (two 4 m lanes + 1 m shoulders); sidewalk width, metres
 export const LAMP = { spacing: 32, reach: 5, height: 7.5 } // lamp every 32 m, alternating sides; pool 5 m off-centre
+export const DRIVE = { from: 12, to: LENGTH - 70 } // metres the car drives; stops short of the end so the view never runs out
 
 const UP = new Vector3(0, 1, 0)
 

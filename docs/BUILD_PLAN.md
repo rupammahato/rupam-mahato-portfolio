@@ -757,7 +757,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: Experience section, scroll down and up; CHECK.
 
 ### Step 5.3: Checkpoints and case-file pop-ups
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Each experience entry is a checkpoint on the road; reaching it pops its Case File.
 - Builds: checkpoint markers on the curve (count = `experience.length`), DOM overlay reusing `CaseFileCard` (2.4) with a GSAP pop-in
 - Assets needed: none
