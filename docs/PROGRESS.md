@@ -2,6 +2,14 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.16: Bat cursor
+- `public/cursor/bat.svg`: 32×32, the approved emblem scaled to 29 px wide, filled `signal` with a 2.8 px `night` outline drawn under the fill (`paint-order="stroke"`). The yellow shows on dark backgrounds and the dark outline on yellow ones. 0.5 KB. Hotspot: the centre, `16 16`; use `cursor: url(/cursor/bat.svg) 16 16, auto` (10.5 applies it site-wide).
+- `/styleguide.html`: new "Cursor" panel with a night area and a signal area that both use the cursor on hover, plus a 4× preview.
+- Revised after the first render: a 1.6 px outline left only a hairline on yellow. 2.8 px gives a clear shape.
+- Checked by screenshot at 1× and 2× (the SVG stays sharp). A headless screenshot can't capture the real pointer, so please hover the two areas once to confirm it on your screen.
+- Lint, typecheck and build pass.
+- Need from you: nothing, beyond that quick hover check.
+
 ## 2026-12-11 · Step 1.15: Favicon and app icons
 - `public/favicon.svg`: the emblem in `signal` on a `night` rounded square (0.4 KB), so it shows on both light and dark tab bars. Checked at 16 and 32 px on white and dark grey.
 - `public/apple-touch-icon.png`: 180×180, 4.0 KB, the signal bat on a full-bleed night square (iOS rounds the corners itself). It is drawn on a canvas in the new "App icons" panel on `/styleguide.html`, which has an "Export PNG" link. I took the same canvas data URL from the page and saved it, so the file matches what the button downloads.

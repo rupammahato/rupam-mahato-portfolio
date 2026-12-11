@@ -278,7 +278,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: look at the tab icon at http://localhost:5173, then open http://localhost:5173/apple-touch-icon.png; CHECK.
 
 ### Step 1.16: Bat cursor
-- Status: [ ] todo
+- Status: [x] done
 - Goal: A small original bat cursor (used in 10.5).
 - Builds: `public/cursor/bat.svg` (32×32, defined hotspot), plus a cursor preview area on `/styleguide.html`.
 - Assets needed: emblem (1.14)

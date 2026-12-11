@@ -213,6 +213,30 @@ function AppIcons() {
   )
 }
 
+// Bat cursor (public/cursor/bat.svg, 32×32, hotspot at its centre 16 16). Hover both areas; 10.5 applies it site-wide.
+function Cursor() {
+  const areas = [
+    { name: 'night', cls: 'bg-night border border-line' },
+    { name: 'signal', cls: 'bg-signal' },
+  ]
+  return (
+    <Panel title="Cursor">
+      <div className="flex flex-wrap items-center gap-6">
+        {areas.map((a) => (
+          <div
+            key={a.name}
+            className={`grid h-32 w-56 place-items-center rounded-card ${a.cls}`}
+            style={{ cursor: 'url(/cursor/bat.svg) 16 16, auto' }}
+          >
+            <img src="/cursor/bat.svg" width={32} height={32} alt={`Bat cursor on ${a.name}`} />
+          </div>
+        ))}
+        <img src="/cursor/bat.svg" width={128} height={128} alt="Bat cursor, 4× preview" />
+      </div>
+    </Panel>
+  )
+}
+
 // Each glyph at 20/32/48 px between brand logos, to check it reads and matches their weight.
 function Glyphs() {
   const neighbours = ['python', 'postgresql', 'docker']
@@ -266,6 +290,7 @@ export default function Styleguide() {
       <SpaceAndShape />
       <Emblem />
       <AppIcons />
+      <Cursor />
       <Glyphs />
       <Icons />
     </main>
