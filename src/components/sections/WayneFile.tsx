@@ -89,16 +89,18 @@ export default function WayneFile() {
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line px-5 py-4 sm:px-8">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-evidence">{t.fileLabel}</p>
           {hydrated && (
+            // "Bruce Wayne" sits outside the button so its visible text ("Batman") stays inside its name ("Batman mode").
+            <div className="flex items-center gap-1 text-sm font-semibold">
+            <span aria-hidden="true" onClick={() => setBatman(false)} className={`cursor-pointer px-2 ${batman ? 'text-muted' : 'text-text'}`}>
+              {about.wayne.label}
+            </span>
             <button
               type="button"
               aria-pressed={batman}
               aria-label={t.toggle}
               onClick={() => setBatman((b) => !b)}
-              className="group inline-flex min-h-11 items-center gap-3 rounded-control px-2 text-sm font-semibold"
+              className="group inline-flex min-h-11 items-center gap-3 rounded-control px-2"
             >
-              <span aria-hidden="true" className={batman ? 'text-muted' : 'text-text'}>
-                {about.wayne.label}
-              </span>
               <span
                 aria-hidden="true"
                 className="relative h-6 w-11 rounded-full border border-control bg-night transition-colors group-aria-pressed:border-signal"
@@ -109,6 +111,7 @@ export default function WayneFile() {
                 {about.batman.label}
               </span>
             </button>
+            </div>
           )}
         </header>
         <div className="px-5 py-6 sm:px-8 sm:py-8">

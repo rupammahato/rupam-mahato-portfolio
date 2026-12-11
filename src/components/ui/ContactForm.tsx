@@ -3,7 +3,7 @@ import { isTodo } from '../../lib/todo.ts'
 
 const t = ui.contact.form
 const field =
-  'mt-2 block w-full rounded-control border border-control bg-night px-3 py-2.5 text-text placeholder:text-muted/70 focus:border-signal focus:outline-none focus-visible:outline-2 focus-visible:outline-signal'
+  'mt-2 block w-full rounded-control border border-control bg-night px-3 py-2.5 text-text placeholder:text-muted/70 focus:border-signal'
 
 // Contact form markup (2.10): a plain POST to Formspree, so it works without JavaScript once the endpoint exists
 // (9.2). Until then the submit button is disabled and a note says so.

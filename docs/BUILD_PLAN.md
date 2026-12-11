@@ -556,7 +556,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: `npm run build`, then `grep -c "<section" dist/index.html` prints 8; `npm run preview` with JavaScript disabled shows all content; CHECK.
 
 ### Step 2.12: DOM version audit
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Confirm the full site works as plain HTML before any 3D lands.
 - Builds: fixes only
 - Assets needed: none

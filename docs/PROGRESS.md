@@ -2,6 +2,20 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 2.12: DOM version audit
+- Lighthouse (`npx lighthouse`, its default mobile emulation, against `npm run preview` on :4173):
+  - **Accessibility 100**, Best Practices 100, Performance 100 (CLS 0, LCP 1.1 s, TBT 0 ms).
+  - SEO 92: the only failure is the missing `robots.txt`, already planned in 11.8.
+- No horizontal scroll at 320×640, 360×740, 390×844, 844×390, 768×1024, 1024×768, 1280×800 and 1920×1080, with JavaScript on and off.
+- JavaScript off (checked in 2.11): every section is readable. Tabs show every category, the dossier shows both identities, posters show both faces, and the header is a plain link strip.
+- Keyboard only: 107 real Tab presses at 1280 and 68 at 390 reached every control. Focus wraps from the contact form back to "Skip to content"; every stop is on screen and shows the focus ring.
+- Fixes from the audit:
+  - `SiteNav`: the header slides back in whenever it receives focus. Before, tabbing back into it after scrolling left focused links off-screen.
+  - `WayneFile`: "Bruce Wayne" moved outside the switch button (still clickable), so its visible text ("Batman") is inside its accessible name ("Batman mode"). This was Lighthouse's label-content-name-mismatch.
+  - `ContactForm`: fields show the site's standard focus ring as well as the signal border (`focus:outline-none` had removed it).
+- The console is clean on the dev server and on preview. The icon audit is unchanged (devicon 3 · glyph 14 · simple 41). Lint, typecheck, build and prerender pass.
+- **Phase 2 complete.**
+
 ## 2026-12-11 · Step 2.11: Prerender to static HTML
 - `src/entry-server.tsx`: `render()` = `renderToString(<StrictMode><App /></StrictMode>)`.
 - `scripts/prerender.ts`: imports the SSR bundle and replaces `<div id="root"></div>` in `dist/index.html` with the rendered page. It fails the build if the root isn't found.

@@ -68,6 +68,7 @@ export default function SiteNav() {
   return (
     <header
       ref={header}
+      onFocus={() => setHidden(false)}
       className={`fixed inset-x-0 top-0 z-(--z-overlay) border-b border-line/60 bg-night/80 pt-[env(safe-area-inset-top)] backdrop-blur-md transition-transform duration-(--duration-base) ease-noir ${hidden && !open ? '-translate-y-full' : ''}`}
     >
       <nav aria-label={t.label} className="mx-auto flex h-14 max-w-content items-center justify-between gap-4 px-safe">
