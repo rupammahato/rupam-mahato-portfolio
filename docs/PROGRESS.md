@@ -2,6 +2,14 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 1.10: Glyph: Unit-Economics Modeling
+- `src/lib/glyphs.ts`: `uniteconomics`, a coin (outer rim, gap, face) with a rising zigzag arrow (the margin line) cut out of the face. In `sodium` (#FFB347), 0.3 KB. The arrow is one hole shape, so nonzero fill keeps it empty where its segments meet.
+- Revised after the first render: a small coin with a separate arrow beside it looked like the ♂ symbol and left most of the box empty. Putting the arrow inside the coin fills the box and reads as money going up.
+- Checked by screenshot at 1× and 2×.
+- Audit: 41 Simple Icons, 3 Devicon, 8 glyphs, 6 monograms left.
+- Lint, typecheck and build pass.
+- Need from you: nothing.
+
 ## 2026-12-11 · Step 1.9: Glyph: Requirements Traceability
 - `src/lib/glyphs.ts`: `traceability`, two columns of three rounded rows; connectors cross in an X between the top two pairs (each requirement traced to a different item) and run straight between the bottom pair. In `sodium` (#FFB347), 0.9 KB (six rounded rows make the path longer; still under the 1 KB budget).
 - Revised after the first render: the connectors floated in gaps between the rows and read as a loose "X" and "–". They now attach to the rows and are longer.

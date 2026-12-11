@@ -217,7 +217,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: as the glyph spec above.
 
 ### Step 1.10: Glyph: Unit-Economics Modeling
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Original glyph for unit economics (coin with a rising margin line).
 - Builds: `uniteconomics` entry in `src/lib/glyphs.ts`
 - Assets needed: none (original)
