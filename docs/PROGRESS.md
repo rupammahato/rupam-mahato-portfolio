@@ -2,6 +2,21 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 2.2: Hero (DOM)
+- `src/components/sections/Hero.tsx` (replaces the inline hero in `App.tsx`):
+  - Shows the name (the page's only `<h1>`), roles, one-liner, location and a "Scroll" cue linking to `#about`. Everything comes from `profile`.
+  - Roles fade through in pure CSS, so they cycle even before JavaScript loads. The keyframes are built from the role count. Screen readers get one plain sentence listing the roles.
+  - Under reduced motion the roles show as a static list separated by "·", and the bouncing cue arrow stops.
+  - Static noir backdrop:
+    - a signal glow in the sky and the original emblem in a faint ellipse;
+    - a skyline drawn as SVG from a seeded generator, so it is the same in the prerender and the browser.
+- `src/data/portfolio.ts`: **DRAFT** `ui.hero.rolesLabel: "Roles"` and `ui.hero.scrollCue: "Scroll"`.
+- Checked at 360×640, 768×1024 and 1280×800:
+  - one `<h1>` and no horizontal overflow;
+  - at 360×640 all content ends at 531 px.
+- Reduced motion checked by emulation: all four roles are visible, against one at a time without it.
+- Lint, typecheck and build pass. JS bundle: 224.43 kB, 70.90 kB gzip.
+
 ## 2026-12-11 · Step 2.1: Shared DOM primitives
 - `src/components/ui/`:
   - `TechList`: a labelled list of logos, names from `skills` with the first entry winning (so `postgresql` reads PostgreSQL), plus a hover title.

@@ -1,8 +1,9 @@
+import Hero from './components/sections/Hero.tsx'
 import SectionShell from './components/sections/SectionShell.tsx'
-import { profile, ui } from './data/portfolio.ts'
+import { ui } from './data/portfolio.ts'
 
 // Page order follows PLAN.md §3 via the key order of ui.sections.
-const { hero, ...sections } = ui.sections
+const { hero: _hero, ...sections } = ui.sections
 
 export default function App() {
   return (
@@ -14,11 +15,7 @@ export default function App() {
         {ui.skipLink}
       </a>
       <main id="main" tabIndex={-1} className="outline-none">
-        <section id="hero" aria-label={hero.title} className="flex min-h-svh items-center">
-          <div className="mx-auto w-full max-w-content px-safe">
-            <h1 className="text-display">{profile.name}</h1>
-          </div>
-        </section>
+        <Hero />
         {Object.entries(sections).map(([id, s]) => (
           <SectionShell key={id} id={id} kicker={s.kicker} title={s.title} />
         ))}

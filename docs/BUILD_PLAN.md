@@ -457,7 +457,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: `/styleguide.html` primitives panel; Tab through the links; CHECK.
 
 ### Step 2.2: Hero (DOM)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Name, cycling roles, one-liner, location and scroll cue on a static noir backdrop. This is the no-WebGL hero.
 - Builds: `src/components/sections/Hero.tsx`
 - Assets needed: emblem (1.14) for the CSS backdrop glow

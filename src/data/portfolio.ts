@@ -51,6 +51,10 @@ export const ui = {
   // Browser tab and search-result title (keep under ~60 chars). The description is profile.oneLiner.
   meta: { title: "Rupam Mahato | Full Stack & AI Engineer, Aspiring PM" },
   skipLink: "Skip to content",
+  hero: {
+    rolesLabel: "Roles", // screen-reader prefix for the cycling roles (2.2)
+    scrollCue: "Scroll", // link to the next section (2.2)
+  },
   sections: {
     hero: { title: "Gotham Rooftop", kicker: "Home" },
     about: { title: "The Wayne File", kicker: "About" },
