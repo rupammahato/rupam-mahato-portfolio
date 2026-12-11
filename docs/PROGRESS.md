@@ -2,6 +2,28 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-11 · Step 3.9: Rooftop, ledge and figure placeholder
+- `src/components/canvas/GothamHero/Rooftop.tsx`, all primitives and near-black so it reads as silhouette:
+  - the roof we stand on: eye 2 m above it, wet (low roughness, slightly metallic);
+  - a parapet 12 m ahead with a coping stone, framing the lower third;
+  - a water tower at the far left, out of the text's way, plus two vent pipes and an access hatch.
+  - The placeholder figure crouches on the parapet right of centre, back to us, silhouetted against the lit skyline.
+- `src/shaders/cape.ts`: `applyCapeWind`, an `onBeforeCompile` patch for a standard material.
+  - Two crossing sine waves sway the cloth, from nothing at the shoulders to about 7 cm at the hem.
+  - The shared `capeWind.uTime` is advanced once per frame by `Rooftop`.
+  - `FigurePlaceholder`'s cape uses it, and it carries over to the realistic figure (1.24).
+  - The placeholder's comment no longer mentions a "licensed GLB".
+- Signal moved onto our roof, left of the figure:
+  - it sits on a stand, with a closed housing (r 0.7) — from behind, the open cylinder showed a black hole;
+  - a dim warm spill light makes the wet roof and coping catch some light;
+  - the beam starts at the lens radius and is a little thinner near the lamp (opacity 0.14).
+- Camera pitch raised from 0.06 to 0.12 rad, so the roof takes the bottom 30% of the frame (not 37%) and the emblem sits higher in open sky.
+- Checks:
+  - screenshot at 1280×720: skyline, signal and figure on the right; open sky and dark city on the left for the text overlay;
+  - the cape's compiled program has the `uTime` uniform.
+- Dev builds still show the red "PLACEHOLDER" tag above the figure, as intended; it isn't in production.
+- Lint, typecheck and build pass.
+
 ## 2026-12-11 · Step 3.8: Selective bloom and post-FX
 - `src/components/canvas/GothamHero/PostFX.tsx`: `EffectComposer` in half float, MSAA ×4 on high and off on medium. The chain:
   - `Bloom` (mipmap blur, luminance threshold 1.0, intensity 0.9);

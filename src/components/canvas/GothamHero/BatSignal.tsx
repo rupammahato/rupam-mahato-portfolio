@@ -10,7 +10,7 @@ import { goboTexture } from '../../../lib/textures/gobo.ts'
 // draw), and the only thing the beam meets is the cloud deck, which writes no depth. The beam fades out by distance
 // (attenuation) just past the deck instead.
 
-export const LAMP = new Vector3(7, 40.9, -24)
+export const LAMP = new Vector3(2.2, 41.5, -9.5) // on a stand on our roof, left of the figure
 export const AIM = new Vector3(40, 146, -330) // centre of the projected emblem, on the underside of the deck
 const LENGTH = LAMP.distanceTo(AIM) + 40
 const ANGLE = 0.12 // half-angle: an emblem about 80 m across on the clouds
@@ -26,19 +26,26 @@ function Lamp() {
     return o
   }, [])
   return (
+    <>
+    {/* stand */}
+    <mesh position={[LAMP.x, (LAMP.y + 40) / 2 - 0.2, LAMP.z]}>
+      <boxGeometry args={[0.5, LAMP.y - 40 - 0.4, 0.5]} />
+      <meshStandardMaterial color="#14181f" metalness={0.5} roughness={0.6} />
+    </mesh>
     <group position={LAMP} quaternion={obj.quaternion}>
       <group rotation-x={Math.PI / 2}>
       <mesh>
-        <cylinderGeometry args={[0.95, 0.8, 1.5, 24, 1, true]} />
-        <meshStandardMaterial color="#1d222b" metalness={0.6} roughness={0.45} side={2} />
+        <cylinderGeometry args={[0.7, 0.6, 1.2, 24, 1]} />
+        <meshStandardMaterial color="#1d222b" metalness={0.6} roughness={0.45} />
       </mesh>
       {/* lens: brighter than 1.0 so it blooms (3.8) */}
-      <mesh position-y={0.74} rotation-x={-Math.PI / 2}>
-        <circleGeometry args={[0.92, 32]} />
+      <mesh position-y={0.61} rotation-x={-Math.PI / 2}>
+        <circleGeometry args={[0.66, 32]} />
         <meshBasicMaterial color={LENS} toneMapped={false} fog={false} />
       </mesh>
       </group>
     </group>
+    </>
   )
 }
 
@@ -64,6 +71,8 @@ export default function BatSignal() {
     <>
       <primitive object={target} />
       <Lamp />
+      {/* warm spill from the lamp onto our wet roof and the parapet coping */}
+      <pointLight position={[LAMP.x, LAMP.y + 0.6, LAMP.z + 1]} color="#ffc98a" intensity={18} distance={24} decay={1.6} />
       <SpotLight
         ref={light}
         position={LAMP}
@@ -78,9 +87,9 @@ export default function BatSignal() {
         angle={ANGLE}
         penumbra={0.25}
         attenuation={LENGTH * 0.8}
-        radiusTop={0.9}
+        radiusTop={0.66}
         radiusBottom={Math.tan(ANGLE) * LENGTH}
-        opacity={0.2}
+        opacity={0.14}
       />
     </>
   )

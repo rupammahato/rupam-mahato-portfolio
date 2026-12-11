@@ -641,7 +641,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: hero on desktop; `?quality=low` query override; CHECK.
 
 ### Step 3.9: Rooftop, ledge and figure placeholder
-- Status: [ ] todo
+- Status: [x] done
 - Goal: The foreground rooftop and ledge with the placeholder figure, plus the cape wind shader ready for the real model.
 - Builds: `src/components/canvas/GothamHero/Rooftop.tsx` (procedural parapet, water tower, vents), `src/shaders/cape.ts` (vertex wind wobble, applied to the placeholder cape), placement of `FigurePlaceholder`
 - Assets needed: figure placeholder (1.20); realistic figure (1.24)

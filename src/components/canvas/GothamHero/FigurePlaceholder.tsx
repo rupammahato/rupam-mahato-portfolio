@@ -1,9 +1,10 @@
-// Stand-in for the caped figure crouched on the ledge (step 1.20) until the licensed GLB arrives (1.24).
+// Stand-in for the caped figure crouched on the ledge (step 1.20) until the realistic original figure (1.24).
 // Primitives only: an extruded front silhouette of a crouched body wrapped in a cape with a pointed hem, a low-poly
 // head and two cowl ears. About 250 triangles. Flagged with userData.placeholder; dev builds show a tag above it.
 import { Html } from '@react-three/drei'
 import type { ThreeElements } from '@react-three/fiber'
 import { Shape } from 'three'
+import { applyCapeWind } from '../../../shaders/cape.ts'
 
 const DEPTH = 0.55 // extrusion depth (front to back), metres; the figure is about 1.5 m tall crouched
 const COLOR = '#0b0d12' // flat, near-night so it reads as a silhouette against the lit sky
@@ -28,8 +29,8 @@ export default function FigurePlaceholder(props: ThreeElements['group']) {
   return (
     <group userData={{ placeholder: true }} {...props}>
       <mesh position-z={-DEPTH / 2}>
-        <extrudeGeometry args={[CAPE, { depth: DEPTH, bevelEnabled: false }]} />
-        <meshStandardMaterial color={COLOR} roughness={1} flatShading />
+        <extrudeGeometry args={[CAPE, { depth: DEPTH, bevelEnabled: false, steps: 1 }]} />
+        <meshStandardMaterial color={COLOR} roughness={1} flatShading onBeforeCompile={applyCapeWind} />
       </mesh>
       <mesh position={[0, 1.33, 0.12]}>
         <icosahedronGeometry args={[0.17, 1]} />

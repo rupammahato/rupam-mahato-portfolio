@@ -7,6 +7,7 @@ import City from './City.tsx'
 import CloudDeck from './CloudDeck.tsx'
 import PostFX from './PostFX.tsx'
 import Rain from './Rain.tsx'
+import Rooftop from './Rooftop.tsx'
 import Searchlights from './Searchlights.tsx'
 import Sky, { FOG } from './Sky.tsx'
 
@@ -21,7 +22,7 @@ export default function HeroCanvas() {
       shadows="percentage"
       dpr={quality === 'high' ? [1, 1.5] : 1}
       gl={{ antialias: false, powerPreference: 'high-performance' }}
-      camera={{ position: [0, 42, 0], rotation: [0.06, 0, 0], fov: 50, near: 0.1, far: 2500 }}
+      camera={{ position: [0, 42, 0], rotation: [0.12, 0, 0], fov: 50, near: 0.1, far: 2500 }}
       onCreated={(state) => {
         setReady(true)
         if (import.meta.env.DEV) (window as unknown as { __r3f: unknown }).__r3f = state // for scripted checks
@@ -34,6 +35,7 @@ export default function HeroCanvas() {
       <CloudDeck />
       <Rain />
       <Searchlights />
+      <Rooftop />
       <BatSignal />
       <hemisphereLight args={['#3a4a66', '#0a0c10', 0.9]} />
       <City />
