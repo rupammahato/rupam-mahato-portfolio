@@ -432,8 +432,8 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - Done when: as 1.30.
 - How to verify: as 1.30.
 
-### Step 1.33: Wire résumé links (awaiting user)
-- Status: [!] blocked: awaiting user asset
+### Step 1.33: Wire résumé links
+- Status: [x] done (Tech résumé only; you dropped the Product résumé on 2026-12-12)
 - Goal: Point the Tech and Product résumé buttons at the links you provide.
 - Builds: `profile.resumes` in `src/data/portfolio.ts` (URLs instead of local PDF paths).
 - Assets needed: 2 résumé URLs from you

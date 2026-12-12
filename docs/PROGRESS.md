@@ -2,6 +2,12 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Content: private links removed, single résumé (step 1.33)
+- Your call: the Megalith repo is private, the Membition chatbot's hosted link went to the client, and there is no Product résumé.
+- `src/data/portfolio.ts`: dropped `projects[1].github` and `projects[2].live` (absent links simply aren't shown), `profile.resumes.product` and the `resumeProduct` label. The footer shows the Tech résumé link alone. Step 1.33 is done.
+- Verified: tsc, lint and build pass; no "Product résumé" or "Available on request" left in the prerendered HTML.
+- Remaining TODOs: Formspree ID (9.2), Membition screenshot and GitHub link.
+
 ## 2026-12-12 · Step 1.28: Villain poster: Two-Face (original, symbol-based)
 - **Two-Face symbol** (`twoFaceCoin` in `poster.ts`): a close-up of an original coin on a dark wood table, scarred on one side. No real currency design.
   - Clean half: domed silver with a lit beaded rim, a top-left glint and an embossed pair of unbalanced scales (light emboss in the tone, crisp black line on top).

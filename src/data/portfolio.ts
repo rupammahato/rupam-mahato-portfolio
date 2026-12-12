@@ -22,7 +22,6 @@ export const profile = {
   contactForm: "TODO", // TODO: Formspree endpoint, e.g. https://formspree.io/f/<id> (step 9.2)
   resumes: {
     tech: "https://drive.google.com/file/d/1kZjDYSPWgXuaxUoIqsTbVDlVQ_pSzC_2/view?usp=sharing",
-    product: "TODO", // TODO: résumé link (step 1.33)
   },
 };
 
@@ -128,7 +127,6 @@ export const ui = {
     email: "Email",
     resumes: "Résumé",
     resumeTech: "Tech résumé",
-    resumeProduct: "Product résumé",
     profiles: "Profiles",
     credits: "Credits", // before the CC-BY asset list in the footer
     form: {
@@ -314,7 +312,6 @@ export const projects: Project[] = [
     stack: ["nextdotjs", "typescript", "mongodb", "jsonwebtokens", "razorpay"],
     screenshot: "/screens/megalith-website.webp",
     live: "https://megalith.co.in/",
-    github: "TODO",
   },
   {
     id: "membition-chatbot",
@@ -334,7 +331,6 @@ export const projects: Project[] = [
     ],
     stack: ["python", "openai", "pinecone", "langchain"],
     screenshot: "/screens/membition-chatbot.webp", // TODO
-    live: "TODO",
     github: "TODO",
   },
 ];

@@ -124,9 +124,6 @@ export default function Footer() {
                   <ExternalLink href={profile.resumes.tech} className="inline-flex min-h-11 items-center">
                     {t.resumeTech}
                   </ExternalLink>
-                  <ExternalLink href={profile.resumes.product} className="inline-flex min-h-11 items-center">
-                    {t.resumeProduct}
-                  </ExternalLink>
                 </dd>
               </div>
               <div>
