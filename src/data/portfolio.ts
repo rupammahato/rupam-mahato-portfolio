@@ -18,7 +18,7 @@ export const profile = {
   oneLiner:
     "I build the backend, the AI and the product behind it, from RAG pipelines and SLA engines to the unit economics that keep them alive.",
   location: "Jamshedpur · IIT Kharagpur",
-  email: "TODO@example.com", // TODO
+  email: "rupammahato593@gmail.com",
   contactForm: "TODO", // TODO: Formspree endpoint, e.g. https://formspree.io/f/<id> (step 9.2)
   resumes: {
     tech: "TODO", // TODO: résumé link (step 1.33)
@@ -293,7 +293,8 @@ export const projects: Project[] = [
     ],
     stack: ["nodedotjs", "docker", "nginx"],
     screenshot: "/screens/consistent-hashing-lb.webp", // TODO
-    github: "TODO",
+    live: "https://load-balancer-khaki.vercel.app/",
+    github: "https://github.com/rupammahato/load-balancer",
   },
   {
     id: "megalith-website",
@@ -313,7 +314,7 @@ export const projects: Project[] = [
     ],
     stack: ["nextdotjs", "typescript", "mongodb", "jsonwebtokens", "razorpay"],
     screenshot: "/screens/megalith-website.webp", // TODO
-    live: "TODO",
+    live: "https://megalith.co.in/",
     github: "TODO",
   },
   {
@@ -495,7 +496,7 @@ export const profiles: Profile[] = [
   { platform: "GitHub", villain: "Joker", handle: "rupammahato", url: "https://github.com/rupammahato", slug: "github", stats: "github" },
   { platform: "LeetCode", villain: "Riddler", handle: "DarkKnight_05", url: "https://leetcode.com/u/DarkKnight_05/", slug: "leetcode", stats: "leetcode" },
   { platform: "Codeforces", villain: "Two-Face", handle: "DarkKnight05", url: "https://codeforces.com/profile/DarkKnight05", slug: "codeforces", stats: "codeforces" },
-  { platform: "LinkedIn", villain: "Penguin", handle: "TODO", url: "TODO", slug: "linkedin" }, // icon via react-icons/Devicon
+  { platform: "LinkedIn", villain: "Penguin", handle: "rupammahato", url: "https://www.linkedin.com/in/rupammahato/", slug: "linkedin" }, // icon via react-icons/Devicon
 ];
 
 // ---------- Asset credits ----------

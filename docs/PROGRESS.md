@@ -2,6 +2,11 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Content: links from you
+- Filled in `src/data/portfolio.ts`: email, LinkedIn handle and URL (Penguin card), Megalith live link, Load Balancer live and GitHub links.
+- Verified: lint and build pass, and all five values appear in the prerendered `dist/index.html`.
+- Need from you: Formspree form ID, 2 résumé links, 3 screenshots, Megalith GitHub link (or say it stays private), Membition live and GitHub links (or say they stay private).
+
 ## 2026-12-12 · Step 1.25: Realistic armoured car (built in code)
 - **Your choice:** option (a), so it is built in code with nothing downloaded and no licence to credit. It is an original design, not any film or comic car.
 - **Shell** (`carBody.ts`): lofted from a cross-section every 5 cm along the car, giving one smooth surface:
