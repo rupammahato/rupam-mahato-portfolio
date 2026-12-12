@@ -1,0 +1,601 @@
+// Aged "wanted" posters for the Rogues Gallery (1.26–1.29), drawn on a canvas in the styleguide and exported as
+// public/posters/<villain>.webp. Each one is a print on worn paper: a black ink and one faded spot ink (slightly out of
+// register), a halftoned illustration built around a symbol, then folds, stains, tape and a torn corner. The words come
+// from the content file; a symbol is original line art plus a tone map, never a character likeness. Seeded, so an
+// export is repeatable. Browser only (canvas + loaded web fonts).
+import { seeded } from '../random.ts'
+
+export const POSTER_W = 800
+export const POSTER_H = 1100
+const BOX = { x: 100, y: 278, w: 600, h: 556 } // the illustration's frame
+const INK = '#1f1a16'
+const SPOT = '#a3322a'
+
+type Ctx = CanvasRenderingContext2D
+type Rand = () => number
+// tone / spotTone: darkness maps (black = full ink) that get halftoned; ink / spot: solid line art. All BOX-sized.
+type Layers = { tone: Ctx; spotTone: Ctx; ink: Ctx; spot: Ctx; rand: Rand }
+export type PosterText = { headline: string; name: string; alias: string }
+export type PosterSymbol = keyof typeof posterSymbols
+
+const layer = (w: number, h: number, fill?: string) => {
+  const c = document.createElement('canvas')
+  c.width = w
+  c.height = h
+  const ctx = c.getContext('2d', { willReadFrequently: true })!
+  if (fill) {
+    ctx.fillStyle = fill
+    ctx.fillRect(0, 0, w, h)
+  }
+  return ctx
+}
+const gray = (dark: number, a = 1) => {
+  const v = Math.round(255 * (1 - dark))
+  return `rgba(${v},${v},${v},${a})`
+}
+
+// Amplitude-modulated dots on a grid rotated by `angle`, radius ∝ √darkness, so dot area tracks tone.
+function halftone(src: Ctx, dst: Ctx, cell: number, angle: number, ox: number, oy: number) {
+  const { width: w, height: h } = src.canvas
+  const d = src.getImageData(0, 0, w, h).data
+  const [c, s, R] = [Math.cos(angle), Math.sin(angle), Math.hypot(w, h) / 2]
+  const dots = new Path2D()
+  for (let i = -R; i < R; i += cell)
+    for (let j = -R; j < R; j += cell) {
+      const x = w / 2 + i * c - j * s
+      const y = h / 2 + i * s + j * c
+      if (x < 0 || y < 0 || x >= w || y >= h) continue
+      const dark = 1 - d[(Math.floor(y) * w + Math.floor(x)) * 4] / 255
+      if (dark < 0.04) continue
+      const r = cell * 0.72 * Math.sqrt(dark)
+      dots.moveTo(ox + x + r, oy + y)
+      dots.arc(ox + x, oy + y, r, 0, Math.PI * 2)
+    }
+  dst.fill(dots)
+}
+
+// Worn letterpress: specks, soft bald patches and scratches knocked out of an ink layer.
+function distress(ctx: Ctx, rand: Rand, amount: number) {
+  const { width: w, height: h } = ctx.canvas
+  ctx.save()
+  ctx.globalCompositeOperation = 'destination-out'
+  for (let i = 0; i < 4000 * amount; i++) {
+    ctx.globalAlpha = 0.4 + rand() * 0.6
+    ctx.beginPath()
+    ctx.arc(rand() * w, rand() * h, 0.4 + rand() * rand() * 2.2, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  for (let i = 0; i < 26 * amount; i++) {
+    const [x, y, r] = [rand() * w, rand() * h, 20 + rand() * 70]
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r)
+    g.addColorStop(0, `rgba(0,0,0,${0.12 + rand() * 0.25})`)
+    g.addColorStop(1, 'rgba(0,0,0,0)')
+    ctx.globalAlpha = 1
+    ctx.fillStyle = g
+    ctx.fillRect(x - r, y - r, 2 * r, 2 * r)
+  }
+  ctx.lineCap = 'round'
+  for (let i = 0; i < 14 * amount; i++) {
+    const [x, y, a, l] = [rand() * w, rand() * h, rand() * Math.PI, 20 + rand() * 110]
+    ctx.globalAlpha = 0.5 + rand() * 0.5
+    ctx.lineWidth = 0.6 + rand() * 0.8
+    ctx.beginPath()
+    ctx.moveTo(x, y)
+    ctx.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l)
+    ctx.stroke()
+  }
+  ctx.restore()
+}
+
+// Text squeezed horizontally (a condensed wood-type look) and shrunk further if it would overflow maxW.
+function squeezed(ctx: Ctx, text: string, font: string, x: number, y: number, maxW: number, squeeze: number, spacing = 0) {
+  ctx.save()
+  ctx.font = font
+  ctx.letterSpacing = `${spacing}px`
+  ctx.textAlign = 'center'
+  const w = ctx.measureText(text).width * squeeze
+  ctx.translate(x, y)
+  ctx.scale(Math.min(squeeze, (squeeze * maxW) / w), 1)
+  ctx.fillText(text, 0, 0)
+  ctx.restore()
+}
+
+// A jagged crack from a to b with a few side branches, as point lists.
+function crack(rand: Rand, a: [number, number], b: [number, number], branches: number) {
+  const walk = (p: [number, number], q: [number, number], jit: number) => {
+    const n = Math.max(3, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 18))
+    const pts: [number, number][] = [p]
+    for (let i = 1; i < n; i++) {
+      const t = i / n
+      pts.push([p[0] + (q[0] - p[0]) * t + (rand() - 0.5) * jit, p[1] + (q[1] - p[1]) * t + (rand() - 0.5) * jit])
+    }
+    pts.push(q)
+    return pts
+  }
+  const main = walk(a, b, 22)
+  const out = [main]
+  for (let i = 0; i < branches; i++) {
+    const p = main[1 + Math.floor(rand() * (main.length - 2))]
+    const ang = rand() * Math.PI * 2
+    const l = 30 + rand() * 60
+    out.push(walk(p, [p[0] + Math.cos(ang) * l, p[1] + Math.sin(ang) * l], 12))
+  }
+  return out
+}
+const polyline = (ctx: Ctx, pts: [number, number][]) => {
+  ctx.beginPath()
+  pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)))
+}
+
+// 1.26 Joker (GitHub): a worn joker playing card, tilted on a dark backdrop: jester's cap, a wide grin with teeth,
+// red lips and caps, a crack running through the grin and chipped edges. "JOKER" in the corners is the card's own index.
+function jokerCard({ tone, spotTone, ink, spot, rand }: Layers) {
+  const [cw, ch, r] = [320, 450, 20]
+  const card = (ctx: Ctx) => {
+    ctx.translate(300, 282)
+    ctx.rotate(-0.13)
+  }
+
+  // Backdrop: lit from the upper left, with faint mugshot height lines.
+  const bg = tone.createRadialGradient(200, 150, 40, 260, 260, 520)
+  bg.addColorStop(0, gray(0.38))
+  bg.addColorStop(1, gray(0.86))
+  tone.fillStyle = bg
+  tone.fillRect(0, 0, BOX.w, BOX.h)
+  for (let y = 46; y < BOX.h; y += 56) {
+    tone.fillStyle = gray(0.22, 0.55)
+    tone.fillRect(0, y, BOX.w, 3)
+  }
+
+  tone.save()
+  card(tone)
+  tone.filter = 'blur(14px)'
+  tone.fillStyle = gray(1, 0.85)
+  tone.beginPath()
+  tone.roundRect(-cw / 2 + 12, -ch / 2 + 18, cw, ch, r)
+  tone.fill()
+  tone.filter = 'none'
+  const face = tone.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2)
+  face.addColorStop(0, gray(0))
+  face.addColorStop(1, gray(0.17))
+  tone.fillStyle = face
+  tone.beginPath()
+  tone.roundRect(-cw / 2, -ch / 2, cw, ch, r)
+  tone.fill()
+  tone.clip()
+  for (let i = 0; i < 9; i++) {
+    const [x, y, rr] = [(rand() - 0.5) * cw, (rand() > 0.5 ? 1 : -1) * (ch / 2 - rand() * 60), 30 + rand() * 50]
+    const g = tone.createRadialGradient(x, y, 0, x, y, rr)
+    g.addColorStop(0, gray(0.4, 0.35))
+    g.addColorStop(1, gray(0.4, 0))
+    tone.fillStyle = g
+    tone.fillRect(x - rr, y - rr, 2 * rr, 2 * rr)
+  }
+  tone.restore()
+
+  // Jester's cap: three points with bells; the outer two red, the middle one black (as halftone fills).
+  const cap = (ctx: Ctx) => {
+    ctx.beginPath()
+    ctx.moveTo(-72, -34)
+    ctx.quadraticCurveTo(-100, -70, -122, -118)
+    ctx.quadraticCurveTo(-70, -95, -28, -42)
+    ctx.closePath()
+    ctx.moveTo(72, -34)
+    ctx.quadraticCurveTo(100, -70, 122, -118)
+    ctx.quadraticCurveTo(70, -95, 28, -42)
+    ctx.closePath()
+  }
+  const capMid = (ctx: Ctx) => {
+    ctx.beginPath()
+    ctx.moveTo(-34, -40)
+    ctx.quadraticCurveTo(-18, -100, 0, -156)
+    ctx.quadraticCurveTo(18, -100, 34, -40)
+    ctx.closePath()
+  }
+  const capBand = (ctx: Ctx) => {
+    ctx.beginPath()
+    ctx.roundRect(-78, -42, 156, 22, 8)
+  }
+  // Grin: the upper lip y at x (a quadratic from (-115,40) via (0,95) to (115,40)).
+  const mouth = (ctx: Ctx) => {
+    ctx.beginPath()
+    ctx.moveTo(-115, 40)
+    ctx.quadraticCurveTo(0, 182, 115, 40)
+    ctx.quadraticCurveTo(0, 95, -115, 40)
+    ctx.closePath()
+  }
+  const lipY = (x: number) => {
+    const t = (x / 115 + 1) / 2
+    return 40 * (1 - t) ** 2 + 2 * 95 * t * (1 - t) + 40 * t * t
+  }
+
+  spotTone.save()
+  card(spotTone)
+  spotTone.fillStyle = gray(0.62)
+  cap(spotTone)
+  spotTone.fill()
+  for (const sx of [-1, 1]) {
+    const g = spotTone.createRadialGradient(sx * 118, 46, 0, sx * 118, 46, 46)
+    g.addColorStop(0, gray(0.3))
+    g.addColorStop(1, gray(0.3, 0))
+    spotTone.fillStyle = g
+    spotTone.fillRect(sx * 118 - 46, 0, 92, 92)
+  }
+  spotTone.restore()
+  tone.save()
+  card(tone)
+  tone.fillStyle = gray(0.7)
+  capMid(tone)
+  tone.fill()
+  tone.restore()
+
+  // Line art.
+  ink.save()
+  card(ink)
+  ink.strokeStyle = ink.fillStyle = INK
+  ink.lineJoin = ink.lineCap = 'round'
+  ink.lineWidth = 3
+  ink.beginPath()
+  ink.roundRect(-cw / 2, -ch / 2, cw, ch, r)
+  ink.stroke()
+  ink.lineWidth = 1.5
+  ink.beginPath()
+  ink.roundRect(-130, -190, 260, 380, 8)
+  ink.stroke()
+  ink.font = '800 19px Montserrat'
+  ink.textAlign = 'center'
+  for (const flip of [0, Math.PI]) {
+    ink.save()
+    ink.rotate(flip)
+    ;[...'JOKER'].forEach((ch, i) => ink.fillText(ch, -145, -196 + i * 20))
+    ink.restore()
+  }
+  ink.lineWidth = 2.5
+  cap(ink)
+  ink.stroke()
+  capMid(ink)
+  ink.stroke()
+  ink.fillStyle = '#fff'
+  capBand(ink)
+  ink.fill()
+  ink.fillStyle = INK
+  ink.stroke()
+  for (const [x, y] of [[-122, -118], [0, -156], [122, -118]]) {
+    ink.beginPath()
+    ink.arc(x, y - 8, 9, 0, Math.PI * 2)
+    ink.stroke()
+    ink.beginPath()
+    ink.arc(x, y - 6, 2.2, 0, Math.PI * 2)
+    ink.fill()
+  }
+  // Mouth: solid black, the upper teeth knocked back to paper, then the gaps between teeth.
+  mouth(ink)
+  ink.fill()
+  ink.save()
+  mouth(ink)
+  ink.clip()
+  ink.globalCompositeOperation = 'destination-out'
+  ink.beginPath()
+  ink.moveTo(-115, 40)
+  ink.quadraticCurveTo(0, 95, 115, 40)
+  ink.lineTo(115, 68)
+  ink.quadraticCurveTo(0, 123, -115, 68)
+  ink.closePath()
+  ink.fill()
+  ink.globalCompositeOperation = 'source-over'
+  ink.lineWidth = 2.2
+  for (let x = -96; x <= 96; x += 19.2) {
+    ink.beginPath()
+    ink.moveTo(x, lipY(x) - 2)
+    ink.lineTo(x, lipY(x) + 30)
+    ink.stroke()
+  }
+  ink.restore()
+  ink.lineWidth = 2.5
+  for (const sx of [-1, 1]) {
+    ink.beginPath()
+    ink.moveTo(sx * 115, 40)
+    ink.quadraticCurveTo(sx * 136, 40, sx * 138, 16)
+    ink.stroke()
+  }
+  ink.restore()
+
+  spot.save()
+  card(spot)
+  spot.strokeStyle = SPOT
+  spot.lineJoin = spot.lineCap = 'round'
+  spot.lineWidth = 11
+  mouth(spot)
+  spot.stroke()
+  spot.restore()
+
+  // Crack through the card and the grin: a dark groove in the tone, a black line with a paper-white lip beside it.
+  const cracks = crack(rand, [cw / 2 - 40, -ch / 2], [-cw / 2 + 70, ch / 2], 4)
+  for (const ctx of [tone, ink, spot]) {
+    ctx.save()
+    card(ctx)
+    ctx.beginPath()
+    ctx.roundRect(-cw / 2, -ch / 2, cw, ch, r)
+    ctx.clip()
+    ctx.lineJoin = ctx.lineCap = 'round'
+    for (const pts of cracks) {
+      if (ctx === tone) {
+        ctx.filter = 'blur(3px)'
+        ctx.strokeStyle = gray(0.55)
+        ctx.lineWidth = 7
+        polyline(ctx, pts)
+        ctx.stroke()
+        ctx.filter = 'none'
+        continue
+      }
+      ctx.globalCompositeOperation = 'destination-out'
+      ctx.lineWidth = 3
+      ctx.translate(1.6, 1.2)
+      polyline(ctx, pts)
+      ctx.stroke()
+      ctx.translate(-1.6, -1.2)
+      if (ctx === ink) {
+        ctx.globalCompositeOperation = 'source-over'
+        ctx.strokeStyle = INK
+        ctx.lineWidth = 2
+        polyline(ctx, pts)
+        ctx.stroke()
+      }
+    }
+    ctx.restore()
+  }
+
+  // Chipped edges: bites out of the card's ink all round its outline.
+  ink.save()
+  card(ink)
+  ink.globalCompositeOperation = 'destination-out'
+  for (let i = 0; i < 90; i++) {
+    const t = rand() * 2 * (cw + ch)
+    const [x, y] =
+      t < cw ? [t - cw / 2, -ch / 2] : t < cw + ch ? [cw / 2, t - cw - ch / 2] : t < 2 * cw + ch ? [cw / 2 - (t - cw - ch), ch / 2] : [-cw / 2, ch / 2 - (t - 2 * cw - ch)]
+    ink.beginPath()
+    ink.arc(x, y, 1 + rand() * 3, 0, Math.PI * 2)
+    ink.fill()
+  }
+  ink.restore()
+}
+
+export const posterSymbols = { joker: jokerCard }
+
+export function drawPoster(symbol: PosterSymbol, text: PosterText, seed: number): HTMLCanvasElement {
+  const rand = seeded(seed)
+  const [W, H] = [POSTER_W, POSTER_H]
+  const out = layer(W, H)
+
+  // Paper: warm stock, mottled, foxed.
+  out.fillStyle = '#d5c7a4'
+  out.fillRect(0, 0, W, H)
+  for (let i = 0; i < 90; i++) {
+    const [x, y, r] = [rand() * W, rand() * H, 60 + rand() * 260]
+    const g = out.createRadialGradient(x, y, 0, x, y, r)
+    g.addColorStop(0, rand() > 0.45 ? `rgba(120,85,35,${0.03 + rand() * 0.06})` : `rgba(255,248,228,${0.04 + rand() * 0.07})`)
+    g.addColorStop(1, 'rgba(0,0,0,0)')
+    out.fillStyle = g
+    out.fillRect(x - r, y - r, 2 * r, 2 * r)
+  }
+  for (let i = 0; i < 45; i++) {
+    const [x, y] = [rand() * W, rand() * H]
+    for (let k = 0; k < 2 + rand() * 5; k++) {
+      out.fillStyle = `rgba(135,85,35,${0.12 + rand() * 0.25})`
+      out.beginPath()
+      out.arc(x + (rand() - 0.5) * 8, y + (rand() - 0.5) * 8, 0.6 + rand() * 2.6, 0, Math.PI * 2)
+      out.fill()
+    }
+  }
+
+  // Black plate: frame, headline, rules, the halftoned illustration and its line art, the name and alias.
+  const ink = layer(W, H)
+  const spot = layer(W, H)
+  ink.fillStyle = ink.strokeStyle = INK
+  spot.fillStyle = spot.strokeStyle = SPOT
+  ink.lineWidth = 6
+  ink.strokeRect(36, 36, W - 72, H - 72)
+  ink.lineWidth = 2
+  ink.strokeRect(50, 50, W - 100, H - 100)
+  squeezed(ink, text.headline.toUpperCase(), '900 168px Montserrat', W / 2, 212, W - 150, 0.8, 4)
+  ink.fillRect(80, 234, W - 160, 6)
+  ink.fillRect(80, 248, W - 160, 2)
+
+  const sym: Layers = {
+    tone: layer(BOX.w, BOX.h, '#fff'),
+    spotTone: layer(BOX.w, BOX.h, '#fff'),
+    ink: layer(BOX.w, BOX.h),
+    spot: layer(BOX.w, BOX.h),
+    rand,
+  }
+  posterSymbols[symbol](sym)
+  for (const [ctx, tone, line, angle, dx, dy] of [
+    [ink, sym.tone, sym.ink, Math.PI / 4, 0, 0],
+    [spot, sym.spotTone, sym.spot, Math.PI / 12, 2.5, 1.5], // spot plate slightly out of register
+  ] as const) {
+    ctx.save()
+    ctx.beginPath()
+    ctx.rect(BOX.x + dx, BOX.y + dy, BOX.w, BOX.h)
+    ctx.clip()
+    halftone(tone, ctx, 6.5, angle, BOX.x + dx, BOX.y + dy)
+    ctx.drawImage(line.canvas, BOX.x + dx, BOX.y + dy)
+    ctx.restore()
+  }
+  ink.lineWidth = 5
+  ink.strokeRect(BOX.x, BOX.y, BOX.w, BOX.h)
+
+  squeezed(ink, text.name.toUpperCase(), '900 104px Montserrat', W / 2, 950, W - 170, 0.86, 2)
+  ink.fillRect(110, 980, W - 220, 2)
+  squeezed(ink, text.alias.toUpperCase(), '600 30px "JetBrains Mono"', W / 2, 1022, W - 200, 1, 8)
+
+  // Wear: specks and bald patches, worse along the two folds.
+  const folds = { x: W / 2 + (rand() - 0.5) * 16, y: H / 2 + 20 + (rand() - 0.5) * 16 }
+  for (const ctx of [ink, spot]) {
+    distress(ctx, rand, ctx === ink ? 1 : 0.6)
+    ctx.save()
+    ctx.globalCompositeOperation = 'destination-out'
+    for (let i = 0; i < 900; i++) {
+      const g = (rand() + rand() + rand() - 1.5) * 5
+      const along = rand()
+      ctx.beginPath()
+      if (i % 2) ctx.arc(folds.x + g, along * H, 0.6 + rand() * 1.6, 0, Math.PI * 2)
+      else ctx.arc(along * W, folds.y + g, 0.6 + rand() * 1.6, 0, Math.PI * 2)
+      ctx.fill()
+    }
+    ctx.restore()
+  }
+
+  // Print: ink sits in the paper (multiply), a touch soft.
+  out.save()
+  out.globalCompositeOperation = 'multiply'
+  out.filter = 'blur(0.4px)'
+  out.globalAlpha = 0.85
+  out.drawImage(spot.canvas, 0, 0)
+  out.globalAlpha = 0.93
+  out.drawImage(ink.canvas, 0, 0)
+  out.filter = 'none'
+  out.globalAlpha = 1
+
+  // Stains: a coffee ring and a tide mark.
+  for (const [x, y, r] of [
+    [W - 150 + rand() * 40, 120 + rand() * 60, 70 + rand() * 20],
+    [150 + rand() * 60, H - 230 + rand() * 50, 110 + rand() * 30],
+  ]) {
+    out.fillStyle = 'rgba(150,100,40,0.06)'
+    out.beginPath()
+    out.arc(x, y, r, 0, Math.PI * 2)
+    out.fill()
+    for (let k = 0; k < 5; k++) {
+      out.strokeStyle = `rgba(125,80,30,${0.06 + rand() * 0.1})`
+      out.lineWidth = 1.5 + rand() * 4
+      const a0 = rand() * Math.PI * 2
+      out.beginPath()
+      out.arc(x + (rand() - 0.5) * 4, y + (rand() - 0.5) * 4, r - rand() * 4, a0, a0 + Math.PI * (1.2 + rand() * 0.8))
+      out.stroke()
+    }
+  }
+
+  // Folds: a shaded half, a dark groove and a light ridge.
+  const shade = out.createLinearGradient(folds.x, 0, folds.x + 120, 0)
+  shade.addColorStop(0, 'rgba(90,65,30,0.12)')
+  shade.addColorStop(1, 'rgba(90,65,30,0)')
+  out.fillStyle = shade
+  out.fillRect(folds.x, 0, 120, H)
+  const shadeY = out.createLinearGradient(0, folds.y, 0, folds.y - 100)
+  shadeY.addColorStop(0, 'rgba(90,65,30,0.1)')
+  shadeY.addColorStop(1, 'rgba(90,65,30,0)')
+  out.fillStyle = shadeY
+  out.fillRect(0, folds.y - 100, W, 100)
+  out.restore()
+  const fold = (vertical: boolean) => {
+    for (const [off, style, lw] of [
+      [0, 'rgba(70,48,20,0.32)', 1.6],
+      [1.8, 'rgba(255,250,232,0.4)', 1.8],
+    ] as const) {
+      out.strokeStyle = style
+      out.lineWidth = lw
+      out.beginPath()
+      for (let t = 0; t <= 1.001; t += 0.05) {
+        const j = (rand() - 0.5) * 1.6 + off
+        if (vertical) out.lineTo(folds.x + j, t * H)
+        else out.lineTo(t * W, folds.y + j)
+      }
+      out.stroke()
+    }
+  }
+  fold(true)
+  fold(false)
+
+  // Edges: browned and burnt-in.
+  out.save()
+  out.globalCompositeOperation = 'multiply'
+  const vig = out.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.72)
+  vig.addColorStop(0, 'rgba(255,255,255,1)')
+  vig.addColorStop(1, 'rgba(150,105,50,1)')
+  out.fillStyle = vig
+  out.fillRect(0, 0, W, H)
+  for (const [x0, y0, x1, y1] of [
+    [0, 0, 60, 0],
+    [W, 0, W - 60, 0],
+    [0, 0, 0, 60],
+    [0, H, 0, H - 60],
+  ]) {
+    const e = out.createLinearGradient(x0, y0, x1, y1)
+    e.addColorStop(0, 'rgba(140,95,45,1)')
+    e.addColorStop(1, 'rgba(255,255,255,1)')
+    out.fillStyle = e
+    out.fillRect(0, 0, W, H)
+  }
+  out.restore()
+
+  // Grain.
+  const img = out.getImageData(0, 0, W, H)
+  for (let i = 0; i < img.data.length; i += 4) {
+    const n = (rand() - 0.5) * 9
+    img.data[i] += n
+    img.data[i + 1] += n
+    img.data[i + 2] += n
+  }
+  out.putImageData(img, 0, 0)
+
+  // Torn outline with the bottom-right corner ripped away; everything outside it is transparent.
+  const m = 8
+  const edge: [number, number][] = []
+  const run = (x0: number, y0: number, x1: number, y1: number, jit: number) => {
+    const n = Math.round(Math.hypot(x1 - x0, y1 - y0) / 7)
+    for (let i = 0; i < n; i++) edge.push([x0 + ((x1 - x0) * i) / n + (rand() - 0.5) * jit, y0 + ((y1 - y0) * i) / n + (rand() - 0.5) * jit])
+  }
+  run(m, m, W - m, m, 3)
+  run(W - m, m, W - m, H - 128, 3)
+  const tearFrom = edge.length
+  run(W - m, H - 128, W - 158, H - m, 14)
+  const tearTo = edge.length
+  run(W - 158, H - m, m, H - m, 3)
+  run(m, H - m, m, m, 3)
+  out.save()
+  out.globalCompositeOperation = 'destination-in'
+  out.fillStyle = '#000'
+  polyline(out, edge)
+  out.closePath()
+  out.fill()
+  out.restore()
+  out.strokeStyle = 'rgba(240,230,205,0.9)' // fibres where it tore
+  out.lineWidth = 3
+  polyline(out, edge.slice(tearFrom, tearTo + 1))
+  out.stroke()
+
+  // Yellowed tape over the two top corners, running off the paper.
+  for (const [x, y, a] of [
+    [48, 46, -0.72 + rand() * 0.15],
+    [W - 50, 44, 0.7 + rand() * 0.15],
+  ]) {
+    out.save()
+    out.translate(x, y)
+    out.rotate(a)
+    out.fillStyle = 'rgba(226,212,160,0.55)'
+    out.fillRect(-70, -20, 140, 40)
+    out.strokeStyle = 'rgba(170,150,100,0.5)'
+    out.lineWidth = 1
+    out.strokeRect(-70, -20, 140, 40)
+    for (let k = 0; k < 4; k++) {
+      out.strokeStyle = 'rgba(255,255,240,0.25)'
+      out.beginPath()
+      const yy = -14 + rand() * 28
+      out.moveTo(-60 + rand() * 30, yy)
+      out.lineTo(20 + rand() * 40, yy + (rand() - 0.5) * 6)
+      out.stroke()
+    }
+    out.restore()
+  }
+  return out.canvas
+}
+
+// Encode as WebP at the highest quality that fits the byte budget (default 150 KB).
+export function posterWebp(canvas: HTMLCanvasElement, budget = 150_000) {
+  let url = ''
+  for (let q = 0.86; q >= 0.4; q -= 0.04) {
+    url = canvas.toDataURL('image/webp', q)
+    if (url.length * 0.75 <= budget) break
+  }
+  return url
+}

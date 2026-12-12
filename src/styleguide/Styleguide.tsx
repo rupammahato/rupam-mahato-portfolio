@@ -12,7 +12,7 @@ import Sparkline from '../components/ui/Sparkline.tsx'
 import StatBlock from '../components/ui/StatBlock.tsx'
 import TechList from '../components/ui/TechList.tsx'
 import TechIcon from '../components/ui/TechIcon.tsx'
-import { experience, profile, profiles, projects } from '../data/portfolio.ts'
+import { experience, profile, profiles, projects, ui } from '../data/portfolio.ts'
 import { contrast } from '../lib/color.ts'
 import { token } from '../lib/token.ts'
 import * as rain from '../lib/audio/rain.ts'
@@ -20,6 +20,7 @@ import * as thunder from '../lib/audio/thunder.ts'
 import { emblem } from '../lib/emblem.ts'
 import { cloudTextureUrl } from '../lib/textures/cloud.ts'
 import { goboTexture } from '../lib/textures/gobo.ts'
+import { drawPoster, posterSymbols, posterWebp, type PosterSymbol } from '../lib/textures/poster.ts'
 import { screenPlaceholderTexture } from '../lib/textures/screenPlaceholder.ts'
 import { glyphs } from '../lib/glyphs.ts'
 import { resolveIcon, usedIcons } from '../lib/icons.ts'
@@ -516,6 +517,7 @@ export default function Styleguide() {
       <Typography />
       <SpaceAndShape />
       <Primitives />
+      <Posters />
       <Emblem />
       <AppIcons />
       <Cursor />
@@ -527,5 +529,46 @@ export default function Styleguide() {
       <Glyphs />
       <Icons />
     </main>
+  )
+}
+
+// Wanted posters (1.26–1.29): drawn from the content file's words once the fonts load. "Export" saves the WebP (highest
+// quality under 150 KB); commit it as public/posters/<villain>.webp. Re-export if a villain, platform or label changes.
+function Posters() {
+  const [posters, setPosters] = useState<{ key: string; url: string; kb: number }[]>([])
+  useEffect(() => {
+    let live = true
+    Promise.all(['900 100px Montserrat', '800 19px Montserrat', '600 30px "JetBrains Mono"'].map((f) => document.fonts.load(f))).then(() => {
+      if (!live) return
+      setPosters(
+        profiles.flatMap((p, i) => {
+          const key = p.villain.toLowerCase()
+          if (!(key in posterSymbols)) return []
+          const text = { headline: ui.rogues.wanted, name: p.villain, alias: `${ui.rogues.alias} ${p.platform}` }
+          const url = posterWebp(drawPoster(key as PosterSymbol, text, 1260 + i))
+          return [{ key, url, kb: Math.round((url.length * 0.75) / 1024) }]
+        }),
+      )
+    })
+    return () => {
+      live = false
+    }
+  }, [])
+  return (
+    <Panel title="Wanted posters (canvas)">
+      <div className="flex flex-wrap gap-6">
+        {posters.map((p) => (
+          <figure key={p.key} className="space-y-2">
+            <img id={`poster-${p.key}`} src={p.url} width={400} height={550} alt={`${p.key} poster`} />
+            <figcaption className="font-mono text-sm text-muted">
+              {p.key}.webp · {p.kb} KB ·{' '}
+              <a href={p.url} download={`${p.key}.webp`} className="text-signal underline">
+                Export
+              </a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </Panel>
   )
 }

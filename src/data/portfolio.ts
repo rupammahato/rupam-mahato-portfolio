@@ -489,10 +489,11 @@ export type Profile = {
   url: string;
   slug: string;
   stats?: "github" | "leetcode" | "codeforces"; // which /api/stats/* endpoint feeds the poster's back (8.5); none: link only
+  poster?: { src: string; alt: string }; // public/posters/<villain>.webp, drawn in the styleguide (1.26–1.29); none: placeholder
 };
 
 export const profiles: Profile[] = [
-  { platform: "GitHub", villain: "Joker", handle: "rupammahato", url: "https://github.com/rupammahato", slug: "github", stats: "github" },
+  { platform: "GitHub", villain: "Joker", handle: "rupammahato", url: "https://github.com/rupammahato", slug: "github", stats: "github", poster: { src: "/posters/joker.webp", alt: "Aged wanted poster: a cracked joker playing card with a jester's cap and a wide red grin." } }, // DRAFT: poster alt text
   { platform: "LeetCode", villain: "Riddler", handle: "DarkKnight_05", url: "https://leetcode.com/u/DarkKnight_05/", slug: "leetcode", stats: "leetcode" },
   { platform: "Codeforces", villain: "Two-Face", handle: "DarkKnight05", url: "https://codeforces.com/profile/DarkKnight05", slug: "codeforces", stats: "codeforces" },
   { platform: "LinkedIn", villain: "Penguin", handle: "rupammahato", url: "https://www.linkedin.com/in/rupammahato/", slug: "linkedin" }, // icon via react-icons/Devicon

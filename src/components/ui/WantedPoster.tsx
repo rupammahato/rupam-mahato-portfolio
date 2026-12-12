@@ -10,10 +10,22 @@ const t = ui.rogues
 
 type Props = { profile: Profile; stats?: ReactNode }
 
-// Placeholder "wanted" poster (2.9) until the symbol posters of 1.26–1.29: paper, WANTED, an original
-// question-mark silhouette and the villain's name. The back has the platform logo, handle, live stats (8.5, only for
-// profiles with a stats source) and link.
+// Front: the profile's printed poster (1.26–1.29; torn edges are transparent, so the shadow follows them), else the
+// placeholder (2.9): paper, WANTED, an original question-mark silhouette and the villain's name. The back has the
+// platform logo, handle, live stats (8.5, only for profiles with a stats source) and link.
 function Front({ profile: p }: Props) {
+  if (p.poster)
+    return (
+      <img
+        src={p.poster.src}
+        alt={p.poster.alt}
+        width={800}
+        height={1100}
+        loading="lazy"
+        decoding="async"
+        className="size-full drop-shadow-xl"
+      />
+    )
   return (
     <div className="flex size-full flex-col items-center rounded-card border-4 border-double border-night/70 bg-[color-mix(in_oklab,var(--color-text)_86%,var(--color-sodium))] p-4 text-center text-night">
       <p className="font-display text-3xl font-extrabold tracking-[0.12em] uppercase">{t.wanted}</p>
@@ -84,7 +96,7 @@ export default function WantedPoster(props: Props) {
   if (!hydrated)
     return (
       <div className="space-y-3">
-        <div className="aspect-3/4">
+        <div className="aspect-8/11">
           <Front {...props} />
         </div>
         <Back {...props} />
@@ -109,7 +121,7 @@ export default function WantedPoster(props: Props) {
       onFocus={(e) => e.target.matches('a') && setFlipped(true)}
       className="group"
     >
-      <div className="aspect-3/4 [perspective:1200px]">
+      <div className="aspect-8/11 [perspective:1200px]">
         <div
           ref={layer}
           className="size-full transition-transform duration-500 ease-noir [transform-style:preserve-3d] [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] data-[tilting=true]:duration-100 data-[tilting=true]:ease-linear motion-reduce:transform-none!"

@@ -2,6 +2,18 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 1.26: Villain poster: Joker (original, symbol-based)
+- **`src/lib/textures/poster.ts`**: a canvas renderer for all four posters (1.27–1.29 only add a symbol). 800×1100, seeded so re-exports match:
+  - **Paper:** warm stock, mottling, foxing, a coffee ring and a tide mark, two folds (shaded half, groove and ridge), browned edges, grain, a torn-off bottom-right corner (transparent) and yellowed tape on the top corners.
+  - **Print:** a black plate and a faded red spot plate, the red slightly out of register; ink multiplied into the paper and worn (specks, bald patches, scratches, extra wear along the folds).
+  - **Words:** WANTED, the villain and "a.k.a. <platform>", taken from the content file (`ui.rogues`, `profiles`) in Montserrat and JetBrains Mono.
+  - **Joker symbol:** an original joker playing card, tilted on a dark backdrop with faint height lines. Jester's cap with bells, a wide grin with teeth and red lips, "JOKER" corner indices, a crack through the grin and chipped edges. Shading is halftoned (45° black, 15° red); the line art stays solid. No character likeness.
+- **Styleguide:** new "Wanted posters (canvas)" panel draws each poster once the fonts load and offers Export (WebP at the highest quality under 150 KB). Re-export if a villain, platform or label changes.
+- `public/posters/joker.webp`: 136.7 KB (budget 150). Encoded in headless Chrome from the panel (no new tool).
+- **Data:** `Profile.poster?: { src, alt }`; Joker has one. **`WantedPoster`**: shows the image when set (lazy, async, width/height, drop shadow that follows the torn edge), else the placeholder. Cards are now 8:11 to match the print.
+- Verified: tsc, lint and build pass; the prerendered HTML has the poster `<img>` with its alt text; screenshot of the Rogues Gallery shows the poster next to the three placeholders.
+- Need from you: approve or reword the DRAFT poster alt text in `profiles`.
+
 ## 2026-12-12 · Steps 1.30 + 1.31: Load Balancer and Megalith screenshots
 - From your 3 screenshots: Load Balancer uses the Ring Console view (controls + hash ring), cropped from the left edge so the stats panel isn't sliced; Megalith is cropped from the left so the logo and nav stay whole. The Ring Console landing page is unused.
 - `public/screens/`: `consistent-hashing-lb.webp` 19.5 KB + `-800` 8.5 KB; `megalith-website.webp` 84.5 KB + `-800` 35.8 KB (budgets 250 / 80 KB). Cropped to 16:10 and encoded at q 0.85 with headless Chrome's canvas (no new tool).

@@ -370,7 +370,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: Experience section on desktop; CHECK.
 
 ### Step 1.26: Villain poster: Joker (original, symbol-based)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: A realistic aged "wanted" poster for the GitHub card, built around a symbol (a worn joker playing card with a cracked grin), not the character's likeness.
 - Builds: `public/posters/joker.webp` (800×1100, quality ~80), drawn on a canvas in the styleguide (aged paper, halftone print, grime, creases) and exported like the app icon (1.15); `poster` field wired in data.
 - Assets needed: none, or a CC0 paper/grime texture
