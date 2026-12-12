@@ -291,7 +291,7 @@ export const projects: Project[] = [
       { value: "0%", label: "errors (from 3.7%)" },
     ],
     stack: ["nodedotjs", "docker", "nginx"],
-    screenshot: "/screens/consistent-hashing-lb.webp", // TODO
+    screenshot: "/screens/consistent-hashing-lb.webp",
     live: "https://load-balancer-khaki.vercel.app/",
     github: "https://github.com/rupammahato/load-balancer",
   },
@@ -312,7 +312,7 @@ export const projects: Project[] = [
       { value: "+42.7%", label: "YoY users" },
     ],
     stack: ["nextdotjs", "typescript", "mongodb", "jsonwebtokens", "razorpay"],
-    screenshot: "/screens/megalith-website.webp", // TODO
+    screenshot: "/screens/megalith-website.webp",
     live: "https://megalith.co.in/",
     github: "TODO",
   },

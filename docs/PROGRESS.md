@@ -2,6 +2,13 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Steps 1.30 + 1.31: Load Balancer and Megalith screenshots
+- From your 3 screenshots: Load Balancer uses the Ring Console view (controls + hash ring), cropped from the left edge so the stats panel isn't sliced; Megalith is cropped from the left so the logo and nav stay whole. The Ring Console landing page is unused.
+- `public/screens/`: `consistent-hashing-lb.webp` 19.5 KB + `-800` 8.5 KB; `megalith-website.webp` 84.5 KB + `-800` 35.8 KB (budgets 250 / 80 KB). Cropped to 16:10 and encoded at q 0.85 with headless Chrome's canvas (no new tool).
+- `ProjectCard`: `srcSet` with the 800 w twin and `sizes="(min-width: 1024px) 40vw, 100vw"`, so phones load the small file.
+- Verified: tsc, lint and build pass; both `<img>` tags are in the prerendered HTML with width/height, lazy and async; the Batcomputer monitors show both screenshots on the real GPU (ANGLE/D3D11); Membition still shows the CLASSIFIED placeholder.
+- Need from you: Membition screenshot (1.32).
+
 ## 2026-12-12 · Content: CGPA removed, Tech résumé linked
 - Removed the IIT Kharagpur CGPA from `education`; `WayneFile` now joins institute, year and score only when present, so the line reads "IIT Kharagpur · 2027".
 - `profile.resumes.tech` points at your Google Drive résumé (opens in a new tab). Step 1.33 is half done: Product résumé is still TODO.

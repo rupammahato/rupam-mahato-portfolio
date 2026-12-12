@@ -93,8 +93,8 @@ Your decision (2026-12-11): no paid or licensed assets. I build these or use fre
 
 | Name | Used in | Source | License | File path | Size budget | Status |
 |---|---|---|---|---|---|---|
-| Screenshot: Consistent Hashing LB | Batcomputer, project card | **you** (1600×1000) | own | `public/screens/consistent-hashing-lb.webp` | ≤ 250 KB | placeholder (1.19) → awaiting user (1.30) |
-| Screenshot: Megalith Website | Batcomputer, project card | **you** | own | `public/screens/megalith-website.webp` | ≤ 250 KB | placeholder (1.19) → awaiting user (1.31) |
+| Screenshot: Consistent Hashing LB | Batcomputer, project card | **you** (1600×1000) | own | `public/screens/consistent-hashing-lb.webp` | ≤ 250 KB · actual 19.5 KB (+ 8.5 KB phone) | done (1.30) |
+| Screenshot: Megalith Website | Batcomputer, project card | **you** | own | `public/screens/megalith-website.webp` | ≤ 250 KB · actual 84.5 KB (+ 35.8 KB phone) | done (1.31) |
 | Screenshot: Membition Chatbot | Batcomputer, project card | **you** | own | `public/screens/membition-chatbot.webp` | ≤ 250 KB | placeholder (1.19) → awaiting user (1.32) |
 | Résumé links (Tech, Product) | footer | **you**: URLs | own | `profile.resumes` in data | n/a (external) | awaiting user (1.33) |
 | `GITHUB_TOKEN` (optional) | `/api/stats/github` contribution graph | **you**: read-only fine-grained token, no scopes beyond public read | n/a | `.env.local` (git-ignored) + Vercel env var; never `VITE_`-prefixed | n/a | optional (8.2): without it the endpoint serves repos, stars, followers and no graph |

@@ -18,9 +18,11 @@ export default function ProjectCard({ project: p }: { project: Project }) {
     >
       <div className="self-start overflow-hidden rounded-card border border-line">
         {__SCREENS__.includes(p.screenshot) ? (
-          // ponytail: one size until the screenshots land (1.30–1.32); add a phone srcset variant then.
+          // Each screenshot ships with an 800×500 "-800" twin for phones (1.30–1.32).
           <img
             src={p.screenshot}
+            srcSet={`${p.screenshot.replace(/\.webp$/, '-800.webp')} 800w, ${p.screenshot} 1600w`}
+            sizes="(min-width: 1024px) 40vw, 100vw"
             alt={`${p.title}: ${t.screenshot}`}
             width={1600}
             height={1000}

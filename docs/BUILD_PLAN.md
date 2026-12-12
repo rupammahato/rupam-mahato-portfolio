@@ -405,8 +405,8 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - Done when: ≤ 150 KB; placeholder replaced; alt text from data.
 - How to verify: Rogues Gallery, LinkedIn card; CHECK.
 
-### Step 1.30: Ingest screenshot: Consistent Hashing LB (awaiting user)
-- Status: [!] blocked: awaiting user asset
+### Step 1.30: Ingest screenshot: Consistent Hashing LB
+- Status: [x] done
 - Goal: Real screenshot on the Batcomputer screen and project card.
 - Builds: `public/screens/consistent-hashing-lb.webp` (1600×1000, ≤ 250 KB) plus `-800.webp` (800×500, ≤ 80 KB) for phones via `srcset`, data `screenshot` confirmed.
 - Assets needed: screenshot from you (1600×1000 ideal)
@@ -414,8 +414,8 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - Done when: the DOM card uses `<img>` with width/height, `loading="lazy"` and `decoding="async"`; the 3D screen (once 4.3 is done) shows it; the placeholder is used only for projects still missing a screenshot.
 - How to verify: Projects section, DOM and 3D; CHECK.
 
-### Step 1.31: Ingest screenshot: Megalith Website (awaiting user)
-- Status: [!] blocked: awaiting user asset
+### Step 1.31: Ingest screenshot: Megalith Website
+- Status: [x] done
 - Goal: As 1.30, for Megalith.
 - Builds: `public/screens/megalith-website.webp` + `-800.webp`
 - Assets needed: screenshot from you
