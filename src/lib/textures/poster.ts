@@ -555,9 +555,282 @@ function riddlerWall({ tone, spotTone, ink, spot, spotInk, rand }: Layers) {
   ink.restore()
 }
 
+// 1.28 Two-Face (Codeforces): a close-up of an original coin on a dark wood table, scarred on one side. The clean half is
+// domed silver with a beaded rim and an embossed pair of unbalanced scales; past a jagged line the other half is
+// scorched, pitted and gouged, with a heat tint in the spot ink. A spent match lies beside it. No real currency design.
+function twoFaceCoin({ tone, spotTone, ink, spot, spotInk, rand }: Layers) {
+  const [cx, cy, R] = [300, 262, 186]
+  const disc = (ctx: Ctx, r = R) => {
+    ctx.beginPath()
+    ctx.arc(cx, cy, r, 0, Math.PI * 2)
+  }
+  // The scarred side: inside the rim, right of a jagged line running top to bottom just right of centre (the scales' post
+  // and the left pan stay clean).
+  const scar: [number, number][] = []
+  for (let y = cy - R - 12; y <= cy + R + 12; y += 14) scar.push([cx + 58 - ((y - cy) / R) * 18 + (rand() - 0.5) * 22, y])
+  const scarred = (ctx: Ctx, fresh = true) => {
+    if (fresh) ctx.beginPath()
+    scar.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)))
+    ctx.lineTo(cx + R + 30, cy + R + 30)
+    ctx.lineTo(cx + R + 30, cy - R - 30)
+    ctx.closePath()
+  }
+  // Scales on a tilted beam (the heavier pan on the left), centred on the coin; drawn as fat strokes so they survive
+  // the halftone.
+  const tilt = -0.14
+  const pan = (x: number, y: number) => [x, y + Math.sin(tilt) * x] as const
+  const scales = (ctx: Ctx) => {
+    ctx.save()
+    ctx.translate(cx, cy + 6)
+    ctx.beginPath()
+    ctx.moveTo(0, -104)
+    ctx.lineTo(0, 92)
+    ctx.moveTo(-46, 104)
+    ctx.lineTo(46, 104)
+    ctx.moveTo(-28, 92)
+    ctx.lineTo(28, 92)
+    ctx.moveTo(...pan(-100, -76))
+    ctx.lineTo(...pan(100, -76))
+    for (const sx of [-1, 1]) {
+      const [x, y] = pan(sx * 100, -76)
+      ctx.moveTo(x, y)
+      ctx.lineTo(x - 34, y + 70)
+      ctx.moveTo(x, y)
+      ctx.lineTo(x + 34, y + 70)
+      ctx.moveTo(x - 44, y + 70)
+      ctx.quadraticCurveTo(x, y + 106, x + 44, y + 70)
+      ctx.closePath()
+    }
+    ctx.moveTo(10, -116)
+    ctx.arc(0, -116, 10, 0, Math.PI * 2)
+    ctx.restore()
+  }
+
+  // Table: dark planks with streaky grain, lit from the upper left.
+  tone.fillStyle = gray(0.38)
+  tone.fillRect(0, 0, BOX.w, BOX.h)
+  for (let k = 0; k < 140; k++) {
+    const y = rand() * BOX.h
+    tone.strokeStyle = gray(0.3 + rand() * 0.4, 0.5)
+    tone.lineWidth = 1 + rand() * 4
+    tone.beginPath()
+    tone.moveTo(-10, y)
+    tone.bezierCurveTo(200, y + (rand() - 0.5) * 14, 400, y + (rand() - 0.5) * 14, BOX.w + 10, y + (rand() - 0.5) * 10)
+    tone.stroke()
+  }
+  for (const y of [118, 330, 512]) {
+    tone.fillStyle = gray(0.95)
+    tone.fillRect(0, y, BOX.w, 4)
+  }
+  const fall = tone.createRadialGradient(240, 200, 120, 300, 280, 480)
+  fall.addColorStop(0, gray(1, 0))
+  fall.addColorStop(1, gray(1, 0.45))
+  tone.fillStyle = fall
+  tone.fillRect(0, 0, BOX.w, BOX.h)
+
+  // Coin: soft contact shadow, domed face, rim lit top-left, beads, embossed scales (dark offset under a light copy).
+  tone.save()
+  tone.filter = 'blur(16px)'
+  tone.fillStyle = gray(0.95, 0.85)
+  tone.beginPath()
+  tone.arc(cx + 16, cy + 20, R, 0, Math.PI * 2)
+  tone.fill()
+  tone.restore()
+  const dome = tone.createRadialGradient(cx - 70, cy - 80, 10, cx, cy, R)
+  dome.addColorStop(0, gray(0.04))
+  dome.addColorStop(0.7, gray(0.18))
+  dome.addColorStop(1, gray(0.3))
+  tone.fillStyle = dome
+  disc(tone)
+  tone.fill()
+  const rim = tone.createLinearGradient(cx - R, cy - R, cx + R, cy + R)
+  rim.addColorStop(0, gray(0.02))
+  rim.addColorStop(0.5, gray(0.3))
+  rim.addColorStop(1, gray(0.6))
+  tone.strokeStyle = rim
+  tone.lineWidth = 20
+  disc(tone, R - 10)
+  tone.stroke()
+  for (let k = 0; k < 64; k++) {
+    const a = (k / 64) * Math.PI * 2
+    const [x, y] = [cx + Math.cos(a) * (R - 32), cy + Math.sin(a) * (R - 32)]
+    for (const [d, o] of [[0.75, 1.5], [0.05, -1]] as const) {
+      tone.fillStyle = gray(d)
+      tone.beginPath()
+      tone.arc(x + o, y + o, 3.6, 0, Math.PI * 2)
+      tone.fill()
+    }
+  }
+  tone.lineCap = tone.lineJoin = 'round'
+  for (const [d, o] of [[0.45, 2.5], [0, -1.5]] as const) {
+    tone.save()
+    tone.translate(o, o)
+    tone.strokeStyle = gray(d)
+    tone.lineWidth = 9
+    scales(tone)
+    tone.stroke()
+    tone.restore()
+  }
+  const glint = tone.createRadialGradient(cx - 90, cy - 100, 0, cx - 90, cy - 100, 90)
+  glint.addColorStop(0, gray(0, 0.9))
+  glint.addColorStop(1, gray(0, 0))
+  tone.fillStyle = glint
+  tone.fillRect(cx - 180, cy - 190, 180, 180)
+
+  // The scarred half: scorched (the relief mostly lost), mottled and pitted.
+  tone.save()
+  disc(tone, R - 20)
+  tone.clip()
+  scarred(tone)
+  tone.clip()
+  tone.fillStyle = gray(0.55, 0.85)
+  tone.fillRect(0, 0, BOX.w, BOX.h)
+  for (let k = 0; k < 60; k++) {
+    const [x, y, r] = [cx + rand() * R, cy + (rand() - 0.5) * 2 * R, 10 + rand() * 40]
+    const g = tone.createRadialGradient(x, y, 0, x, y, r)
+    g.addColorStop(0, gray(rand() > 0.5 ? 0.85 : 0.3, 0.6))
+    g.addColorStop(1, gray(0.5, 0))
+    tone.fillStyle = g
+    tone.fillRect(x - r, y - r, 2 * r, 2 * r)
+  }
+  for (let k = 0; k < 120; k++) {
+    const [x, y, r] = [cx - 20 + rand() * (R + 20), cy + (rand() - 0.5) * 2 * R, 1.5 + rand() * 4]
+    tone.fillStyle = gray(0.1)
+    tone.beginPath()
+    tone.arc(x - 1, y - 1, r + 1.2, 0, Math.PI * 2)
+    tone.fill()
+    tone.fillStyle = gray(0.95)
+    tone.beginPath()
+    tone.arc(x, y, r, 0, Math.PI * 2)
+    tone.fill()
+  }
+  tone.restore()
+
+  // Heat tint (spot ink): blooms over the scorch, strongest near the edge of the damage, plus a few solid flecks.
+  spotTone.save()
+  disc(spotTone, R - 18)
+  spotTone.clip()
+  spotTone.filter = 'blur(10px)'
+  spotTone.strokeStyle = gray(0.55)
+  spotTone.lineWidth = 46
+  polyline(spotTone, scar)
+  spotTone.stroke()
+  spotTone.filter = 'none'
+  scarred(spotTone)
+  spotTone.clip()
+  for (let k = 0; k < 30; k++) {
+    const [x, y, r] = [cx + rand() * R, cy + (rand() - 0.5) * 2 * R, 20 + rand() * 50]
+    const g = spotTone.createRadialGradient(x, y, 0, x, y, r)
+    g.addColorStop(0, gray(0.35 + rand() * 0.3))
+    g.addColorStop(1, gray(0.2, 0))
+    spotTone.fillStyle = g
+    spotTone.fillRect(x - r, y - r, 2 * r, 2 * r)
+  }
+  spotTone.restore()
+  spot.save()
+  disc(spot, R - 20)
+  spot.clip()
+  scarred(spot)
+  spot.clip()
+  spot.fillStyle = spotInk
+  for (let k = 0; k < 160; k++) {
+    spot.beginPath()
+    spot.arc(cx + rand() * R, cy + (rand() - 0.5) * 2 * R, 0.6 + rand() * 2.2, 0, Math.PI * 2)
+    spot.fill()
+  }
+  spot.restore()
+
+  // Line art: the coin's edges, the scales' outline on the clean half, gouges and the scar's torn edge on the other.
+  ink.save()
+  ink.strokeStyle = ink.fillStyle = INK
+  ink.lineCap = ink.lineJoin = 'round'
+  ink.lineWidth = 2.5
+  disc(ink)
+  ink.stroke()
+  ink.lineWidth = 1.4
+  disc(ink, R - 20)
+  ink.stroke()
+  ink.save()
+  ink.globalCompositeOperation = 'destination-out' // bright rim catching the light, top left
+  ink.lineWidth = 3
+  ink.beginPath()
+  ink.arc(cx, cy, R - 7, Math.PI * 1.05, Math.PI * 1.62)
+  ink.stroke()
+  ink.restore()
+  ink.save()
+  ink.beginPath()
+  ink.rect(0, 0, BOX.w, BOX.h)
+  scarred(ink, false) // added to the rect: evenodd leaves the clean side
+  ink.clip('evenodd')
+  ink.lineWidth = 4.5
+  scales(ink)
+  ink.stroke()
+  ink.restore()
+  ink.save()
+  disc(ink, R - 20)
+  ink.clip()
+  ink.lineWidth = 2.2
+  polyline(ink, scar)
+  ink.stroke()
+  scarred(ink)
+  ink.clip()
+  for (let k = 0; k < 70; k++) {
+    // gouges: a black cut with a bright lip
+    const [x, y, a, l] = [cx - 10 + rand() * (R + 10), cy + (rand() - 0.5) * 2 * R, rand() * Math.PI, 12 + rand() * 70]
+    const [dx, dy] = [Math.cos(a) * l, Math.sin(a) * l]
+    ink.lineWidth = 0.8 + rand() * 1.8
+    ink.globalCompositeOperation = 'source-over'
+    ink.beginPath()
+    ink.moveTo(x, y)
+    ink.lineTo(x + dx, y + dy)
+    ink.stroke()
+    ink.globalCompositeOperation = 'destination-out'
+    ink.lineWidth = 1.2
+    ink.beginPath()
+    ink.moveTo(x + 1.6, y + 1.6)
+    ink.lineTo(x + dx + 1.6, y + dy + 1.6)
+    ink.stroke()
+  }
+  ink.restore()
+
+  // A spent match: pale stick, charred tip curling black.
+  ink.translate(108, 478)
+  ink.rotate(-0.32)
+  ink.fillStyle = '#fff'
+  ink.fillRect(0, -5, 132, 10)
+  ink.fillStyle = INK
+  ink.lineWidth = 1.6
+  ink.strokeRect(0, -5, 132, 10)
+  for (let x = 6; x < 120; x += 9) ink.fillRect(x, -1.5 + (rand() - 0.5) * 4, 5 + rand() * 4, 1)
+  ink.beginPath()
+  ink.ellipse(136, 0, 14, 9, 0, 0, Math.PI * 2)
+  ink.fill()
+  ink.beginPath()
+  ink.moveTo(118, -5)
+  ink.quadraticCurveTo(126, -9, 132, -7)
+  ink.lineTo(132, 7)
+  ink.quadraticCurveTo(126, 9, 118, 5)
+  ink.fill()
+  ink.restore()
+  spotTone.save()
+  spotTone.translate(108, 478)
+  spotTone.rotate(-0.32)
+  spotTone.fillStyle = gray(0.3)
+  spotTone.fillRect(0, -5, 118, 10)
+  spotTone.restore()
+  tone.save()
+  tone.translate(114, 488)
+  tone.rotate(-0.32)
+  tone.filter = 'blur(4px)'
+  tone.fillStyle = gray(0.95, 0.7)
+  tone.fillRect(0, -4, 150, 10)
+  tone.restore()
+}
+
 export const posterSymbols = {
   joker: { draw: jokerCard, spotInk: '#a3322a' },
   riddler: { draw: riddlerWall, spotInk: '#2f7d42' },
+  'two-face': { draw: twoFaceCoin, spotInk: '#a85a24' },
 }
 
 export function drawPoster(symbol: PosterSymbol, text: PosterText, seed: number): HTMLCanvasElement {

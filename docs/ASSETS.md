@@ -86,7 +86,7 @@ Your decision (2026-12-11): no paid or licensed assets. I build these or use fre
 | Armoured car model | Experience road | built by me in code: lofted gunmetal hull with wheel arches, smoked-glass canopy, lathe tyres, spoked rims, light bars | own | `src/components/canvas/Batmobile/Car.tsx`, `carBody.ts` (no file to download) | about 10k triangles, 0 bytes of assets | done (1.25) |
 | Joker poster | Rogues: GitHub | made by me: aged wanted poster, worn joker card with a cracked grin | own | `public/posters/joker.webp` | ≤ 150 KB (800×1100) · actual 136.9 KB | done (1.26) |
 | Riddler poster | Rogues: LeetCode | made by me: crime-scene photo of a green question mark spray-painted on a brick wall | own | `public/posters/riddler.webp` | ≤ 150 KB · actual 145.8 KB | done (1.27) |
-| Two-Face poster | Rogues: Codeforces | made by me: scarred-coin poster | own | `public/posters/two-face.webp` | ≤ 150 KB | placeholder (2.9) → todo (1.28) |
+| Two-Face poster | Rogues: Codeforces | made by me: close-up of an original coin with embossed scales, one half scorched and gouged, beside a spent match | own | `public/posters/two-face.webp` | ≤ 150 KB · actual 144.9 KB | done (1.28) |
 | Penguin poster | Rogues: LinkedIn | made by me: umbrella-and-monocle poster | own | `public/posters/penguin.webp` | ≤ 150 KB | placeholder (2.9) → todo (1.29) |
 
 ## Awaiting user (placeholders ship until supplied)

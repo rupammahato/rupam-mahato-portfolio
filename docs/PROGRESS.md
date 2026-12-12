@@ -2,6 +2,16 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 1.28: Villain poster: Two-Face (original, symbol-based)
+- **Two-Face symbol** (`twoFaceCoin` in `poster.ts`): a close-up of an original coin on a dark wood table, scarred on one side. No real currency design.
+  - Clean half: domed silver with a lit beaded rim, a top-left glint and an embossed pair of unbalanced scales (light emboss in the tone, crisp black line on top).
+  - Past a jagged line just right of centre: scorched, mottled, pitted and gouged (black cuts with bright lips), with a burnt-orange heat tint `#a85a24` in the spot ink. The rim stays intact all round, so the coin's edge reads against the table.
+  - A spent match lies beside it.
+- **Bug caught on the way:** the clip that keeps the crisp scales on the clean half used a helper that cleared the path, so the scales drew only on the scorched side and vanished. Fixed in the helper; found by checking a 1:1 crop.
+- `public/posters/two-face.webp`: 144.9 KB (budget 150). Joker and Riddler re-render byte-identical. The Codeforces profile has `poster` with DRAFT alt text.
+- Verified: tsc, lint and build pass; the poster `<img>` is in the prerendered HTML; screenshot of the Rogues Gallery shows three posters and the Penguin placeholder.
+- Need from you: approve or reword the DRAFT Two-Face alt text.
+
 ## 2026-12-12 · Step 1.27: Villain poster: Riddler (original, symbol-based)
 - **Riddler symbol** (`riddlerWall` in `poster.ts`): a crime-scene flash photo of a big question mark spray-painted on a brick wall.
   - Running-bond bricks of varied tone with pits and chips; the pavement; a hot flash centre falling off to dark corners.

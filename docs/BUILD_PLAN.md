@@ -388,7 +388,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: Rogues Gallery, LeetCode card; CHECK.
 
 ### Step 1.28: Villain poster: Two-Face (original, symbol-based)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Same poster treatment for the Codeforces card, built around a coin scarred on one side.
 - Builds: `public/posters/two-face.webp`, data `poster` field.
 - Assets needed: as 1.26
