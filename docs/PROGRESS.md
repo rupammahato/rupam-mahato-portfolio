@@ -2,6 +2,24 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 1.25: Realistic armoured car (built in code)
+- **Your choice:** option (a), so it is built in code with nothing downloaded and no licence to credit. It is an original design, not any film or comic car.
+- **Shell** (`carBody.ts`): lofted from a cross-section every 5 cm along the car, giving one smooth surface:
+  - wide haunches over the axles and a pinched waist;
+  - a low nose and a Kamm tail with a lip;
+  - wheel wells notched into the lower corners along an arch round each wheel;
+  - a smoked-glass canopy on the crown with tumblehome.
+- **Materials:** clear-coated gunmetal paint, dark mirror glass and metal rims. They reflect a tiny night environment (dim sky glow plus two sodium-lamp strips) that the car bakes once for itself, so the road's lighting is unchanged.
+- **Wheels:** lathe tyres and five-spoke rims. They are still separate groups `wheel-fl/fr/rl/rr` that Drive spins, and the far-side rims are mirrored to face outwards.
+- **Lights:** a full-width red tail-light bar with returns, and two headlight slits.
+- **Shadow:** a soft contact shadow under the car.
+- **Size:** about 10k triangles, 16 draw calls, 0 bytes of assets. The RoadCanvas chunk is 6.5 kB gzip.
+- **Removed:** `BatmobilePlaceholder`. The styleguide slot now shows `Car` (budget 12k).
+- Checks:
+  - `node scripts/check-car.ts`: faces point outwards (hull 94% (the rest are wheel-well walls facing the wheels), canopy 98.5%) and stay within the triangle budget.
+  - tsc, oxlint and the build pass.
+  - **Prod preview, real GPU** (desktop 1440×900): the car drives the road at 5%, 40% and 80% of the section, held in its lane and turned through the bends. It reads as a real car: clear-coat highlights from the lamps, a canopy edge catching the sodium light, a glowing tail bar and a shadow on the asphalt. 24 draw calls for the whole Experience canvas; no errors (only three's existing Clock deprecation notice).
+
 ## 2026-12-12 · Step 9.1: Light the Signal animation
 - **Without JavaScript and in the prerender:** unchanged. "Light the Signal" is a link to `#contact-form` and the form is visible.
 - **Hydrated:** the button becomes a real `<button>` (`aria-controls="contact-form"`, `aria-expanded`). The form waits under a night-sky panel: it is `inert`, so it can't be tabbed into unseen, and nothing shifts. The panel shows a dark searchlight at the bottom and is decorative and `aria-hidden`; a click on it lights the signal too.

@@ -3,7 +3,8 @@ import { useRef } from 'react'
 import { type Group, type Mesh, type PointLight, Vector3 } from 'three'
 import { trackProgress } from '../../../lib/road.ts'
 import { roadCar } from '../../../shaders/road.ts'
-import BatmobilePlaceholder from './BatmobilePlaceholder.tsx'
+import Car from './Car.tsx'
+import { WHEEL } from './carBody.ts'
 import { DRIVE as S, frame, LAMP, ROAD } from './track.ts'
 
 // The drive (5.2, D5). Page scroll is the throttle: the section's road track is a tall block with the stage pinned
@@ -13,7 +14,6 @@ import { DRIVE as S, frame, LAMP, ROAD } from './track.ts'
 
 const LANE = 2.2 // right-hand lane centre, metres right of the centre line
 const EASE = 4 // per second
-const WHEEL_R = 0.42
 const CHASE = { back: 10, up: 3.4, ahead: 14, lookUp: 1, toCentre: 1.2, ease: 5 }
 
 const lanePoint = (s: number, right: number, y = 0) => {
@@ -41,7 +41,7 @@ export default function Drive() {
     g.position.copy(lanePoint(s, LANE))
     g.rotation.y = Math.atan2(-tangent.z, tangent.x)
     g.traverse((o) => {
-      if (o.userData.wheel) (o as Mesh).rotation.y -= (s - prev) / WHEEL_R
+      if (o.userData.wheel) (o as Mesh).rotation.y -= (s - prev) / WHEEL.r
     })
     roadCar.value.set(s + 2.3, LANE, 1) // headlights painted on the road from the nose
 
@@ -66,7 +66,7 @@ export default function Drive() {
   return (
     <>
       <group ref={car}>
-        <BatmobilePlaceholder />
+        <Car />
       </group>
       {[0, 1].map((i) => (
         <pointLight

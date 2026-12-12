@@ -361,7 +361,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: hero on desktop; `ls -l public/models/figure.glb`; CHECK.
 
 ### Step 1.25: Realistic armoured car (original)
-- Status: [ ] todo
+- Status: [x] done (built in code, option (a) by your choice; see PROGRESS)
 - Goal: Replace the car placeholder with a realistic, original armoured night car for the Experience road: not a copy of any Batmobile.
 - Builds: `public/models/car.glb` (gltf-transform as 1.24) or a detailed procedural model, `src/components/canvas/Batmobile/Car.tsx`, source and licence line in ASSETS.md.
 - Assets needed: a free realistic car model (CC0, or CC-BY with credit) restyled into an original armoured design, or built by me in code (bevelled panels, PBR paint, emissive lights).

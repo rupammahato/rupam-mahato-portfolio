@@ -83,7 +83,7 @@ Your decision (2026-12-11): no paid or licensed assets. I build these or use fre
 | Name | Used in | Source | License | File path | Size budget | Status |
 |---|---|---|---|---|---|---|
 | Caped figure model | hero ledge | built by me in code: posed capsule and ellipsoid body, procedural cloth cape | own | `src/components/canvas/GothamHero/Figure.tsx` (no file to download) | about 11k triangles, 0 bytes of assets | done (1.24) |
-| Armoured car model | Experience road | original car: free realistic base (CC0 / CC-BY) restyled, or built by me in code | CC0 / CC-BY (record) / own | `public/models/car.glb` | ≤ 2 MB | placeholder done (1.21, 268 tris) → todo (1.25) |
+| Armoured car model | Experience road | built by me in code: lofted gunmetal hull with wheel arches, smoked-glass canopy, lathe tyres, spoked rims, light bars | own | `src/components/canvas/Batmobile/Car.tsx`, `carBody.ts` (no file to download) | about 10k triangles, 0 bytes of assets | done (1.25) |
 | Joker poster | Rogues: GitHub | made by me: aged wanted poster, worn joker card with a cracked grin | own | `public/posters/joker.webp` | ≤ 150 KB (800×1100) | placeholder (2.9) → todo (1.26) |
 | Riddler poster | Rogues: LeetCode | made by me: question-mark poster | own | `public/posters/riddler.webp` | ≤ 150 KB | placeholder (2.9) → todo (1.27) |
 | Two-Face poster | Rogues: Codeforces | made by me: scarred-coin poster | own | `public/posters/two-face.webp` | ≤ 150 KB | placeholder (2.9) → todo (1.28) |

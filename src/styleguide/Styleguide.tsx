@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Canvas } from '@react-three/fiber'
 import type { Object3D } from 'three'
-import BatmobilePlaceholder from '../components/canvas/Batmobile/BatmobilePlaceholder.tsx'
+import Car from '../components/canvas/Batmobile/Car.tsx'
 import Figure from '../components/canvas/GothamHero/Figure.tsx'
 import ExternalLink from '../components/ui/ExternalLink.tsx'
 import Placeholder from '../components/ui/Placeholder.tsx'
@@ -339,10 +339,10 @@ function Placeholders3D() {
   }
   const slots = [
     { key: 'figure' as const, budget: 15000, camera: [2.2, 1.4, 4.5], look: 0.6, ground: [4, 0.5, 1.2] },
-    { key: 'car' as const, budget: 800, camera: [-4.5, 2.4, 7], look: 0.5, ground: [9, 0.5, 4] },
+    { key: 'car' as const, budget: 12000, camera: [-4.5, 2.4, 7], look: 0.5, ground: [9, 0.5, 4] },
   ]
   return (
-    <Panel title="3D figure and placeholders">
+    <Panel title="3D figure and car">
       <div className="grid gap-4 md:grid-cols-2">
         {slots.map((s) => (
           <div key={s.key} className="space-y-2">
@@ -358,11 +358,11 @@ function Placeholders3D() {
                   <boxGeometry args={s.ground as [number, number, number]} />
                   <meshStandardMaterial color={token('control')} roughness={1} />
                 </mesh>
-                {s.key === 'figure' ? <Figure ref={count('figure')} /> : <BatmobilePlaceholder ref={count('car')} />}
+                {s.key === 'figure' ? <Figure ref={count('figure')} /> : <Car ref={count('car')} />}
               </Canvas>
             </div>
             <p className="font-mono text-xs text-muted">
-              {s.key === 'figure' ? 'Figure' : 'BatmobilePlaceholder'}: {tris[s.key]} triangles (budget {s.budget})
+              {s.key === 'figure' ? 'Figure' : 'Car'}: {tris[s.key]} triangles (budget {s.budget})
             </p>
           </div>
         ))}

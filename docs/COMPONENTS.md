@@ -85,7 +85,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `Checkpoints` | 3D canvas | none | `experience` (one gate each; `type` picks the R&D gate) | 5.3, 5.4 | done |
 | `Road` | 3D canvas | none (path from `track.ts`) | none | 5.1 | done |
 | `StreetLamps` | 3D canvas | none (positions from `track.ts`) | none | 5.1 | done |
-| `BatmobilePlaceholder` → `Batmobile` | 3D canvas | group props (`position`, `ref`, …) | none (GLB when supplied) | 1.21, 5.2, 1.25 | placeholder done; `Batmobile` todo |
+| `Car` (replaced `BatmobilePlaceholder`) | 3D canvas | group props (`position`, `ref`, …) | none (shell lofted in `carBody.ts`) | 1.21, 5.2, 1.25 | done |
 
 ## 3D: Utility Belt (Skills)
 
