@@ -379,7 +379,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: Rogues Gallery, GitHub card; CHECK.
 
 ### Step 1.27: Villain poster: Riddler (original, symbol-based)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Same poster treatment for the LeetCode card, built around a question mark.
 - Builds: `public/posters/riddler.webp`, data `poster` field.
 - Assets needed: as 1.26

@@ -9,12 +9,11 @@ export const POSTER_W = 800
 export const POSTER_H = 1100
 const BOX = { x: 100, y: 278, w: 600, h: 556 } // the illustration's frame
 const INK = '#1f1a16'
-const SPOT = '#a3322a'
 
 type Ctx = CanvasRenderingContext2D
 type Rand = () => number
 // tone / spotTone: darkness maps (black = full ink) that get halftoned; ink / spot: solid line art. All BOX-sized.
-type Layers = { tone: Ctx; spotTone: Ctx; ink: Ctx; spot: Ctx; rand: Rand }
+type Layers = { tone: Ctx; spotTone: Ctx; ink: Ctx; spot: Ctx; spotInk: string; rand: Rand }
 export type PosterText = { headline: string; name: string; alias: string }
 export type PosterSymbol = keyof typeof posterSymbols
 
@@ -129,7 +128,7 @@ const polyline = (ctx: Ctx, pts: [number, number][]) => {
 
 // 1.26 Joker (GitHub): a worn joker playing card, tilted on a dark backdrop: jester's cap, a wide grin with teeth,
 // red lips and caps, a crack running through the grin and chipped edges. "JOKER" in the corners is the card's own index.
-function jokerCard({ tone, spotTone, ink, spot, rand }: Layers) {
+function jokerCard({ tone, spotTone, ink, spot, spotInk, rand }: Layers) {
   const [cw, ch, r] = [320, 450, 20]
   const card = (ctx: Ctx) => {
     ctx.translate(300, 282)
@@ -302,7 +301,7 @@ function jokerCard({ tone, spotTone, ink, spot, rand }: Layers) {
 
   spot.save()
   card(spot)
-  spot.strokeStyle = SPOT
+  spot.strokeStyle = spotInk
   spot.lineJoin = spot.lineCap = 'round'
   spot.lineWidth = 11
   mouth(spot)
@@ -360,7 +359,206 @@ function jokerCard({ tone, spotTone, ink, spot, rand }: Layers) {
   ink.restore()
 }
 
-export const posterSymbols = { joker: jokerCard }
+// 1.27 Riddler (LeetCode): a crime-scene flash photo of a big question mark spray-painted on a brick wall: running
+// bond bricks, a painted hook and dot with overspray and drips (paint thin over the recessed mortar), the pavement, an
+// evidence tent marker and a forensic scale bar.
+function riddlerWall({ tone, spotTone, ink, spot, spotInk, rand }: Layers) {
+  const ground = 478
+  const [bw, bh, mortar] = [86, 34, 6]
+  const bricks: [number, number][] = []
+  for (let row = 0, y = 0; y < ground; row++, y += bh + mortar)
+    for (let x = row % 2 ? -(bw + mortar) / 2 : 0; x < BOX.w; x += bw + mortar) bricks.push([x, y])
+
+  // Wall: light mortar, bricks of varied tone with pits and chipped edges.
+  tone.fillStyle = gray(0.14)
+  tone.fillRect(0, 0, BOX.w, ground)
+  for (const [x, y] of bricks) {
+    const d = 0.3 + rand() * 0.22
+    tone.fillStyle = gray(d)
+    tone.fillRect(x + mortar / 2, y + mortar / 2, bw, bh)
+    for (let k = 0; k < 7; k++) {
+      tone.fillStyle = gray(d + (rand() - 0.5) * 0.35)
+      tone.beginPath()
+      tone.arc(x + mortar / 2 + rand() * bw, y + mortar / 2 + rand() * bh, 1.5 + rand() * 4, 0, Math.PI * 2)
+      tone.fill()
+    }
+    tone.fillStyle = gray(0.14)
+    for (let k = 0; k < 2; k++) {
+      tone.beginPath()
+      tone.arc(x + mortar / 2 + (rand() > 0.5 ? bw : 0), y + mortar / 2 + rand() * bh, 2 + rand() * 4, 0, Math.PI * 2)
+      tone.fill()
+    }
+  }
+  // Pavement, and the tent marker's shadow on it.
+  const pave = tone.createLinearGradient(0, ground, 0, BOX.h)
+  pave.addColorStop(0, gray(0.24))
+  pave.addColorStop(1, gray(0.42))
+  tone.fillStyle = pave
+  tone.fillRect(0, ground, BOX.w, BOX.h - ground)
+  for (let k = 0; k < 160; k++) {
+    tone.fillStyle = gray(0.15 + rand() * 0.35, 0.6)
+    tone.fillRect(rand() * BOX.w, ground + rand() * (BOX.h - ground), 2 + rand() * 5, 2 + rand() * 3)
+  }
+  tone.save()
+  tone.filter = 'blur(6px)'
+  tone.fillStyle = gray(0.95, 0.8)
+  tone.beginPath()
+  tone.moveTo(146, 528)
+  tone.lineTo(196, 520)
+  tone.lineTo(160, 500)
+  tone.lineTo(130, 504)
+  tone.fill()
+  tone.restore()
+  // Camera flash: a hot centre falling off to dark corners.
+  const hot = tone.createRadialGradient(270, 220, 0, 270, 220, 260)
+  hot.addColorStop(0, gray(0, 0.45))
+  hot.addColorStop(1, gray(0, 0))
+  tone.fillStyle = hot
+  tone.fillRect(0, 0, BOX.w, BOX.h)
+  const fall = tone.createRadialGradient(280, 230, 150, 300, 260, 470)
+  fall.addColorStop(0, gray(1, 0))
+  fall.addColorStop(1, gray(1, 0.5))
+  tone.fillStyle = fall
+  tone.fillRect(0, 0, BOX.w, BOX.h)
+
+  // The question mark: one hook path (two cubic béziers, slightly uneven like a hand-held can) and a dot.
+  const [a, b, c] = [
+    [[200, 168], [196, 62], [398, 50], [402, 158]],
+    [[402, 158], [406, 232], [302, 226], [300, 306]],
+    [[300, 306], [300, 320], [300, 336], [299, 350]],
+  ] as const
+  const dot = [300, 414, 27] as const
+  const bez = (s: typeof a | typeof b | typeof c, t: number) =>
+    [0, 1].map((i) => (1 - t) ** 3 * s[0][i] + 3 * (1 - t) ** 2 * t * s[1][i] + 3 * (1 - t) * t * t * s[2][i] + t ** 3 * s[3][i])
+  const hook = (ctx: Ctx) => {
+    ctx.beginPath()
+    ctx.moveTo(...a[0])
+    for (const s of [a, b, c]) ctx.bezierCurveTo(s[1][0], s[1][1], s[2][0], s[2][1], s[3][0], s[3][1])
+  }
+  const paint = (ctx: Ctx, width: number) => {
+    ctx.lineCap = ctx.lineJoin = 'round'
+    ctx.lineWidth = width
+    hook(ctx)
+    ctx.stroke()
+    ctx.beginPath()
+    ctx.arc(dot[0], dot[1], dot[2] + (width - 40) / 2, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  // Overspray: a soft halo, halftoned.
+  spotTone.save()
+  spotTone.filter = 'blur(16px)'
+  spotTone.strokeStyle = spotTone.fillStyle = gray(0.42)
+  paint(spotTone, 84)
+  spotTone.restore()
+  // The paint hides the wall: knock the black plate back to a light tone under the strokes (it prints as a light tint
+  // under the green), with a little brick showing through.
+  tone.save()
+  tone.strokeStyle = tone.fillStyle = gray(0.1, 0.85)
+  paint(tone, 40)
+  tone.restore()
+  // Paint: solid core, then drips running down from the underside of the strokes and the dot.
+  spot.save()
+  spot.strokeStyle = spot.fillStyle = spotInk
+  paint(spot, 40)
+  const drips: [number, number][] = [
+    a[0] as unknown as [number, number],
+    ...[0.15, 0.85].map((t) => bez(a, t) as [number, number]),
+    ...[0.35, 0.7].map((t) => bez(b, t) as [number, number]),
+    bez(c, 1) as [number, number],
+    [dot[0] - 12, dot[1]],
+    [dot[0] + 10, dot[1]],
+  ]
+  for (const [x, y] of drips) {
+    if (rand() < 0.2) continue
+    const w = 4 + rand() * 5
+    const l = 30 + rand() * 110
+    const end = Math.min(y + 20 + l, ground - 6)
+    spot.lineWidth = w
+    spot.beginPath()
+    spot.moveTo(x, y)
+    spot.quadraticCurveTo(x + (rand() - 0.5) * 4, (y + end) / 2, x + (rand() - 0.5) * 3, end)
+    spot.stroke()
+    spot.beginPath()
+    spot.ellipse(x, end, w * 0.8, w, 0, 0, Math.PI * 2)
+    spot.fill()
+  }
+  // Paint thin over the recessed mortar, and spattered at the edges.
+  spot.globalCompositeOperation = 'destination-out'
+  spot.fillStyle = 'rgba(0,0,0,0.4)'
+  for (let y = 0; y < ground; y += bh + mortar) spot.fillRect(0, y - mortar / 2, BOX.w, mortar)
+  for (const [x, y] of bricks) spot.fillRect(x - mortar / 2, y + mortar / 2, mortar, bh)
+  spot.fillStyle = '#000'
+  for (let k = 0; k < 900; k++) {
+    spot.beginPath()
+    spot.arc(rand() * BOX.w, rand() * ground, 0.5 + rand() * 1.6, 0, Math.PI * 2)
+    spot.fill()
+  }
+  spot.globalCompositeOperation = 'source-over'
+  spot.fillStyle = spotInk
+  for (let k = 0; k < 220; k++) {
+    // flecks of overspray just outside the strokes
+    const s = [a, b][k % 2]
+    const [x, y] = bez(s, rand())
+    const ang = rand() * Math.PI * 2
+    const r = 26 + rand() * 26
+    spot.beginPath()
+    spot.arc(x + Math.cos(ang) * r, y + Math.sin(ang) * r, 0.6 + rand() * 1.4, 0, Math.PI * 2)
+    spot.fill()
+  }
+  spot.restore()
+
+  // Line art: the wall's foot, the evidence tent marker ("1") and a black-and-white scale bar.
+  ink.save()
+  ink.strokeStyle = ink.fillStyle = INK
+  ink.lineJoin = ink.lineCap = 'round'
+  ink.lineWidth = 2.2
+  ink.beginPath()
+  for (let x = 0; x <= BOX.w; x += 12) ink.lineTo(x, ground + (rand() - 0.5) * 1.5)
+  ink.stroke()
+  ink.fillStyle = '#fff'
+  ink.beginPath()
+  ink.moveTo(92, 532)
+  ink.lineTo(152, 532)
+  ink.lineTo(136, 476)
+  ink.lineTo(108, 476)
+  ink.closePath()
+  ink.fill()
+  ink.stroke()
+  ink.beginPath()
+  ink.moveTo(152, 532)
+  ink.lineTo(166, 522)
+  ink.lineTo(146, 470)
+  ink.lineTo(136, 476)
+  ink.closePath()
+  ink.stroke()
+  for (let k = 0; k < 6; k++) {
+    // hatched side face
+    ink.lineWidth = 1
+    ink.beginPath()
+    ink.moveTo(139 + k * 2.2, 478 + k * 7)
+    ink.lineTo(152 + k * 2, 526 - k * 1.5)
+    ink.stroke()
+  }
+  ink.fillStyle = INK
+  ink.font = '800 30px Montserrat'
+  ink.textAlign = 'center'
+  ink.fillText('1', 122, 522)
+  ink.lineWidth = 1.5
+  ink.translate(410, 520)
+  ink.rotate(-0.03)
+  ink.fillStyle = '#fff'
+  ink.fillRect(0, 0, 150, 14)
+  ink.fillStyle = INK
+  ink.strokeRect(0, 0, 150, 14)
+  for (let k = 0; k < 10; k += 2) ink.fillRect(k * 15, 0, 15, 7)
+  for (let k = 1; k < 10; k += 2) ink.fillRect(k * 15, 7, 15, 7)
+  ink.restore()
+}
+
+export const posterSymbols = {
+  joker: { draw: jokerCard, spotInk: '#a3322a' },
+  riddler: { draw: riddlerWall, spotInk: '#2f7d42' },
+}
 
 export function drawPoster(symbol: PosterSymbol, text: PosterText, seed: number): HTMLCanvasElement {
   const rand = seeded(seed)
@@ -392,7 +590,8 @@ export function drawPoster(symbol: PosterSymbol, text: PosterText, seed: number)
   const ink = layer(W, H)
   const spot = layer(W, H)
   ink.fillStyle = ink.strokeStyle = INK
-  spot.fillStyle = spot.strokeStyle = SPOT
+  const { draw, spotInk } = posterSymbols[symbol]
+  spot.fillStyle = spot.strokeStyle = spotInk
   ink.lineWidth = 6
   ink.strokeRect(36, 36, W - 72, H - 72)
   ink.lineWidth = 2
@@ -406,9 +605,10 @@ export function drawPoster(symbol: PosterSymbol, text: PosterText, seed: number)
     spotTone: layer(BOX.w, BOX.h, '#fff'),
     ink: layer(BOX.w, BOX.h),
     spot: layer(BOX.w, BOX.h),
+    spotInk,
     rand,
   }
-  posterSymbols[symbol](sym)
+  draw(sym)
   for (const [ctx, tone, line, angle, dx, dy] of [
     [ink, sym.tone, sym.ink, Math.PI / 4, 0, 0],
     [spot, sym.spotTone, sym.spot, Math.PI / 12, 2.5, 1.5], // spot plate slightly out of register
@@ -426,7 +626,6 @@ export function drawPoster(symbol: PosterSymbol, text: PosterText, seed: number)
 
   squeezed(ink, text.name.toUpperCase(), '900 104px Montserrat', W / 2, 950, W - 170, 0.86, 2)
   ink.fillRect(110, 980, W - 220, 2)
-  squeezed(ink, text.alias.toUpperCase(), '600 30px "JetBrains Mono"', W / 2, 1022, W - 200, 1, 8)
 
   // Wear: specks and bald patches, worse along the two folds.
   const folds = { x: W / 2 + (rand() - 0.5) * 16, y: H / 2 + 20 + (rand() - 0.5) * 16 }
@@ -444,6 +643,19 @@ export function drawPoster(symbol: PosterSymbol, text: PosterText, seed: number)
     }
     ctx.restore()
   }
+
+  // The alias is small, so it skips the heavy wear above (which can eat a whole letter) and only gets light specks.
+  const fine = layer(W, H)
+  fine.fillStyle = INK
+  squeezed(fine, text.alias.toUpperCase(), '600 30px "JetBrains Mono"', W / 2, 1022, W - 200, 1, 8)
+  const speck = seeded(seed + 1)
+  fine.globalCompositeOperation = 'destination-out'
+  for (let i = 0; i < 500; i++) {
+    fine.beginPath()
+    fine.arc(150 + speck() * (W - 300), 994 + speck() * 36, 0.4 + speck() * 1.1, 0, Math.PI * 2)
+    fine.fill()
+  }
+  ink.drawImage(fine.canvas, 0, 0)
 
   // Print: ink sits in the paper (multiply), a touch soft.
   out.save()
@@ -552,6 +764,8 @@ export function drawPoster(symbol: PosterSymbol, text: PosterText, seed: number)
   const tearTo = edge.length
   run(W - 158, H - m, m, H - m, 3)
   run(m, H - m, m, m, 3)
+  // Some posters lose the bottom-left corner instead (own seed, so the rest of the print is unchanged).
+  if (seeded(seed + 2)() < 0.5) for (const p of edge) p[0] = W - p[0]
   out.save()
   out.globalCompositeOperation = 'destination-in'
   out.fillStyle = '#000'

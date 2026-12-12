@@ -2,6 +2,20 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Step 1.27: Villain poster: Riddler (original, symbol-based)
+- **Riddler symbol** (`riddlerWall` in `poster.ts`): a crime-scene flash photo of a big question mark spray-painted on a brick wall.
+  - Running-bond bricks of varied tone with pits and chips; the pavement; a hot flash centre falling off to dark corners.
+  - The question mark: a hand-held-can hook and dot with an overspray halo and flecks, drips running down from the strokes, and the paint thinner over the recessed mortar. The black plate is knocked back under the paint so the green reads.
+  - An evidence tent marker ("1") and a black-and-white forensic scale bar.
+- **Shared renderer changes:**
+  - Each symbol now brings its own spot ink: Joker red `#a3322a`, Riddler green `#2f7d42`.
+  - The small "a.k.a." line skips the heavy wear (it had eaten the L of LEETCODE) and only gets light specks.
+  - The torn corner is bottom-left or bottom-right by seed: Joker left, Riddler right, Two-Face right, Penguin left. So posters side by side don't look copy-pasted.
+  - Joker re-exported for the last two changes (136.9 KB).
+- `public/posters/riddler.webp`: 145.8 KB (budget 150). The LeetCode profile has `poster` with DRAFT alt text.
+- Verified: tsc, lint and build pass; both poster `<img>`s are in the prerendered HTML; screenshot of the Rogues Gallery shows Joker and Riddler next to the two placeholders.
+- Need from you: approve or reword the DRAFT Riddler alt text.
+
 ## 2026-12-12 · Step 1.26: Villain poster: Joker (original, symbol-based)
 - **`src/lib/textures/poster.ts`**: a canvas renderer for all four posters (1.27–1.29 only add a symbol). 800×1100, seeded so re-exports match:
   - **Paper:** warm stock, mottling, foxing, a coffee ring and a tide mark, two folds (shaded half, groove and ridge), browned edges, grain, a torn-off bottom-right corner (transparent) and yellowed tape on the top corners.
