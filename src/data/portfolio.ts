@@ -21,7 +21,7 @@ export const profile = {
   email: "rupammahato593@gmail.com",
   contactForm: "TODO", // TODO: Formspree endpoint, e.g. https://formspree.io/f/<id> (step 9.2)
   resumes: {
-    tech: "TODO", // TODO: résumé link (step 1.33)
+    tech: "https://drive.google.com/file/d/1kZjDYSPWgXuaxUoIqsTbVDlVQ_pSzC_2/view?usp=sharing",
     product: "TODO", // TODO: résumé link (step 1.33)
   },
 };
@@ -158,7 +158,6 @@ export const education = [
     degree:
       "Dual Degree (5Y): B.Tech (Hons.) Civil Engineering + M.Tech Environmental Engineering & Management",
     institute: "IIT Kharagpur",
-    score: "CGPA 6.40 / 10",
   },
   { year: "2022", degree: "AISSCE (Class XII)", institute: "DAV Public School, Bistupur, Jamshedpur", score: "95%" },
   { year: "2020", degree: "AISSE (Class X)", institute: "DAV Public School, Bistupur, Jamshedpur", score: "93.6%" },

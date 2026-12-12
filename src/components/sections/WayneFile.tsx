@@ -22,7 +22,7 @@ function Wayne() {
               <li key={e.year}>
                 <span className="font-semibold">{e.degree}</span>
                 <span className="block text-sm text-muted">
-                  {e.institute} · {e.year} · {e.score}
+                  {[e.institute, e.year, e.score].filter(Boolean).join(" · ")}
                 </span>
               </li>
             ))}

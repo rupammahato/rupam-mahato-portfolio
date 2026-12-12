@@ -2,6 +2,12 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-12 · Content: CGPA removed, Tech résumé linked
+- Removed the IIT Kharagpur CGPA from `education`; `WayneFile` now joins institute, year and score only when present, so the line reads "IIT Kharagpur · 2027".
+- `profile.resumes.tech` points at your Google Drive résumé (opens in a new tab). Step 1.33 is half done: Product résumé is still TODO.
+- Verified: tsc, lint and build pass; no "CGPA" in `dist/index.html`; the Tech button links to the Drive file.
+- Need from you: Product résumé link.
+
 ## 2026-12-12 · Content: links from you
 - Filled in `src/data/portfolio.ts`: email, LinkedIn handle and URL (Penguin card), Megalith live link, Load Balancer live and GitHub links.
 - Verified: lint and build pass, and all five values appear in the prerendered `dist/index.html`.
