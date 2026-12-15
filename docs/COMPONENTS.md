@@ -24,7 +24,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `ContactForm` | UI | none | `ui`, `profile.email`, `profile.contactForm` | 2.10, 9.2 | done (markup; submit in 9.2) |
 | `ContributionGraph` | UI | `weeks` | GitHub stats | 8.5 | todo |
 | `Sparkline` | UI | `points` | Codeforces rating history | 8.5 | todo |
-| `Loader` | UI | none | `ui.boot` | 10.1 | todo |
+| `Loader` | UI | none | `ui.boot` | 10.1 | done |
 | `SmoothScroll` | UI | `children` | `useUI.reducedMotion` | 10.2 | todo |
 | `SoundToggle` | UI | none | `useUI.sound` | 10.4 | todo |
 | `KonamiEgg` | UI | none | `ui.easterEgg` | 10.6 | todo |

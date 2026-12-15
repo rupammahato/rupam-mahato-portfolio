@@ -27,6 +27,7 @@ export default function HeroCanvas() {
       camera={{ position: [0, 42, 0], fov: 50, near: 0.1, far: 2500 }}
       onCreated={(state) => {
         setReady(true)
+        requestAnimationFrame(() => useUI.getState().set({ heroReady: true })) // first frame is on screen
         if (import.meta.env.DEV) (window as unknown as { __r3f: unknown }).__r3f = state // for scripted checks
       }}
       className={`transition-opacity duration-(--duration-slow) ${ready ? 'opacity-100' : 'opacity-0'}`}

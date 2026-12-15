@@ -141,6 +141,29 @@
     visibility: visible;
   }
 }
+/* While the boot loader is up the reveal waits for it, so the failsafe waits a little longer too. */
+.boot.hero-anim #hero h1 {
+  animation-delay: 2.8s;
+}
+
+/* Boot loader (10.1): shown only when the head script adds `boot`; fades out when React marks it done, or by 2.5 s
+   regardless (no JS, or the hero scene never draws). */
+.boot-loader {
+  display: none;
+}
+.boot .boot-loader {
+  display: flex;
+  animation: boot-out 300ms 2.2s forwards;
+}
+.boot .boot-loader[data-done] {
+  animation-delay: 0s;
+}
+@keyframes boot-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
 
 /* Batcomputer detail panel (4.5): slides in from the right. Durations are 0 under reduced motion. */
 @keyframes case-in {

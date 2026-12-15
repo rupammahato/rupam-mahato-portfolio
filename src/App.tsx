@@ -6,6 +6,7 @@ import RoguesGallery from './components/sections/RoguesGallery.tsx'
 import Skills from './components/sections/Skills.tsx'
 import TrophyRoom from './components/sections/TrophyRoom.tsx'
 import WayneFile from './components/sections/WayneFile.tsx'
+import Loader from './components/ui/Loader.tsx'
 import SiteNav from './components/ui/SiteNav.tsx'
 import { ui } from './data/portfolio.ts'
 
@@ -19,6 +20,7 @@ export default function App() {
       >
         {ui.skipLink}
       </a>
+      <Loader />
       <SiteNav />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />

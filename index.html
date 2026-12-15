@@ -11,9 +11,20 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- Hero name reveal (3.12): hide the name until GSAP takes over; CSS shows it after 2.5 s if that never happens. -->
+    <!-- Hero name reveal (3.12): hide the name until GSAP takes over; CSS shows it after 2.5 s if that never happens.
+         Boot loader (10.1): once per tab, not on an #anchor link, and only on screens that get the 3D hero (D15). -->
     <script>
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('hero-anim')
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var root = document.documentElement
+        root.classList.add('hero-anim')
+        try {
+          var c = navigator.connection
+          if (!sessionStorage.getItem('booted') && !location.hash && Math.min(innerWidth, innerHeight) >= 600 && !(c && c.saveData)) {
+            root.classList.add('boot')
+            sessionStorage.setItem('booted', '1')
+          }
+        } catch (e) {}
+      }
     </script>
   </head>
   <body>

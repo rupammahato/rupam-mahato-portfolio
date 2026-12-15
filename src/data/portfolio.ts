@@ -148,6 +148,11 @@ export const ui = {
     screenReader: "Not yet available",
     noSignal: "No signal", // project screen placeholder status line (1.19)
   },
+  // DRAFT: boot-sequence loader lines (10.1). The first shows at once, the middle ones once the page is interactive,
+  // the last when the hero scene draws its first frame.
+  boot: {
+    lines: ["BATCOMPUTER // cold boot", "Mounting case archive", "Patching into the Gotham grid", "Signal online"],
+  },
 };
 
 export const education = [

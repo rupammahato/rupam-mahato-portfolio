@@ -948,7 +948,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 ## Phase 10: Global polish
 
 ### Step 10.1: Loader: Batcomputer boot sequence
-- Status: [ ] todo
+- Status: [x] done (progress from real milestones, not drei `useProgress`: the hero loads no files, and drei would pull three.js into the main chunk)
 - Goal: A short boot-sequence overlay while the hero 3D chunk loads.
 - Builds: `src/components/ui/Loader.tsx` (boot lines from `ui` data, tied to the actual load progress via drei `useProgress`)
 - Assets needed: emblem (1.14)

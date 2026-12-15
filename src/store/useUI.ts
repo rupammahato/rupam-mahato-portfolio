@@ -14,6 +14,8 @@ type UI = {
   focusedProject: string | null // project whose keyboard mirror button has focus: its screen lights up like hover
   activeCategory: number // Skills: the selected tab and the open belt pouch (6.2), index into Object.keys(skills)
   activeTrophy: number // Trophy Room: the lit case and the story shown (7.3), index into trophies
+  heroReady: boolean // the hero scene has drawn its first frame (10.1: ends the boot loader)
+  booted: boolean // the boot loader is gone or was skipped (10.1: the hero name reveal waits for it)
   set: (patch: Partial<Omit<UI, 'set'>>) => void
 }
 
@@ -30,5 +32,7 @@ export const useUI = create<UI>((set) => ({
   focusedProject: null,
   activeCategory: 0,
   activeTrophy: 0,
+  heroReady: false,
+  booted: false,
   set,
 }))

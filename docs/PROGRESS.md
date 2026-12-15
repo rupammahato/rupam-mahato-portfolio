@@ -2,6 +2,20 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Step 10.1: Loader: Batcomputer boot sequence
+- **`Loader.tsx`:** a full-screen night overlay with the emblem, four boot lines from `ui.boot.lines` (DRAFT) and a signal-yellow progress bar. It's decorative (`aria-hidden`); the real content is in the HTML underneath.
+- **When it shows:** decided by the `index.html` head script before first paint, so it never pops in over content. It shows only on the first visit in a tab, with no reduced motion, no `#anchor` in the URL, and a screen that gets the 3D hero (shorter side ≥ 600 px, no Save-Data). After hydration it bows out at once if the device can't run the 3D hero (e.g. no WebGL2).
+- **Progress from real milestones:** line 1 with the HTML, lines 2–3 at hydration, "Signal online" when the hero scene draws its first frame (new `heroReady` flag set from `HeroCanvas`). Then it fades out.
+  - Not drei `useProgress` as planned: the hero loads no files, and drei in the main chunk would bring three.js with it.
+- **2.5 s cap, twice:** JS starts the fade by 2.2 s, and a CSS animation does the same with no JS at all.
+- **Hero name reveal** now waits for the loader (new `booted` flag), so it plays in view instead of behind the overlay. Its CSS failsafe moves to 2.8 s while booting.
+- **Main chunk:** +0.5 kB gzip (113.2 → 113.7 kB); three.js stays out.
+- **Verified** on the production build in headless Chrome:
+  - First visit, 3 runs each on SwiftShader and on the real Intel GPU: the fade ended at 1.63–2.44 s.
+  - Reload, reduced motion, 400×800, an `#projects` link and JS off: no loader.
+  - LCP is the hero one-liner at 824 ms, not the loader.
+- Need from you: approve or reword the DRAFT boot lines in `ui.boot.lines`.
+
 ## 2026-12-16 · Step 9.3: Footer links and credits
 - Most of this shipped with 2.10. Checked against the "Done when" list:
   - Email, Tech résumé and the four profile icons all come from data.

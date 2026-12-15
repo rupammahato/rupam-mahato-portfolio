@@ -44,11 +44,13 @@ const skyline = (() => {
 })()
 
 // Name reveal (3.12): GSAP SplitText, loaded on demand so it isn't in the main chunk. aria: 'auto' keeps the name
-// readable as one word for screen readers (aria-label on the h1, the split characters hidden). Plays once.
+// readable as one word for screen readers (aria-label on the h1, the split characters hidden). Plays once, after the
+// boot loader (10.1) is gone so it isn't hidden behind it.
 function useNameReveal(h1: React.RefObject<HTMLHeadingElement | null>) {
+  const booted = useUI((s) => s.booted)
   useEffect(() => {
     const root = document.documentElement
-    if (!root.classList.contains('hero-anim') || !h1.current) return
+    if (!booted || !root.classList.contains('hero-anim') || !h1.current) return
     let revert = () => {}
     let cancelled = false
     void Promise.all([import('gsap'), import('gsap/SplitText')]).then(([{ gsap }, { SplitText }]) => {
@@ -66,7 +68,7 @@ function useNameReveal(h1: React.RefObject<HTMLHeadingElement | null>) {
       cancelled = true
       revert()
     }
-  }, [h1])
+  }, [h1, booted])
 }
 
 export default function Hero() {
