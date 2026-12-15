@@ -2,6 +2,22 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Step 11.4: Lazy loading and context audit
+- **Passed; no fixes needed.** Headless Chrome on the real Intel GPU, production build, 1366×900. I scrolled top to bottom three times in 450 px steps, with a spy on every WebGL context and the Network log on.
+- **Live contexts:** at most **2 at once** (scrollY 5850, the road leaving as the Batcomputer arrives). 17 were created over the three passes and all but the hero's were released; one was alive back at the top.
+- **Scene code downloads about one screen ahead of its section** (the 25% IntersectionObserver margin):
+
+  | Scene code | Requested at scrollY | Section starts at |
+  |---|---|---|
+  | Hero, City | 0 | 0 |
+  | Road | 1350 | 1840 |
+  | Batcomputer | 5850 | 6475 |
+  | Belt + environment | 6750 | 7556 |
+  | Trophy Room | 8100 | 8733 |
+
+  Also at load: `gsap` + `SplitText` (hero name reveal) and `lenis`.
+- **Console** over all three passes: no "too many WebGL contexts" warning. The only message is three.js's `THREE.Clock` deprecation from inside react-three-fiber.
+
 ## 2026-12-16 · Step 11.3: Adaptive quality
 - **`AdaptiveQuality.tsx`** (drei `PerformanceMonitor`) inside all five canvases.
   - It averages fps over 250 ms windows and judges every 10, about 2.5 s.

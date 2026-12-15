@@ -1033,7 +1033,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: DevTools Performance with CPU 6× slowdown; `?debug` shows the tier; CHECK.
 
 ### Step 11.4: Lazy loading and context audit
-- Status: [ ] todo
+- Status: [x] done (audit passed; no fixes needed)
 - Goal: Confirm only on-screen scenes exist and nothing loads early.
 - Builds: fixes only
 - Assets needed: none
