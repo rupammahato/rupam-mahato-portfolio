@@ -123,7 +123,7 @@ src/
     sections/                # DOM sections (About, CaseFiles, Rogues, Footer)
     ui/                      # Loader, Cursor, SoundToggle, TechIcon
   shaders/                   # windows, rain, crt
-public/models  public/textures  public/screens  public/audio
+public/screens  public/posters  public/fonts  public/icons  public/cursor   (no models, textures or audio files: all procedural)
 ```
 
 ## 7. Build order

@@ -2,6 +2,15 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Step 11.2: Model and texture compression pass
+- **Nothing to compress:** no GLB, texture or audio file ships. The figure, car, city, cave, belt, trophies, every texture and the rain and thunder are all generated in code (your asset decision, 1.22–1.25).
+- **Every shipped file is within its ASSETS.md budget:**
+  - Posters: 136.9 / 145.8 / 144.9 / 141.4 KB (≤ 150; lazy-loaded).
+  - Screenshots: 19.5 + 8.5 and 84.5 + 35.8 KB (≤ 250 / ≤ 80 for phones).
+  - Fonts: 47.2 / 39.5 / 37.1 KB.
+  - Icons, emblem, cursor, favicon: all ≤ 4 KB.
+- **Removed** the empty `public/audio`, `public/models` and `public/textures` placeholder folders, which were copied into every build for nothing. PLAN.md §6 now lists the folders that exist.
+
 ## 2026-12-16 · Step 11.1: Bundle audit
 - **Budgets** (production build, gzip; measured with `npx vite-bundle-visualizer`, not added to `package.json`):
 

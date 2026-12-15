@@ -1015,7 +1015,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: `npm run build` chunk table plus `npx vite-bundle-visualizer`.
 
 ### Step 11.2: Model and texture compression pass
-- Status: [ ] todo
+- Status: [x] done (no models or textures ship: all 3D, textures and audio are procedural; every file is within budget)
 - Goal: Compress every shipped model and texture to budget.
 - Builds: re-run gltf-transform on supplied GLBs (meshopt + WebP textures, or KTX2 where it measurably wins); screenshots/posters checked against budgets
 - Assets needed: whatever user assets have arrived
