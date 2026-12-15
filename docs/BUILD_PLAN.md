@@ -1136,7 +1136,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: the Vercel production deployment is green; `git log origin/main -1`.
 
 ### Step 12.5: Verify production
-- Status: [ ] todo
+- Status: [~] mostly done 2026-12-16 (live v2, files, meta, stats, Lighthouse all verified; the form waits on 9.2, and a real link-unfurl check is yours)
 - Goal: Confirm the live domain serves v2 correctly, with a rollback ready.
 - Builds: none (checks only). Rollback is Vercel "Instant Rollback" to the previous production deployment, or redeploying tag `v1-old-portfolio`.
 - Assets needed: none

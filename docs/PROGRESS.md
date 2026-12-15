@@ -2,6 +2,26 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Step 12.5: Verify production
+- Pushed `dark-knight-v2` and fast-forwarded `main` to `53941ad` (steps 11.1–11.9 plus Phase 12 notes). Vercel served it about 60 s later.
+- **Live checks on https://rupam-mahato-portfolio.vercel.app/:**
+  - Files: `og.jpg`, `robots.txt`, `sitemap.xml`, both hero videos and both posters return 200 with the right types.
+  - `styleguide.html` is a 404 (good).
+  - Canonical, Open Graph, Twitter and JSON-LD `Person` tags are present in the served HTML.
+  - `/api/stats/github`, `/leetcode` and `/codeforces` all return live numbers.
+- **Lighthouse on the live URL** (2 runs each):
+
+  | | Performance | Accessibility | Best Practices | SEO |
+  |---|---|---|---|---|
+  | Desktop | 97–99 | 100 | 100 | 100 |
+  | Mobile | 91–95 | 100 | 100 | 100 |
+
+  This matches the 11.9 local scores.
+- **Left:**
+  - The contact form can't deliver until you give me the Formspree endpoint (9.2).
+  - Paste the URL into a LinkedIn or WhatsApp message to see the preview card for real.
+- **Rollback if ever needed:** Vercel "Instant Rollback", or redeploy tag `v1-old-portfolio`.
+
 ## 2026-12-16 · Phase 12: launch status
 - **12.2 Preview deployment** and **12.4 Merge to main: done in practice.** You had me push `dark-knight-v2` and fast-forward `main` after each step, so production has served v2 since Phase 1. Checked today on the live site: `/api/stats/github`, `/leetcode` and `/codeforces` all return 200 with live numbers.
 - **12.1 TODO sweep: blocked on you.** `node scripts/list-todos.ts` lists 3 items:
