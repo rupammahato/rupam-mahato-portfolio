@@ -73,8 +73,16 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 
 | Name | Used in | Source | License | File path | Size budget | Status |
 |---|---|---|---|---|---|---|
-| Hero loop (mobile / reduced motion) | hero fallback | captured from our own procedural scene | own | `public/video/hero-loop.webm`, `.mp4` | ≤ 2.5 MB each | todo (11.5) |
-| Hero poster frame | hero fallback, LCP image on mobile | frame from the same capture | own | `public/video/hero-poster.webp` | ≤ 120 KB | todo (11.5) |
+| Hero loop (phones without 3D) | hero fallback | captured from our own procedural scene | own | `public/video/hero-loop.webm`, `.mp4` | ≤ 2.5 MB each · actual 1.92 MB WebM (VP9), 1.88 MB MP4 (H.264); 720×1280, 8 s, 30 fps | done (11.5) |
+| Hero poster frame (portrait) | video poster; poster-only under reduced motion / Save-Data | the loop's first frame | own | `public/video/hero-poster.webp` | ≤ 120 KB · actual 29.9 KB | done (11.5) |
+| Hero poster frame (landscape) | same, on wide screens (e.g. a desktop with reduced motion) | a 1600×900 frame of the same scene | own | `public/video/hero-poster-wide.webp` | ≤ 120 KB · actual 68.0 KB | done (11.5) |
+
+**Remaking the loop** (if the hero scene changes): with `npm run preview` running, record the hero canvas in headless Chrome at a 720×1280 viewport, DPR 1.5, `?quality=high`, for about 24 s. Use `canvas.captureStream(30)` + `MediaRecorder`, VP9 at 20 Mbps, with Chrome flags `--use-angle=d3d11 --enable-gpu --ignore-gpu-blocklist`. Then cut it into a seamless loop with ffmpeg: take 14–22 s; cross-fade its last second (22–23 s) into the first (14–15 s); scale to 720×1280 at 30 fps. Encode it:
+- WebM: two-pass `libvpx-vp9 -b:v 2000k -maxrate 2400k -cpu-used 1`.
+- MP4: two-pass `libx264 -preset veryslow -b:v 2050k -maxrate 2500k -movflags +faststart`.
+- Posters: `libwebp -quality 72`.
+
+Check: the seam (last → first frame) should score the same PSNR as an ordinary frame step; ours is 32.7 vs 32.6 dB.
 
 ## Realistic assets made or sourced by me (free, original)
 

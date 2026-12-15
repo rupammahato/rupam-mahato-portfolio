@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { profile, ui } from '../../data/portfolio.ts'
+import { wants3D } from '../../lib/capability.ts'
 import { emblem } from '../../lib/emblem.ts'
 import { useHydrated } from '../../lib/useHydrated.ts'
 import { useUI } from '../../store/useUI.ts'
@@ -71,6 +72,43 @@ function useNameReveal(h1: React.RefObject<HTMLHeadingElement | null>) {
   }, [h1, booted])
 }
 
+// Hero fallback (11.5) wherever the 3D scene doesn't run (phones, reduced motion, no WebGL): an 8 s loop recorded from
+// the scene itself, or just its poster frame under reduced motion or Save-Data. Rendered after hydration only, so
+// desktops never request it; the poster is preloaded by a media-queried <link> in index.html so it shows at once.
+// Portrait frames, plus a landscape poster for wide screens (a desktop with reduced motion).
+function HeroFallback() {
+  const show = useUI((s) => !wants3D(s))
+  const play = useUI((s) => !s.reducedMotion && !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData)
+  if (!show) return null
+  const poster = (
+    <picture>
+      <source media="(min-aspect-ratio: 1/1)" srcSet="/video/hero-poster-wide.webp" />
+      <img src="/video/hero-poster.webp" alt="" className="absolute inset-0 size-full object-cover" />
+    </picture>
+  )
+  if (!play) return poster
+  return (
+    <video
+      // React doesn't reflect `muted` as an attribute; set the property before play() so mobile autoplay allows it.
+      ref={(v) => {
+        if (v) {
+          v.muted = true
+          void v.play().catch(() => {})
+        }
+      }}
+      autoPlay
+      muted
+      loop
+      playsInline
+      poster={matchMedia('(min-aspect-ratio: 1/1)').matches ? '/video/hero-poster-wide.webp' : '/video/hero-poster.webp'}
+      className="absolute inset-0 size-full object-cover"
+    >
+      <source src="/video/hero-loop.webm" type="video/webm; codecs=vp9" />
+      <source src="/video/hero-loop.mp4" type="video/mp4" />
+    </video>
+  )
+}
+
 export default function Hero() {
   const h1 = useRef<HTMLHeadingElement>(null)
   const hydrated = useHydrated()
@@ -90,6 +128,7 @@ export default function Hero() {
             <rect key={b.x} x={b.x} y={400 - b.h} width={b.w} height={b.h} className="fill-night" />
           ))}
         </svg>
+        {hydrated && <HeroFallback />}
         <LazyCanvas scene={heroScene} className="absolute inset-0" />
         {/* contrast scrim: keeps the text readable over the brightest parts of the scene */}
         <div className="absolute inset-0 bg-linear-to-r from-night/90 via-night/65 to-transparent md:via-night/55" />

@@ -1042,7 +1042,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: scroll the page with DevTools console and Network open; CHECK.
 
 ### Step 11.5: Mobile hero video fallback
-- Status: [ ] todo
+- Status: [x] done (captured with a headless-Chrome recorder script instead of a dev page; recipe in ASSETS.md)
 - Goal: Mobile and reduced-motion visitors see a short pre-rendered loop of the real hero scene (PLAN §5).
 - Builds: an 8 s seamless loop captured from our own scene (dev-only capture page using `canvas.captureStream` + `MediaRecorder`), encoded to `public/video/hero-loop.webm` + `.mp4`, plus poster `hero-poster.webp`; `<video muted playsinline loop>` in `Hero.tsx` (paused under reduced motion, poster only)
 - Assets needed: hero loop video and poster (made by us from the procedural scene)

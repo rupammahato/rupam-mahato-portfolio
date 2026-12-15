@@ -11,6 +11,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- hero fallback poster (11.5): only where the 3D hero won't run (shorter side under 600 px, or reduced motion) -->
+    <link rel="preload" href="/video/hero-poster.webp" as="image" type="image/webp" media="((max-width: 599px) or (max-height: 599px)) and (max-aspect-ratio: 1/1), (prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1)" />
+    <link rel="preload" href="/video/hero-poster-wide.webp" as="image" type="image/webp" media="((max-width: 599px) or (max-height: 599px)) and (min-aspect-ratio: 1/1), (prefers-reduced-motion: reduce) and (min-aspect-ratio: 1/1)" />
     <!-- Hero name reveal (3.12): hide the name until GSAP takes over; CSS shows it after 2.5 s if that never happens.
          Boot loader (10.1): once per tab, not on an #anchor link, and only on screens that get the 3D hero (D15). -->
     <script>

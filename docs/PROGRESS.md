@@ -2,6 +2,29 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Step 11.5: Mobile hero video fallback
+- **The loop:** 8 s of our own hero scene, rain, signal, searchlights and skyline. Recorded off the canvas on the real GPU at high quality, portrait.
+  - It's a seamless loop: the last second cross-fades into the first, and the jump from last to first frame measures the same as an ordinary frame step (PSNR 32.7 vs 32.6 dB).
+  - `hero-loop.webm` (VP9) is 1.92 MB and `hero-loop.mp4` (H.264, for older iPhones) 1.88 MB, both under the 2.5 MB budget.
+  - Posters: `hero-poster.webp` (portrait, 29.9 KB) and `hero-poster-wide.webp` (landscape, 68 KB). The wide one stops a desktop with reduced motion getting a blurry crop of a portrait frame.
+- **Who sees what** (`HeroFallback` in `Hero.tsx`):
+  - Desktops and tablets get the live 3D and **never request** any of it.
+  - Phones (and no-WebGL devices) get the muted, inline, looping video.
+  - Reduced motion or Save-Data gets the poster only: no video element, no download, no autoplay.
+- **Poster at once:** a media-queried `<link rel=preload>` in `index.html` fetches the right poster while the HTML is still arriving (about 18 ms after navigation in testing). Only the screens that will use it fetch it, and each orientation gets its own file.
+- **Verified** (headless Chrome, preview build; 5/5 pass):
+
+  | Setup | Result |
+  |---|---|
+  | Desktop 1366×900 | 3D canvas; zero `/video/` requests |
+  | Phone 390×844 | poster at 18 ms, WebM at 390 ms, playing |
+  | Phone landscape | wide poster, playing |
+  | Phone + reduced motion | portrait poster only |
+  | Desktop + reduced motion | wide poster only |
+
+  Text stays readable over the video (screenshot checked).
+- **Worth a look on your phone:** iOS Safari picks the MP4. I couldn't test Safari here.
+
 ## 2026-12-16 · Step 11.4: Lazy loading and context audit
 - **Passed; no fixes needed.** Headless Chrome on the real Intel GPU, production build, 1366×900. I scrolled top to bottom three times in 450 px steps, with a spy on every WebGL context and the Network log on.
 - **Live contexts:** at most **2 at once** (scrollY 5850, the road leaving as the Batcomputer arrives). 17 were created over the three passes and all but the hero's were released; one was alive back at the top.
