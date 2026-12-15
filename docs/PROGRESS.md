@@ -2,6 +2,23 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Step 10.2: Lenis smooth scroll
+- **`SmoothScroll.tsx`:** Lenis, loaded after hydration as its own chunk (6.2 kB gzip; main chunk +0.3 kB). Only on mouse/trackpad devices without reduced motion. Touch keeps native scrolling, and Lenis also follows a later reduced-motion change by itself.
+- **No GSAP ticker or ScrollTrigger sync**, though the plan named them: nothing on the site uses ScrollTrigger. The road, nav and observers read the real window scroll, which Lenis moves. So Lenis runs on its own `autoRaf`, and GSAP stays out of the main chunk.
+- **Same-page links** clicked with a pointer glide to their target (honouring `scroll-margin`) and push the hash. Lenis's own `anchors` option doesn't cancel the browser's jump, so I don't use it. Keyboard-activated links (skip link, Enter on a nav link) are left to the browser, which also moves focus.
+- `allowNestedScroll` keeps the wheel inside the case-file card and project panel when they overflow.
+- **Bug caught and fixed:** for about a second after a wheel tick, Lenis kept gliding to its old target and swallowed PageDown and Space. Any key press now calls `lenis.reset()`, handing scrolling back to the browser.
+- **Verified** in headless Chrome (real Intel GPU), production build, 11 checks:
+  - The wheel glides (67 frames, 300 px → 299).
+  - PageDown and Space scroll, including 200 ms after a wheel. Home returns to the top.
+  - A nav click glides to `#projects`, 64 px from the top (its scroll-margin), and updates the hash.
+  - Road checkpoints advance 0 → 1 → 2 → 3 under the smooth wheel.
+  - A scrollable box scrolls itself, not the page.
+  - Skip link: Tab, then Enter, moves focus to `<main>`.
+  - Touch emulation and reduced motion: Lenis isn't loaded.
+- Not checked: a real trackpad (headless only sends wheel events). Worth a feel on your laptop.
+- Need from you: nothing.
+
 ## 2026-12-16 · Step 10.1: Loader: Batcomputer boot sequence
 - **`Loader.tsx`:** a full-screen night overlay with the emblem, four boot lines from `ui.boot.lines` (DRAFT) and a signal-yellow progress bar. It's decorative (`aria-hidden`); the real content is in the HTML underneath.
 - **When it shows:** decided by the `index.html` head script before first paint, so it never pops in over content. It shows only on the first visit in a tab, with no reduced motion, no `#anchor` in the URL, and a screen that gets the 3D hero (shorter side ≥ 600 px, no Save-Data). After hydration it bows out at once if the device can't run the 3D hero (e.g. no WebGL2).

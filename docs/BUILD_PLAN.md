@@ -957,7 +957,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: hard reload with DevTools "Fast 4G" throttling; reload again (skipped); CHECK.
 
 ### Step 10.2: Lenis smooth scroll
-- Status: [ ] todo
+- Status: [x] done (Lenis on its own `autoRaf`: nothing uses ScrollTrigger, and everything reads the real window scroll, so there is nothing to sync and GSAP stays out of the main chunk)
 - Goal: Smooth scrolling that stays in sync with GSAP ScrollTrigger and anchor links.
 - Builds: `src/components/ui/SmoothScroll.tsx` (Lenis driven by `gsap.ticker`, `ScrollTrigger.update` on scroll, anchor handling, off for reduced motion and touch)
 - Assets needed: none

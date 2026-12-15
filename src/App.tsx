@@ -8,6 +8,7 @@ import TrophyRoom from './components/sections/TrophyRoom.tsx'
 import WayneFile from './components/sections/WayneFile.tsx'
 import Loader from './components/ui/Loader.tsx'
 import SiteNav from './components/ui/SiteNav.tsx'
+import SmoothScroll from './components/ui/SmoothScroll.tsx'
 import { ui } from './data/portfolio.ts'
 
 // Page order follows PLAN.md §3 (and the key order of ui.sections).
@@ -21,6 +22,7 @@ export default function App() {
         {ui.skipLink}
       </a>
       <Loader />
+      <SmoothScroll />
       <SiteNav />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
