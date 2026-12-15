@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Object3D, PMREMGenerator } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { useUI } from '../../../store/useUI.ts'
+import AdaptiveQuality from '../shared/AdaptiveQuality.tsx'
 import Belt from './Belt.tsx'
 
 const debug = new URLSearchParams(location.search).has('debug')
@@ -40,6 +41,7 @@ export default function BeltCanvas() {
       <directionalLight position={[0, 3, -6]} color="#8fb2dc" intensity={2.5} />
       <Belt />
       {debug && <Stats />}
+      <AdaptiveQuality />
     </Canvas>
   )
 }

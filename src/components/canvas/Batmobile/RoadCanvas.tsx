@@ -2,6 +2,7 @@ import { Stats } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { useMemo, useState } from 'react'
 import { useUI } from '../../../store/useUI.ts'
+import AdaptiveQuality from '../shared/AdaptiveQuality.tsx'
 import City from '../GothamHero/City.tsx'
 import Checkpoints from './Checkpoints.tsx'
 import Drive from './Drive.tsx'
@@ -39,6 +40,7 @@ export default function RoadCanvas() {
         <meshBasicMaterial color="#07090c" />
       </mesh>
       {debug && <Stats />}
+      <AdaptiveQuality />
     </Canvas>
   )
 }

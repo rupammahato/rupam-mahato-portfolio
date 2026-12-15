@@ -1024,7 +1024,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: `ls -l public/models public/screens public/posters`; ASSETS.md budgets.
 
 ### Step 11.3: Adaptive quality
-- Status: [ ] todo
+- Status: [x] done (drei `PerformanceMonitor` in every canvas; `AdaptiveDpr` left out: it only reacts to `performance.regress()`, which nothing here calls)
 - Goal: drei `PerformanceMonitor` + `AdaptiveDpr` on every canvas, driving the quality tiers.
 - Builds: `src/components/canvas/shared/LazyCanvas.tsx` (monitor → `useUI.quality`), tier rules (rain/instance counts, bloom on/off, DPR cap)
 - Assets needed: none

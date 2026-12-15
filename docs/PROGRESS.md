@@ -2,6 +2,22 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Step 11.3: Adaptive quality
+- **`AdaptiveQuality.tsx`** (drei `PerformanceMonitor`) inside all five canvases.
+  - It averages fps over 250 ms windows and judges every 10, about 2.5 s.
+  - Mostly under 40 fps (on a 60 Hz screen; 60 on a 100 Hz+ one) sheds a tier, high → medium → low. Mostly at the refresh rate wins one back.
+  - The tiers already drive DPR (1.5× vs 1×), post-processing (off at low), rain count and building density.
+- **Ceiling, not override:** the device class (desktop high, tablet medium) is now a ceiling in `capability.ts`. Resizes used to reset the tier to the device's, undoing any drop. `?quality=` still pins a tier for testing, with no adapting.
+- **No ping-pong:** after 3 reversals (down then up, or up then down) the tier stays put. drei's own `flipflops` wasn't usable: it counts the repeated "slow" verdicts at the lowest tier too, so in testing it used up its budget and froze the tier at low for good.
+- **`?debug`** shows the live tier as a badge on each scene.
+- **`AdaptiveDpr` not added:** it only reacts to `performance.regress()`, which only camera controls call, and we have none.
+- **Verified** on the real Intel GPU (headless, so uncapped at about 140 fps):
+  - 6× CPU throttling still gave 67 fps there, above the limit for a 140 Hz "screen". So I used 20×, which gave about 20 fps.
+  - Under 20×: high → medium at 3.4 s, → low at 7.1 s.
+  - Throttle lifted: → medium at 2.6 s, → high at 5.2 s, fps back to 140.
+  - Alternating throttle on and off: high → medium → low → medium → high → medium → low → medium, then frozen through two more cycles.
+- Worth a feel on your laptop: on its 60 Hz screen the 6× DevTools throttle should trip it as the plan describes.
+
 ## 2026-12-16 · Step 11.2: Model and texture compression pass
 - **Nothing to compress:** no GLB, texture or audio file ships. The figure, car, city, cave, belt, trophies, every texture and the rain and thunder are all generated in code (your asset decision, 1.22–1.25).
 - **Every shipped file is within its ASSETS.md budget:**

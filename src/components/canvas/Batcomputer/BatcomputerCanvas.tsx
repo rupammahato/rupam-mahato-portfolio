@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber'
 import { useState } from 'react'
 import { Object3D } from 'three'
 import { useUI } from '../../../store/useUI.ts'
+import AdaptiveQuality from '../shared/AdaptiveQuality.tsx'
 import BatcomputerControls from './BatcomputerControls.tsx'
 import CaveBackdrop from './CaveBackdrop.tsx'
 import { FOV, OVERVIEW } from './layout.ts'
@@ -38,6 +39,7 @@ export default function BatcomputerCanvas() {
       <MonitorWall />
       <BatcomputerControls />
       {debug && <Stats />}
+      <AdaptiveQuality />
     </Canvas>
   )
 }

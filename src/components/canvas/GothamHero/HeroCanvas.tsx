@@ -2,6 +2,7 @@ import { Stats } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { useState } from 'react'
 import { useUI } from '../../../store/useUI.ts'
+import AdaptiveQuality from '../shared/AdaptiveQuality.tsx'
 import BatSignal from './BatSignal.tsx'
 import CameraRig from './CameraRig.tsx'
 import City from './City.tsx'
@@ -50,6 +51,7 @@ export default function HeroCanvas() {
       </mesh>
       <PostFX />
       {debug && <Stats />}
+      <AdaptiveQuality />
     </Canvas>
   )
 }

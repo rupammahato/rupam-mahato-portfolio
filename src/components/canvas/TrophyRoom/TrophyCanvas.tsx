@@ -5,6 +5,7 @@ import { Object3D, PMREMGenerator } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { trophies } from '../../../data/portfolio.ts'
 import { useUI } from '../../../store/useUI.ts'
+import AdaptiveQuality from '../shared/AdaptiveQuality.tsx'
 import DisplayCase from './DisplayCase.tsx'
 import Trophy from './Trophy.tsx'
 
@@ -63,6 +64,7 @@ export default function TrophyCanvas() {
         </DisplayCase>
       ))}
       {debug && <Stats />}
+      <AdaptiveQuality />
     </Canvas>
   )
 }

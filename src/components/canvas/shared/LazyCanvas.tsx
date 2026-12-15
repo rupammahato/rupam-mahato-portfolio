@@ -3,6 +3,14 @@ import { wants3D, watchCapability } from '../../../lib/capability.ts'
 import { useHydrated } from '../../../lib/useHydrated.ts'
 import { useUI } from '../../../store/useUI.ts'
 
+const debug = typeof location !== 'undefined' && new URLSearchParams(location.search).has('debug')
+
+// `?debug` (11.3): the current quality tier, top right of each live scene.
+function QualityBadge() {
+  const quality = useUI((s) => s.quality)
+  return <span data-quality={quality} className="absolute top-2 right-2 z-10 rounded-control bg-night/80 px-2 py-1 font-mono text-xs text-signal">{quality}</span>
+}
+
 type Props = { scene: () => Promise<{ default: ComponentType }>; className?: string }
 
 // A 3D scene behind a section (3.1). Renders nothing in the prerender and the hydration pass; afterwards it downloads
@@ -28,6 +36,7 @@ export default function LazyCanvas({ scene, className = '' }: Props) {
   if (!hydrated) return null
   return (
     <div ref={box} aria-hidden="true" className={className}>
+      {debug && capable && inView && <QualityBadge />}
       {capable && inView && (
         <Suspense fallback={null}>
           <Scene />

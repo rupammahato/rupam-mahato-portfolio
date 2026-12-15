@@ -14,6 +14,25 @@ const hasWebGL2 = () => {
 }
 
 const qualities: Record<Device, Quality> = { phone: 'low', tablet: 'medium', desktop: 'high' }
+const tiers: Quality[] = ['low', 'medium', 'high']
+
+// Adaptive quality (11.3): the device class sets a ceiling; the canvases' performance monitors shed tiers below it
+// when frames drop and win them back when there is headroom. After 3 reversals (down then up, or up then down) the
+// tier stays put, so it can't ping-pong. A `?quality=` override pins the tier (no adapting).
+let ceiling: Quality = 'low'
+let shed = 0
+let pinned = false
+let lastStep = 0
+let reversals = 0
+const applyQuality = () => useUI.getState().set({ quality: tiers[Math.max(0, tiers.indexOf(ceiling) - shed)] })
+export function adaptQuality(step: 1 | -1) {
+  const next = Math.min(tiers.indexOf(ceiling), Math.max(0, shed - step))
+  if (pinned || reversals >= 3 || next === shed) return // already at the floor/ceiling: not a change, not a reversal
+  if (lastStep && step !== lastStep) reversals++
+  lastStep = step
+  shed = next
+  applyQuality()
+}
 
 function evaluate() {
   const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true
@@ -25,8 +44,10 @@ function evaluate() {
         ? 'tablet'
         : 'desktop'
   const override = new URLSearchParams(location.search).get('quality')
-  const quality = override === 'high' || override === 'medium' || override === 'low' ? override : qualities[device]
-  useUI.getState().set({ device, quality, webgl, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches })
+  pinned = override === 'high' || override === 'medium' || override === 'low'
+  ceiling = pinned ? (override as Quality) : qualities[device]
+  useUI.getState().set({ device, webgl, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches })
+  applyQuality()
 }
 
 let started = false
