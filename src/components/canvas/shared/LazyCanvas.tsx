@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react'
-import { wants3D, watchCapability } from '../../../lib/capability.ts'
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
+import { wants3D, watchCapability, webglFailed } from '../../../lib/capability.ts'
 import { useHydrated } from '../../../lib/useHydrated.ts'
 import { useUI } from '../../../store/useUI.ts'
 
@@ -9,6 +9,17 @@ const debug = typeof location !== 'undefined' && new URLSearchParams(location.se
 function QualityBadge() {
   const quality = useUI((s) => s.quality)
   return <span data-quality={quality} className="absolute top-2 right-2 z-10 rounded-control bg-night/80 px-2 py-1 font-mono text-xs text-signal">{quality}</span>
+}
+
+// A scene that throws (no WebGL context, a failed chunk) must not take the page down: drop to the non-3D site.
+class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError = () => ({ failed: true })
+  componentDidCatch = (error: unknown) => {
+    console.warn('3D scene failed, using the non-3D site:', error)
+    webglFailed()
+  }
+  render = () => (this.state.failed ? null : this.props.children)
 }
 
 type Props = { scene: () => Promise<{ default: ComponentType }>; className?: string }
@@ -38,9 +49,11 @@ export default function LazyCanvas({ scene, className = '' }: Props) {
     <div ref={box} aria-hidden="true" className={className}>
       {debug && capable && inView && <QualityBadge />}
       {capable && inView && (
-        <Suspense fallback={null}>
-          <Scene />
-        </Suspense>
+        <SceneBoundary>
+          <Suspense fallback={null}>
+            <Scene />
+          </Suspense>
+        </SceneBoundary>
       )}
     </div>
   )

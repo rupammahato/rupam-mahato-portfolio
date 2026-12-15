@@ -29,7 +29,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `SoundToggle` | UI | none | `useUI.sound`, `ui.nav.sound` | 10.4 | done (in SiteNav, after hydration) |
 | `KonamiEgg` | UI | none | `ui.easterEgg` | 10.6 | done (swarm in lazy `BatSwarm.tsx`) |
 | `useUI` store (`src/store/useUI.ts`) | UI (state) | n/a | n/a | 3.1, 4.4 (`selectedProject`, `focusedProject`) | done |
-| `LazyCanvas` | 3D canvas (wrapper) | `scene: () => import(...)`, `className` | `useUI` (quality, webgl) | 3.1, 11.3 | done (3.1) |
+| `LazyCanvas` | 3D canvas (wrapper) | `scene: () => import(...)`, `className` | `useUI` (quality, webgl) | 3.1, 11.3, 11.9 (error boundary → non-3D site) | done (3.1) |
 
 ## DOM sections (content-first, also the fallback)
 
@@ -54,7 +54,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 
 | Name | Type | Props | Data it reads | Built in step | Status |
 |---|---|---|---|---|---|
-| `HeroCanvas` | 3D canvas | none | `useUI` | 3.1 | done (3.1) |
+| `HeroCanvas` | 3D canvas | none | `useUI` | 3.1, 11.9 (shader warm-up) | done (3.1) |
 | `City` | 3D canvas | `lots?` (the hero skyline by default) | `useUI.quality` | 3.2, 3.3, 5.1 | done |
 | `CloudDeck` | 3D canvas | none | cloud sprite | 3.4 | done |
 | `Rain` | 3D canvas | `count?` | `useUI.quality` | 3.5 | done |

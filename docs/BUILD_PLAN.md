@@ -1078,7 +1078,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: `npm run build && npm run preview`, open those URLs; view source for the meta tags; paste the JSON-LD into validator.schema.org.
 
 ### Step 11.9: Lighthouse pass
-- Status: [ ] todo
+- Status: [x] done (desktop 99, mobile 93–94; a11y, best practices, SEO 100 everywhere)
 - Goal: Hit the targets on a production build.
 - Builds: fixes only
 - Assets needed: none

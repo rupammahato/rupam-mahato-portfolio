@@ -2,6 +2,24 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Step 11.9: Lighthouse pass
+- **Final scores** (Lighthouse 13.8 via `npx`, production build on `npm run preview`; 4 desktop runs, 2 mobile):
+
+  | | Performance | Accessibility | Best Practices | SEO | Blocking time | LCP | CLS |
+  |---|---|---|---|---|---|---|---|
+  | Desktop (target ≥ 80 / 95 / 95 / 95) | **99** ×4 | 100 | 100 | 100 | 10 ms | 0.3 s | 0.001 |
+  | Mobile (target ≥ 70) | **93–94** | 100 | 100 | 100 | 290–300 ms | 1.1 s | ≤ 0.015 |
+
+- **Before the fixes:** desktop 77 (72–85 across runs, under the 80 target), mobile 75–76, blocking time 310–690 ms on desktop.
+- **Fix 1: WebGL probe.** `capability.ts` created a throwaway WebGL2 context just to ask "is WebGL2 supported?", which cost 700 ms of main thread. It now checks whether the API exists.
+  - That would miss a GPU that has the API but can't make a context. So `LazyCanvas` now has an **error boundary**: if a scene fails to start, the site switches to its non-3D versions (hero video, evidence board, …) for the rest of the visit instead of crashing React.
+  - Tested by forcing every WebGL context to fail: the page survives with the video hero and the evidence board, and logs one warning.
+- **Fix 2: shader warm-up.** The hero's first frame stalled while the GPU compiled every shader.
+  - The canvas now waits (`frameloop="never"`) while `compileAsync` compiles them in parallel off the main thread. Then it starts drawing and fades in, still fully visible about 0.75 s after load.
+  - The warm-up binds a render target when post-processing is on, because three.js builds different shader variants off-screen. Without that it compiled variants the first frame never used, which was my first attempt (desktop still 72–83).
+- **Re-checked after the fixes:** hero screenshot (bloom, signal, skyline intact, 95 fps, clean console). Also still passing: video fallback 5/5, at most 2 live WebGL contexts, adaptive quality drops.
+- Not part of the targets: Lighthouse 13's new "agentic browsing" category scores 50 (it wants an `llms.txt` file). Skipped as not needed. Say if you want one.
+
 ## 2026-12-16 · Step 11.8: SEO and social tags
 - **One URL in the data:** `ui.meta.url` = `https://rupam-mahato-portfolio.vercel.app/` (D11), plus `ui.meta.ogImageAlt` (**DRAFT**, please approve).
 - **Filled at build time** by the `site-meta` plugin into the static `dist/index.html`, so crawlers see them without JS:

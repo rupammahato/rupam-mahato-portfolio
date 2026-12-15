@@ -3,14 +3,15 @@ import { useUI, type Device, type Quality } from '../store/useUI.ts'
 // Device class per D15 (BUILD_PLAN): phone = shorter side < 600 px, Save-Data or no WebGL2; tablet = coarse pointer;
 // desktop = everything else. Quality follows the class; `?quality=high|medium|low` overrides it for testing.
 
-let webgl2: boolean | undefined
-const hasWebGL2 = () => {
-  if (webgl2 === undefined) {
-    const gl = document.createElement('canvas').getContext('webgl2')
-    webgl2 = !!gl
-    gl?.getExtension('WEBGL_lose_context')?.loseContext()
-  }
-  return webgl2
+// WebGL2 support is read from the API's presence, not by creating a throwaway context: that probe cost 700 ms of
+// main thread on Lighthouse's software GPU (11.9). A device that has the API but can't make a context (blocklisted
+// GPU, driver crash) is caught when a scene fails to start: LazyCanvas calls webglFailed() and the site switches to
+// its non-3D versions for the rest of the visit.
+let webglBroken = false
+const hasWebGL2 = () => !webglBroken && typeof WebGL2RenderingContext !== 'undefined'
+export function webglFailed() {
+  webglBroken = true
+  evaluate()
 }
 
 const qualities: Record<Device, Quality> = { phone: 'low', tablet: 'medium', desktop: 'high' }
