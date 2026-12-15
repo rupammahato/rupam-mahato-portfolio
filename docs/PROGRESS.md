@@ -2,6 +2,15 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Step 1.29: Villain poster: Penguin (original, symbol-based)
+- **Penguin symbol** (`penguinUmbrella` in `poster.ts`): an open umbrella in profile, in the rain under a street lamp, with a cracked monocle hanging from its crook on a chain.
+  - The lamp lights the fog behind the umbrella, so it reads as a silhouette. The canopy prints in both plates (violet-black). Its lit panels show more of the violet spot ink `#5b3c7d`, and it's beaded with drops and trimmed in violet along the scalloped rim.
+  - Rain streaks, a wet street with the lamp's reflection and ripples. The monocle lens has a glint, a crack and a violet tint.
+- **Caught on the way:** the first draft used a dark night backdrop, which swallowed all the black line art. Switching to a lit-fog backdrop fixed it.
+- `public/posters/penguin.webp`: 141.4 KB (budget 150). Joker, Riddler and Two-Face re-render byte-identical. The LinkedIn profile has `poster` with DRAFT alt text.
+- Membition screenshot (1.32) stays blocked; you don't have one yet.
+- Need from you: approve or reword the DRAFT Penguin alt text.
+
 ## 2026-12-12 · Content: private links removed, single résumé (step 1.33)
 - Your call: the Megalith repo is private, the Membition chatbot's hosted link went to the client, and there is no Product résumé.
 - `src/data/portfolio.ts`: dropped `projects[1].github` and `projects[2].live` (absent links simply aren't shown), `profile.resumes.product` and the `resumeProduct` label. The footer shows the Tech résumé link alone. Step 1.33 is done.

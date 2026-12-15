@@ -492,7 +492,7 @@ export const profiles: Profile[] = [
   { platform: "GitHub", villain: "Joker", handle: "rupammahato", url: "https://github.com/rupammahato", slug: "github", stats: "github", poster: { src: "/posters/joker.webp", alt: "Aged wanted poster: a cracked joker playing card with a jester's cap and a wide red grin." } }, // DRAFT: poster alt text
   { platform: "LeetCode", villain: "Riddler", handle: "DarkKnight_05", url: "https://leetcode.com/u/DarkKnight_05/", slug: "leetcode", stats: "leetcode", poster: { src: "/posters/riddler.webp", alt: "Aged wanted poster: a green question mark spray-painted on a brick wall, dripping, beside an evidence marker." } }, // DRAFT: poster alt text
   { platform: "Codeforces", villain: "Two-Face", handle: "DarkKnight05", url: "https://codeforces.com/profile/DarkKnight05", slug: "codeforces", stats: "codeforces", poster: { src: "/posters/two-face.webp", alt: "Aged wanted poster: a coin with a pair of scales, one half clean and the other burnt and gouged, beside a spent match." } }, // DRAFT: poster alt text
-  { platform: "LinkedIn", villain: "Penguin", handle: "rupammahato", url: "https://www.linkedin.com/in/rupammahato/", slug: "linkedin" }, // icon via react-icons/Devicon
+  { platform: "LinkedIn", villain: "Penguin", handle: "rupammahato", url: "https://www.linkedin.com/in/rupammahato/", slug: "linkedin", poster: { src: "/posters/penguin.webp", alt: "Aged wanted poster: an open black umbrella in the rain under a street lamp, a cracked monocle hanging from its handle on a chain." } }, // icon via react-icons/Devicon; DRAFT: poster alt text
 ];
 
 // ---------- Asset credits ----------

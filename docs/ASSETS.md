@@ -87,7 +87,7 @@ Your decision (2026-12-11): no paid or licensed assets. I build these or use fre
 | Joker poster | Rogues: GitHub | made by me: aged wanted poster, worn joker card with a cracked grin | own | `public/posters/joker.webp` | ≤ 150 KB (800×1100) · actual 136.9 KB | done (1.26) |
 | Riddler poster | Rogues: LeetCode | made by me: crime-scene photo of a green question mark spray-painted on a brick wall | own | `public/posters/riddler.webp` | ≤ 150 KB · actual 145.8 KB | done (1.27) |
 | Two-Face poster | Rogues: Codeforces | made by me: close-up of an original coin with embossed scales, one half scorched and gouged, beside a spent match | own | `public/posters/two-face.webp` | ≤ 150 KB · actual 144.9 KB | done (1.28) |
-| Penguin poster | Rogues: LinkedIn | made by me: umbrella-and-monocle poster | own | `public/posters/penguin.webp` | ≤ 150 KB | placeholder (2.9) → todo (1.29) |
+| Penguin poster | Rogues: LinkedIn | made by me: open umbrella in the rain under a street lamp, a cracked monocle hanging from its crook | own | `public/posters/penguin.webp` | ≤ 150 KB · actual 141.4 KB | done (1.29) |
 
 ## Awaiting user (placeholders ship until supplied)
 

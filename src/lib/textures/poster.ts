@@ -827,10 +827,268 @@ function twoFaceCoin({ tone, spotTone, ink, spot, spotInk, rand }: Layers) {
   tone.restore()
 }
 
+// 1.29 Penguin (LinkedIn): an open umbrella in the rain under a street lamp, a cracked monocle hanging from its crook on
+// a chain. The canopy prints in both plates (violet-black), its lit panels showing more violet, beaded with drops; rain
+// streaks fall through the lamp light onto a wet street.
+function penguinUmbrella({ tone, spotTone, ink, spot, spotInk, rand }: Layers) {
+  const [tx, ty, rot, s, ground] = [300, 222, -0.12, 0.86, 486]
+  const place = (ctx: Ctx) => {
+    ctx.translate(tx, ty)
+    ctx.rotate(rot)
+    ctx.scale(s, s)
+  }
+  const at = (x: number, y: number): [number, number] => [
+    tx + s * (x * Math.cos(rot) - y * Math.sin(rot)),
+    ty + s * (x * Math.sin(rot) + y * Math.cos(rot)),
+  ]
+  // Canopy in profile: ribs from the tip to five rim points, the rim scalloped upward between them.
+  const rims = [-230, -115, 0, 115, 230]
+  const rimY = 20
+  const rib = (ctx: Ctx, x: number) => ctx.bezierCurveTo(x * 0.52, -170, x * 0.98, -90, x, rimY)
+  const ribBack = (ctx: Ctx, x: number) => ctx.bezierCurveTo(x * 0.98, -90, x * 0.52, -170, 0, -172)
+  const scallop = (ctx: Ctx, x0: number, x1: number) => ctx.quadraticCurveTo((x0 + x1) / 2, rimY - 30, x1, rimY)
+  const panel = (ctx: Ctx, i: number) => {
+    ctx.beginPath()
+    ctx.moveTo(0, -172)
+    rib(ctx, rims[i])
+    scallop(ctx, rims[i], rims[i + 1])
+    ribBack(ctx, rims[i + 1])
+    ctx.closePath()
+  }
+  const canopy = (ctx: Ctx) => {
+    ctx.beginPath()
+    ctx.moveTo(0, -172)
+    rib(ctx, rims[0])
+    for (let i = 0; i < 4; i++) scallop(ctx, rims[i], rims[i + 1])
+    ribBack(ctx, rims[4])
+    ctx.closePath()
+  }
+  const hook = (ctx: Ctx) => {
+    ctx.beginPath()
+    ctx.moveTo(0, rimY - 6)
+    ctx.lineTo(0, 150)
+    ctx.arc(-26, 150, 26, 0, Math.PI)
+    ctx.lineTo(-52, 140)
+  }
+
+  // Night fog lit by a street lamp behind the umbrella (so it reads as a silhouette), dark at the corners, with rain.
+  tone.fillStyle = gray(0.12)
+  tone.fillRect(0, 0, BOX.w, BOX.h)
+  const fog = tone.createRadialGradient(250, 150, 60, 300, 260, 470)
+  fog.addColorStop(0, gray(1, 0))
+  fog.addColorStop(1, gray(1, 0.75))
+  tone.fillStyle = fog
+  tone.fillRect(0, 0, BOX.w, BOX.h)
+  tone.lineCap = 'round'
+  for (let k = 0; k < 260; k++) {
+    const [x, y, l] = [rand() * (BOX.w + 80) - 60, rand() * ground, 24 + rand() * 50]
+    tone.strokeStyle = gray(0.7, 0.3 + rand() * 0.4)
+    tone.lineWidth = 1.5 + rand() * 2
+    tone.beginPath()
+    tone.moveTo(x, y)
+    tone.lineTo(x + l * 0.16, y + l)
+    tone.stroke()
+  }
+  // Wet street: the lamp's reflection as a light smear down the middle, the umbrella's dark one beside it.
+  const street = tone.createLinearGradient(0, ground - 16, 0, BOX.h)
+  street.addColorStop(0, gray(0.55, 0))
+  street.addColorStop(0.2, gray(0.6))
+  street.addColorStop(1, gray(0.85))
+  tone.fillStyle = street
+  tone.fillRect(0, ground - 16, BOX.w, BOX.h - ground + 16)
+  tone.save()
+  tone.filter = 'blur(12px)'
+  tone.fillStyle = gray(0.1, 0.8)
+  tone.fillRect(190, ground + 4, 90, BOX.h - ground)
+  tone.fillStyle = gray(1, 0.6)
+  tone.fillRect(330, ground + 8, 160, BOX.h - ground)
+  tone.restore()
+
+  // Canopy: the lit panels lighter, a sheen from the lamp, drops beaded on it.
+  tone.save()
+  place(tone)
+  ;[0.5, 0.66, 0.8, 0.9].forEach((d, i) => {
+    tone.fillStyle = gray(d)
+    panel(tone, i)
+    tone.fill()
+  })
+  canopy(tone)
+  tone.clip()
+  const sheen = tone.createRadialGradient(-120, -120, 0, -120, -120, 170)
+  sheen.addColorStop(0, gray(0, 0.45))
+  sheen.addColorStop(1, gray(0, 0))
+  tone.fillStyle = sheen
+  tone.fillRect(-240, -200, 480, 240)
+  for (let k = 0; k < 90; k++) {
+    const [x, y, r] = [(rand() - 0.5) * 460, -170 + rand() * 190, 2 + rand() * 3.5]
+    tone.fillStyle = gray(1)
+    tone.beginPath()
+    tone.arc(x + 1.2, y + 1.2, r + 1, 0, Math.PI * 2)
+    tone.fill()
+    tone.fillStyle = gray(0)
+    tone.beginPath()
+    tone.arc(x, y, r, 0, Math.PI * 2)
+    tone.fill()
+  }
+  tone.restore()
+  spotTone.save()
+  place(spotTone)
+  ;[0.75, 0.62, 0.5, 0.4].forEach((d, i) => {
+    spotTone.fillStyle = gray(d)
+    panel(spotTone, i)
+    spotTone.fill()
+  })
+  spotTone.restore()
+
+  // Line art: canopy, ribs and their tips, the ferrule, shaft and crook (a light sheen knocked out along the crook).
+  ink.save()
+  place(ink)
+  ink.strokeStyle = ink.fillStyle = INK
+  ink.lineCap = ink.lineJoin = 'round'
+  ink.lineWidth = 4
+  canopy(ink)
+  ink.stroke()
+  ink.lineWidth = 2.5
+  for (const x of rims.slice(1, -1)) {
+    ink.beginPath()
+    ink.moveTo(0, -172)
+    rib(ink, x)
+    ink.stroke()
+  }
+  for (const x of rims) {
+    ink.beginPath()
+    ink.arc(x, rimY + 2, 5, 0, Math.PI * 2)
+    ink.fill()
+  }
+  ink.lineWidth = 6
+  ink.beginPath()
+  ink.moveTo(0, -172)
+  ink.lineTo(0, -204)
+  ink.stroke()
+  ink.fillRect(-9, -182, 18, 12)
+  ink.lineWidth = 7
+  hook(ink)
+  ink.stroke()
+  ink.lineWidth = 15
+  ink.beginPath()
+  ink.moveTo(0, 104)
+  ink.lineTo(0, 150)
+  ink.arc(-26, 150, 26, 0, Math.PI)
+  ink.lineTo(-52, 140)
+  ink.stroke()
+  ink.fillRect(-10, 96, 20, 12)
+  ink.globalCompositeOperation = 'destination-out'
+  ink.lineWidth = 2.5
+  ink.beginPath()
+  ink.moveTo(-3.5, 112)
+  ink.lineTo(-3.5, 150)
+  ink.arc(-26, 150, 22.5, 0, Math.PI * 0.55)
+  ink.stroke()
+  ink.restore()
+  // Violet trim along the scalloped rim.
+  spot.save()
+  place(spot)
+  spot.strokeStyle = spotInk
+  spot.lineWidth = 7
+  spot.beginPath()
+  spot.moveTo(rims[0], rimY)
+  for (let i = 0; i < 4; i++) scallop(spot, rims[i], rims[i + 1])
+  spot.stroke()
+  spot.restore()
+
+  // Ripples and splashes on the street.
+  ink.save()
+  ink.strokeStyle = INK
+  ink.lineWidth = 1.2
+  for (let k = 0; k < 16; k++) {
+    const [x, y] = [rand() * BOX.w, ground + 14 + rand() * (BOX.h - ground - 20)]
+    const r = 8 + rand() * 20
+    ink.beginPath()
+    ink.ellipse(x, y, r, r * 0.22, 0, 0, Math.PI * 2)
+    ink.stroke()
+  }
+  ink.restore()
+
+  // The monocle on its chain, hanging straight down from the crook; turned a little, so its lens is an ellipse.
+  const hb = at(-26, 178)
+  const [mx, my, rx, ry] = [hb[0] + 18, hb[1] + 112, 46, 54]
+  const eye: [number, number] = [mx, my - ry - 7]
+  const lens = (ctx: Ctx, grow = 0) => {
+    ctx.beginPath()
+    ctx.ellipse(mx, my, rx + grow, ry + grow, 0.08, 0, Math.PI * 2)
+  }
+  tone.fillStyle = gray(0.22)
+  lens(tone)
+  tone.fill()
+  const glint = tone.createRadialGradient(mx - 18, my - 24, 0, mx - 18, my - 24, 36)
+  glint.addColorStop(0, gray(0))
+  glint.addColorStop(1, gray(0, 0))
+  tone.fillStyle = glint
+  lens(tone)
+  tone.fill()
+  spotTone.fillStyle = gray(0.3)
+  lens(spotTone)
+  spotTone.fill()
+
+  ink.save()
+  ink.strokeStyle = ink.fillStyle = INK
+  ink.lineCap = ink.lineJoin = 'round'
+  // Chain: alternating links (an open oval, then one seen edge-on) along a gentle curve, with a short end draped over
+  // the crook.
+  const chain = (a: [number, number], c: [number, number], b: [number, number]) => {
+    const n = Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 9)
+    for (let i = 0; i <= n; i++) {
+      const t = i / n
+      const x = (1 - t) ** 2 * a[0] + 2 * t * (1 - t) * c[0] + t * t * b[0]
+      const y = (1 - t) ** 2 * a[1] + 2 * t * (1 - t) * c[1] + t * t * b[1]
+      const ang = Math.atan2(2 * (1 - t) * (c[1] - a[1]) + 2 * t * (b[1] - c[1]), 2 * (1 - t) * (c[0] - a[0]) + 2 * t * (b[0] - c[0]))
+      ink.lineWidth = 2.4
+      ink.beginPath()
+      if (i % 2) ink.ellipse(x, y, 6, 3.4, ang, 0, Math.PI * 2)
+      else {
+        ink.moveTo(x - Math.cos(ang) * 6, y - Math.sin(ang) * 6)
+        ink.lineTo(x + Math.cos(ang) * 6, y + Math.sin(ang) * 6)
+      }
+      ink.stroke()
+    }
+  }
+  chain(hb, [hb[0] + 14, (hb[1] + eye[1]) / 2], eye)
+  chain(hb, [hb[0] - 12, hb[1] + 14], [hb[0] - 10, hb[1] + 34])
+  ink.lineWidth = 2
+  ink.beginPath()
+  ink.arc(eye[0], eye[1] + 1, 6, 0, Math.PI * 2)
+  ink.stroke()
+  ink.lineWidth = 9
+  lens(ink)
+  ink.stroke()
+  ink.lineWidth = 1.5
+  lens(ink, -6)
+  ink.stroke()
+  // A crack across the lens: a black line with a paper-white lip.
+  ink.save()
+  lens(ink, -4)
+  ink.clip()
+  for (const pts of crack(rand, [mx + rx, my - ry * 0.7], [mx - rx * 0.6, my + ry], 3)) {
+    ink.globalCompositeOperation = 'destination-out'
+    ink.lineWidth = 3
+    ink.translate(1.4, 1)
+    polyline(ink, pts)
+    ink.stroke()
+    ink.translate(-1.4, -1)
+    ink.globalCompositeOperation = 'source-over'
+    ink.lineWidth = 1.8
+    polyline(ink, pts)
+    ink.stroke()
+  }
+  ink.restore()
+  ink.restore()
+}
+
 export const posterSymbols = {
   joker: { draw: jokerCard, spotInk: '#a3322a' },
   riddler: { draw: riddlerWall, spotInk: '#2f7d42' },
   'two-face': { draw: twoFaceCoin, spotInk: '#a85a24' },
+  penguin: { draw: penguinUmbrella, spotInk: '#5b3c7d' },
 }
 
 export function drawPoster(symbol: PosterSymbol, text: PosterText, seed: number): HTMLCanvasElement {

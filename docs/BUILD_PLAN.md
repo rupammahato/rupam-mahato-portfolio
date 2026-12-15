@@ -397,7 +397,7 @@ The custom glyphs (1.3 to 1.12) share one spec: 24×24 viewBox, single filled pa
 - How to verify: Rogues Gallery, Codeforces card; CHECK.
 
 ### Step 1.29: Villain poster: Penguin (original, symbol-based)
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Same poster treatment for the LinkedIn card, built around an umbrella and monocle.
 - Builds: `public/posters/penguin.webp`, data `poster` field.
 - Assets needed: as 1.26
