@@ -2,6 +2,24 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Step 11.8: SEO and social tags
+- **One URL in the data:** `ui.meta.url` = `https://rupam-mahato-portfolio.vercel.app/` (D11), plus `ui.meta.ogImageAlt` (**DRAFT**, please approve).
+- **Filled at build time** by the `site-meta` plugin into the static `dist/index.html`, so crawlers see them without JS:
+  - canonical;
+  - Open Graph (type, url, site name, title, description, image with type, size and alt);
+  - Twitter `summary_large_image` tags;
+  - JSON-LD `Person`: name, alias, url, image, job title, description, email, alma mater (IIT Kharagpur), and `sameAs` your 4 profiles.
+- **`robots.txt`** (allow all, points to the sitemap) and **`sitemap.xml`** (the one page) are written by the same plugin from `ui.meta.url`. Change the domain in one place and all of it follows.
+- **Link-preview card `public/og.jpg`** (1200×630, 95.9 KB): the emblem, "JAMSHEDPUR · IIT KHARAGPUR", your name and "Full Stack & AI Engineer, Aspiring PM" over a landscape frame of the hero scene, in the site's own fonts.
+  - The text comes from the data file.
+  - It's a JPEG, not the planned PNG: the rainy frame is 96 KB as JPEG but 197 KB as even a 64-colour PNG (≤ 150 KB budget).
+- **Verified** against `npm run preview`:
+  - `/og.jpg` (200, image/jpeg), `/robots.txt` (200), `/sitemap.xml` (200).
+  - All 11 tag kinds present in the built HTML, no unfilled placeholders.
+  - The JSON-LD parses as a schema.org `Person`.
+  - `styleguide.html` is not in `dist/` (preview's fallback serves the home page at that URL; on Vercel it's a 404).
+- **For you after deploy (optional):** paste the live URL into validator.schema.org and into a LinkedIn post draft, to see the card as others will.
+
 ## 2026-12-16 · Step 11.7: Accessibility audit
 - **Lighthouse accessibility: 100 desktop, 100 mobile.** Run with `npx lighthouse@13.8.0 … --only-categories=accessibility` against the preview build.
 - **axe-core 4.14** (the engine inside Lighthouse; a temporary test copy, not added to the project) with WCAG 2.0/2.1/2.2 A and AA plus best-practice rules, run five times: once with each 3D section live and its DOM overlay mounted (hero, road, Batcomputer, belt, Trophy Room). Lighthouse alone only sees the page as it first loads. **0 violations** every time.

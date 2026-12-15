@@ -48,7 +48,13 @@ export const about = {
 // DRAFT: section titles and shared labels. Later steps add their own keys here, also marked DRAFT.
 export const ui = {
   // Browser tab and search-result title (keep under ~60 chars). The description is profile.oneLiner.
-  meta: { title: "Rupam Mahato | Full Stack & AI Engineer, Aspiring PM" },
+  // url: the canonical address (D11); link previews, the sitemap and robots.txt are built from it (11.8).
+  // ogImageAlt: describes public/og.jpg, the link-preview card (DRAFT).
+  meta: {
+    title: "Rupam Mahato | Full Stack & AI Engineer, Aspiring PM",
+    url: "https://rupam-mahato-portfolio.vercel.app/",
+    ogImageAlt: "Rupam Mahato, Full Stack & AI Engineer, Aspiring PM: a yellow bat emblem over a rainy night skyline with the bat-signal in the clouds.",
+  },
   skipLink: "Skip to content",
   hero: {
     rolesLabel: "Roles", // screen-reader prefix for the cycling roles (2.2)

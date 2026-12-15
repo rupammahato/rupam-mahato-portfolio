@@ -4,12 +4,27 @@ import { existsSync, readdirSync } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { pathToFileURL } from 'node:url'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
-import { profile, ui } from './src/data/portfolio.ts'
+import { education, profile, profiles, ui } from './src/data/portfolio.ts'
 
 const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-// Fills %SITE_*% placeholders in index.html from the content file, so page metadata never lives in markup.
+// Fills %SITE_*% placeholders in index.html from the content file, so page metadata never lives in markup, and
+// writes robots.txt and sitemap.xml from the same canonical URL (11.8).
+const personJsonLd = () =>
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: profile.name,
+    alternateName: profile.alias,
+    url: ui.meta.url,
+    image: `${ui.meta.url}og.jpg`,
+    jobTitle: profile.roles[0],
+    description: profile.oneLiner,
+    email: `mailto:${profile.email}`,
+    alumniOf: { '@type': 'CollegeOrUniversity', name: education[0].institute },
+    sameAs: profiles.map((p) => p.url),
+  }).replace(/</g, '\\u003c') // can't close the <script> early
 const siteMeta = (): Plugin => ({
   name: 'site-meta',
   transformIndexHtml: {
@@ -17,7 +32,18 @@ const siteMeta = (): Plugin => ({
     handler: (html) =>
       html
         .replaceAll('%SITE_TITLE%', escapeHtml(ui.meta.title))
-        .replaceAll('%SITE_DESCRIPTION%', escapeHtml(profile.oneLiner)),
+        .replaceAll('%SITE_DESCRIPTION%', escapeHtml(profile.oneLiner))
+        .replaceAll('%SITE_URL%', ui.meta.url)
+        .replaceAll('%SITE_OG_ALT%', escapeHtml(ui.meta.ogImageAlt))
+        .replace('%SITE_JSONLD%', personJsonLd()),
+  },
+  generateBundle() {
+    this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\n\nSitemap: ${ui.meta.url}sitemap.xml\n` })
+    this.emitFile({
+      type: 'asset',
+      fileName: 'sitemap.xml',
+      source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${ui.meta.url}</loc></url>\n</urlset>\n`,
+    })
   },
 })
 

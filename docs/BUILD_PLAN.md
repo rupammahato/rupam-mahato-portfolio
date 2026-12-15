@@ -1069,7 +1069,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: `npx lighthouse <url> --only-categories=accessibility`; full keyboard pass; NVDA (Windows) quick pass.
 
 ### Step 11.8: SEO and social tags
-- Status: [ ] todo
+- Status: [x] done (card is `public/og.jpg`, not `og.png`: JPEG fits the 150 KB budget, PNG didn't; robots.txt and sitemap.xml are written at build time from `ui.meta.url`)
 - Goal: Search and link previews that show the real site.
 - Builds: `index.html` meta filled from data by the 0.5 plugin (description, canonical `https://rupam-mahato-portfolio.vercel.app/` per D11, Open Graph + Twitter tags, JSON-LD `Person`), `public/og.png` (1200×630, exported once from the styleguide canvas), `public/sitemap.xml`, `public/robots.txt`
 - Assets needed: OG image (made by us from the emblem and name)
