@@ -176,7 +176,7 @@ export default function Footer() {
               {credits.map((c, i) => (
                 <span key={c.url}>
                   {i > 0 && ' · '}
-                  <a href={c.url}>{c.asset}</a> {c.author}, {c.license}
+                  <ExternalLink href={c.url}>{c.asset}</ExternalLink> {c.author}, {c.license}
                 </span>
               ))}
             </p>

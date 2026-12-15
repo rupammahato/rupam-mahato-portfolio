@@ -48,7 +48,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `RoguesGallery` | DOM (stats fetched from `/api/stats/*` after hydration) | none | `profiles`, live stats | 2.9, 8.5 | done (8.5: live backs, skeletons, Signal lost) |
 | `ContributionGraph` | UI (inline SVG) | `days`, `weeks` | `/api/stats/github` contributions | 8.5 | done |
 | `Sparkline` | UI (inline SVG) | `values`, `label` | `/api/stats/codeforces` history | 8.5 | done |
-| `Footer` | DOM | none | `profile`, `profiles`, `ui`, `credits` | 2.10, 9.1, 9.3 | done (9.1: Light the Signal reveals the form) |
+| `Footer` | DOM | none | `profile`, `profiles`, `ui`, `credits` | 2.10, 9.1, 9.3 | done (9.1: Light the Signal reveals the form; 9.3: links and credits checked) |
 
 ## 3D: Gotham Hero
 

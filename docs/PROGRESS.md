@@ -2,6 +2,17 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Step 9.3: Footer links and credits
+- Most of this shipped with 2.10. Checked against the "Done when" list:
+  - Email, Tech résumé and the four profile icons all come from data.
+  - A TODO URL renders as a placeholder.
+  - The credits line renders only when `credits` lists something.
+- Fix: credit links now use `ExternalLink` (new tab, ↗ cue; a TODO URL shows as "Classified"), like every other external link. Before, they were plain same-tab anchors.
+- Credits audit: nothing needs one. Every asset is original, the fonts are OFL (licence files in `public/fonts/`) and the Devicon icons are MIT (credit comment kept in each file). So `credits` stays empty and the line stays hidden.
+- Done out of order: 9.2 (contact form) is still waiting for your Formspree ID, but 9.3 doesn't need it.
+- Verified: lint and build pass. Server-rendered the footer with no credits (copyright only) and with two sample credits (an external link, and a TODO URL rendered as "Classified").
+- Need from you: nothing.
+
 ## 2026-12-16 · Step 1.29: Villain poster: Penguin (original, symbol-based)
 - **Penguin symbol** (`penguinUmbrella` in `poster.ts`): an open umbrella in profile, in the rain under a street lamp, with a cracked monocle hanging from its crook on a chain.
   - The lamp lights the fog behind the umbrella, so it reads as a silhouette. The canopy prints in both plates (violet-black). Its lit panels show more of the violet spot ink `#5b3c7d`, and it's beaded with drops and trimmed in violet along the scalloped rim.

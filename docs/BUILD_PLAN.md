@@ -935,7 +935,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: send a test message from `npm run dev`; submit empty and invalid fields; CHECK.
 
 ### Step 9.3: Footer links and credits
-- Status: [ ] todo
+- Status: [x] done (built in 2.10; 9.3 checked it against the list below and made credit links external. No asset needs a credit yet: everything is original, OFL fonts or MIT icons, so the credits line stays hidden)
 - Goal: Email, profile icons, résumé buttons, and an asset credits line for CC-BY models and textures.
 - Builds: `src/components/sections/Footer.tsx`, credits list generated from a `credits` array in data
 - Assets needed: résumé links awaiting user (1.33)
