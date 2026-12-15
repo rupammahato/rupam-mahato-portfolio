@@ -2,6 +2,23 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Step 10.4: Sound toggle
+- **`SoundToggle.tsx`** in the nav (after the section links; beside the menu button below `lg`), only after hydration. It's a speaker button with `aria-pressed`, labelled "Rain and thunder sound" (`ui.nav.sound`), muted grey off and signal yellow on. Off by default.
+- **Audio start:** browsers only allow audio from a user gesture, so the first "on" starts the rain inside the click itself. The choice is saved in `localStorage`. A remembered "on" shows pressed on the next visit, and the rain starts on the visitor's first click or key press.
+- **Thunder:** each `lightning` event (3.10) plays a strike. `thunder.ts` delays it by distance (far = up to ~3 s) plus 0.05–0.4 s of randomness.
+- **Hidden tab:** suspends both audio contexts instead of closing them, so they resume on return without a new gesture. New `pause()` in `rain.ts` and `thunder.ts`.
+- **Main chunk +1.8 kB gzip:** the audio modules are imported up front so the click can start them synchronously. A lazy import would lose the gesture in Safari.
+- **Verified** in headless Chrome (real Intel GPU), production build, with an AudioContext spy. 8 checks:
+  - On load there's no AudioContext at all.
+  - A click starts the rain (running), shows pressed and saves "on".
+  - A natural strike at distance 0.55 started thunder 1.95 s later (expected 1.70–2.05 s).
+  - Hidden tab: both contexts suspended; visible again: both running.
+  - Off: the rain context is closed after its fade, and "off" is saved.
+  - A remembered "on" in a new tab shows pressed with no audio until a click, which starts it.
+  - Screenshots of the nav at 1366 and 900 px.
+- Not checked: how it sounds (headless has no speakers). Worth a listen.
+- Need from you: nothing.
+
 ## 2026-12-16 · Step 10.3: Section transitions
 - **`useReveal`** (`src/lib/motion.ts`), used once in `SectionShell`, so all seven sections below the hero share one transition:
   - The kicker, title and content fade up 1.5 rem in turn (0 / 80 / 180 ms), with the motion tokens (`--duration-slow`, `--ease-noir`).

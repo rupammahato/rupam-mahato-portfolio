@@ -141,6 +141,7 @@ export const ui = {
     label: "Sections", // accessible name of the site navigation (2.10a)
     open: "Menu", // phone/tablet menu button
     close: "Close menu",
+    sound: "Rain and thunder sound", // sound toggle's accessible name and tooltip; its pressed state says on/off (10.4)
   },
   newTab: "opens in a new tab", // screen-reader suffix on external links (2.1)
   placeholder: {

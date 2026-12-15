@@ -69,6 +69,9 @@ export function play(distance = 0.3) {
   strike(live, live.destination, distance)
 }
 
+// Hidden tab (10.4): a strike still rolling when the tab is hidden pauses with it.
+export const pause = (on: boolean) => void (on ? live?.suspend() : live?.resume())
+
 // Self-check for the styleguide: renders `trials` strikes offline at `distance` and returns each one's peak and
 // length, so variation and headroom can be read without listening.
 export async function measure(trials = 5, distance = 0) {

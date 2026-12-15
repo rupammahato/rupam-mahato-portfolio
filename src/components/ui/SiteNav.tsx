@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { profile, ui } from '../../data/portfolio.ts'
 import { emblem } from '../../lib/emblem.ts'
 import { useHydrated } from '../../lib/useHydrated.ts'
+import SoundToggle from './SoundToggle.tsx'
 
 const links = Object.entries(ui.sections).map(([id, s]) => ({ id, label: s.nav }))
 const t = ui.nav
@@ -81,8 +82,9 @@ export default function SiteNav() {
         {!hydrated ? (
           <div className="min-w-0 overflow-x-auto [scrollbar-width:none]">{list(false)}</div>
         ) : (
-          <>
+          <div className="flex items-center gap-1">
             <div className="hidden lg:block">{list(false)}</div>
+            <SoundToggle />
             <button
               type="button"
               aria-haspopup="dialog"
@@ -116,7 +118,7 @@ export default function SiteNav() {
               </button>
               {list(true)}
             </dialog>
-          </>
+          </div>
         )}
       </nav>
     </header>

@@ -975,7 +975,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: scroll the page; JS disabled; reduced motion; CHECK.
 
 ### Step 10.4: Sound toggle
-- Status: [ ] todo
+- Status: [x] done
 - Goal: An off-by-default toggle for rain ambience and thunder synced to lightning.
 - Builds: `src/components/ui/SoundToggle.tsx` (store `sound`, persisted in `localStorage`, `aria-pressed`), wiring of 1.22/1.23 to the `lightning` event (3.10)
 - Assets needed: rain (1.22), thunder (1.23)

@@ -95,6 +95,9 @@ export function stop() {
 
 export const playing = () => live !== null
 
+// Hidden tab (10.4): suspend the running context and resume it on return, no new gesture needed.
+export const pause = (on: boolean) => void (on ? live?.ctx.suspend() : live?.ctx.resume())
+
 // Self-check for the styleguide: renders `seconds` of rain offline (no AudioContext, no gesture needed) at full
 // volume and returns the peak sample, so clipping (≥ 1) shows up without listening.
 export async function measurePeak(seconds = 4) {

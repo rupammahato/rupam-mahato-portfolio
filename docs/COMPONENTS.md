@@ -26,7 +26,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `Sparkline` | UI | `points` | Codeforces rating history | 8.5 | todo |
 | `Loader` | UI | none | `ui.boot` | 10.1 | done |
 | `SmoothScroll` | UI | none | none (reads `pointer: fine` and `prefers-reduced-motion` itself) | 10.2 | done |
-| `SoundToggle` | UI | none | `useUI.sound` | 10.4 | todo |
+| `SoundToggle` | UI | none | `useUI.sound`, `ui.nav.sound` | 10.4 | done (in SiteNav, after hydration) |
 | `KonamiEgg` | UI | none | `ui.easterEgg` | 10.6 | todo |
 | `useUI` store (`src/store/useUI.ts`) | UI (state) | n/a | n/a | 3.1, 4.4 (`selectedProject`, `focusedProject`) | done |
 | `LazyCanvas` | 3D canvas (wrapper) | `scene: () => import(...)`, `className` | `useUI` (quality, webgl) | 3.1, 11.3 | done (3.1) |
