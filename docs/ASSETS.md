@@ -17,7 +17,7 @@ One row per asset. Status: `todo` · `in progress` · `done` · `placeholder` (s
 |---|---|---|---|---|---|---|
 | Original bat emblem | Bat-Signal gobo, favicon, loader, cursor, buckle, footer | original (designed in 1.14), not the DC logo | own | `src/lib/emblem.ts`, `public/emblem.svg` | ≤ 2 KB · actual 0.3 KB path, 0.4 KB svg | done (1.14, approved) |
 | Favicon / app icon | browser tab, home screen | generated from emblem (PNG exported from the styleguide) | own | `public/favicon.svg`, `public/apple-touch-icon.png` | ≤ 3 KB svg, ≤ 10 KB png · actual 0.4 KB svg, 4.0 KB png | done (1.15) |
-| Bat cursor | desktop cursor | original, from emblem | own | `public/cursor/bat.svg` | ≤ 1.5 KB · actual 0.5 KB, hotspot 16 16 | done (1.16) |
+| Bat cursor | desktop cursor | original, from emblem | own | `public/cursor/bat.svg` | ≤ 1.5 KB · actual 0.5 KB, hotspot 16 16 | done (1.16); live site-wide (10.5) |
 | OG / social image | link previews | made by us (emblem + name, exported from the styleguide canvas) | own | `public/og.png` (1200×630) | ≤ 150 KB | todo (11.8) |
 
 ## Tech logos and glyphs

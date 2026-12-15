@@ -984,7 +984,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: toggle on, wait for lightning, switch tabs; CHECK.
 
 ### Step 10.5: Bat cursor
-- Status: [ ] todo
+- Status: [x] done (in `src/index.css`; the plan said `globals.css`, which this Vite project doesn't have)
 - Goal: The custom bat cursor on fine-pointer devices.
 - Builds: CSS `cursor: url(/cursor/bat.svg) x y, auto` in `globals.css`, scoped to `(pointer: fine)`; interactive elements keep `pointer`
 - Assets needed: cursor (1.16)

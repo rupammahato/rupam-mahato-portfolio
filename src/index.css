@@ -121,6 +121,29 @@
     text-decoration-line: underline;
     text-underline-offset: 0.2em;
   }
+  /* Bat cursor (10.5, asset 1.16, hotspot at its centre) on mouse/trackpad devices only; touch is unaffected.
+     Controls keep the hand, text fields the I-beam. Set on <html> and inherited, so the 3D hovers' inline
+     body cursor ("pointer") still wins. */
+  @media (pointer: fine) {
+    html {
+      cursor:
+        url(/cursor/bat.svg) 16 16,
+        auto;
+    }
+    a[href],
+    button:not(:disabled),
+    summary,
+    label[for],
+    select,
+    [role='button'],
+    [role='tab'] {
+      cursor: pointer;
+    }
+    input:not([type='checkbox'], [type='radio'], [type='submit'], [type='button']),
+    textarea {
+      cursor: text;
+    }
+  }
   :focus-visible {
     outline: 2px solid var(--color-signal);
     outline-offset: 3px;

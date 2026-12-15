@@ -2,6 +2,18 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Step 10.5: Bat cursor
+- **CSS only** (`src/index.css`, base layer), inside `@media (pointer: fine)`: `<html>` gets `url(/cursor/bat.svg) 16 16, auto` (the 1.16 asset, hotspot at its centre).
+- Links, enabled buttons, `<summary>`, labels, selects and `role=button|tab` keep the hand; text inputs and the textarea keep the I-beam.
+- The 3D hovers (Batcomputer screens, display cases, belt pouches) set `pointer` inline on `<body>`. That beats the inherited bat, so they still show the hand.
+- **Verified** with computed styles in headless Chrome, production build, 5 checks:
+  - Desktop: body, paragraphs and headings show the bat. Nav links, buttons and summaries show the hand.
+  - Text fields show `text`; the disabled send button keeps its `not-allowed`.
+  - A canvas under a 3D hover shows the hand, then the bat again.
+  - Touch emulation (820×1180): no bat anywhere.
+- Not checked: how the cursor looks on screen (headless screenshots don't draw the cursor). Its look was approved in 1.16.
+- Need from you: nothing.
+
 ## 2026-12-16 · Step 10.4: Sound toggle
 - **`SoundToggle.tsx`** in the nav (after the section links; beside the menu button below `lg`), only after hydration. It's a speaker button with `aria-pressed`, labelled "Rain and thunder sound" (`ui.nav.sound`), muted grey off and signal yellow on. Off by default.
 - **Audio start:** browsers only allow audio from a user gesture, so the first "on" starts the rain inside the click itself. The choice is saved in `localStorage`. A remembered "on" shows pressed on the next visit, and the rain starts on the visitor's first click or key press.
