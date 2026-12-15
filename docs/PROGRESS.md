@@ -2,6 +2,27 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Step 11.1: Bundle audit
+- **Budgets** (production build, gzip; measured with `npx vite-bundle-visualizer`, not added to `package.json`):
+
+  | What loads | Size | Budget |
+  |---|---|---|
+  | Initial JS (`index`: react-dom 99 kB, our code 48.5 kB, simple-icons 18.9 kB, react 4.8 kB, …) | 116.4 kB | ≤ 150 kB ✅ |
+  | Initial CSS | 10.5 kB | (none) |
+  | Shared 3D chunk (three core 226 kB + react-three-fiber 63 kB, before compression overlap) | 244.2 kB | (part of each 3D budget) |
+  | Hero: shared + `HeroCanvas` 30.6 + `City` 2.4 | 277.2 kB | ≤ 350 kB ✅ |
+  | Skills belt: shared + `BeltCanvas` 15.6 + `RoomEnvironment` 0.9 + `BufferGeometryUtils` 1.6 | 262.3 kB | ≤ 350 kB ✅ |
+  | Road: shared + `RoadCanvas` 6.5 | 250.7 kB | ≤ 350 kB ✅ |
+  | Batcomputer: shared + `BatcomputerCanvas` 6.3 | 250.5 kB | ≤ 350 kB ✅ |
+  | Trophy Room: shared + `TrophyCanvas` 2.9 | 247.1 kB | ≤ 350 kB ✅ |
+  | On demand: `gsap` + `SplitText` (hero name) 30.9, `lenis` 6.2, `BatSwarm` 1.0 | (none) | (none) |
+
+  The shared chunk is downloaded once and cached, so each further 3D section costs only its own few kB.
+- **Trimmed:** `n8ao`, an SSAO pass we never use, shipped whole in the hero chunk (21 kB gzip). `@react-three/postprocessing`'s index imports it at the top, and n8ao doesn't declare itself side-effect free. One rolldown `moduleSideEffects` rule in `vite.config.ts` drops it. **Hero chunk: 51.8 → 30.6 kB.** No other chunk changed size.
+- Nothing else to trim: the shared chunk is three core plus fiber; `simple-icons` is already per-icon imports (41 icons); drei is already per-component.
+- The shared chunk is named `Stats` because drei's `<Stats>` (behind `?debug`) is its first importer. The name is cosmetic; stats.js itself is 1.2 kB.
+- **Verified** on the real Intel GPU: hero (bloom intact; screenshot), road, Batcomputer, belt and Trophy Room all render. Only one console message: `THREE.Clock` deprecated, from inside react-three-fiber, not our code.
+
 ## 2026-12-16 · Step 10.6: Konami easter egg (Phase 10 complete)
 - **`KonamiEgg.tsx`** (main chunk, +0.4 kB gzip): listens for ↑↑↓↓←→←→BA anywhere except text fields (a field resets the sequence, so the form is unaffected). An extra ↑ at the start (↑↑↑↓↓…) still counts.
   - It fires once per press-through, and entering the code again while it plays is ignored.

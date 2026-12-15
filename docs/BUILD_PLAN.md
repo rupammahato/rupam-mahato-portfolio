@@ -1006,7 +1006,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 ## Phase 11: Performance and accessibility
 
 ### Step 11.1: Bundle audit
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Measure and trim JS: initial route JS and each 3D chunk.
 - Builds: fixes only (import narrowing, e.g. per-icon `simple-icons` imports and per-component drei imports)
 - Assets needed: none

@@ -54,4 +54,11 @@ export default defineConfig({
   define: {
     __SCREENS__: JSON.stringify(readdirSync('public/screens').filter((f) => !f.startsWith('.')).map((f) => `/screens/${f}`)),
   },
+  // Bundle audit (11.1): @react-three/postprocessing's index imports n8ao (an SSAO pass we never use) at the top, and
+  // n8ao doesn't declare itself side-effect free, so all of it shipped in the hero chunk (21 kB gzip). It has none.
+  build: {
+    rolldownOptions: {
+      treeshake: { moduleSideEffects: [{ test: /[\\/]node_modules[\\/]n8ao[\\/]/, sideEffects: false }] },
+    },
+  },
 })
