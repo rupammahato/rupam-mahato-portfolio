@@ -1100,7 +1100,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 ## Phase 12: Launch
 
 ### Step 12.1: TODO sweep
-- Status: [ ] todo
+- Status: [ ] blocked on you: Formspree endpoint (9.2), Membition screenshot (1.32) and Membition GitHub URL
 - Goal: Every TODO in the data is filled or consciously left as a placeholder.
 - Builds: `src/data/portfolio.ts` updates from your inputs; PLAN.md Decisions and Open items updated
 - Assets needed: everything still marked "awaiting user" in ASSETS.md
@@ -1109,7 +1109,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: run the script; read through the site.
 
 ### Step 12.2: Preview deployment
-- Status: [ ] todo
+- Status: [x] done (in practice: `dark-knight-v2` has been pushed after each step since Phase 1; the Vite build, `/api/stats/*` and live stats verified on production 2026-12-16; the form waits on 9.2)
 - Goal: Push `dark-knight-v2` so Vercel builds a preview.
 - Builds: `git push -u origin dark-knight-v2`; `GITHUB_TOKEN` env var added by you to the `rupam-mahato-portfolio` Vercel project for Preview and Production
 - Assets needed: none
@@ -1127,7 +1127,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: your sign-off in PROGRESS.md.
 
 ### Step 12.4: Merge to main
-- Status: [ ] todo
+- Status: [x] done (in practice: at your request `main` has been fast-forwarded to `dark-knight-v2` after each step, so production already serves v2; the batch from 11.1 on is still to be pushed)
 - Goal: Ship it: merge `dark-knight-v2` into `main` (method chosen with you then: a GitHub PR or a local merge and push).
 - Builds: merge commit on `main`
 - Assets needed: none

@@ -2,6 +2,18 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Phase 12: launch status
+- **12.2 Preview deployment** and **12.4 Merge to main: done in practice.** You had me push `dark-knight-v2` and fast-forward `main` after each step, so production has served v2 since Phase 1. Checked today on the live site: `/api/stats/github`, `/leetcode` and `/codeforces` all return 200 with live numbers.
+- **12.1 TODO sweep: blocked on you.** `node scripts/list-todos.ts` lists 3 items:
+  - `profile.contactForm` (your Formspree endpoint, step 9.2);
+  - `projects[2].screenshot` (the Membition chatbot screenshot, step 1.32);
+  - `projects[2].github` (the Membition repo URL, or say "none" and I'll drop the link).
+- **12.3 Your review** and **11.10 Real devices** are yours.
+  - Look at the site on your phone and tablet (the video hero, iOS Safari's MP4).
+  - Approve the DRAFT texts: Penguin poster alt, boot lines, easter-egg toast, OG image alt.
+  - Do the NVDA pass from 11.7.
+- **12.5 Verify production:** runs after the next push (steps 11.1–11.9 are committed but not live yet). Then I'll check `og.jpg`, `robots.txt`, `sitemap.xml` and the meta tags on the live URL, and run Lighthouse against it.
+
 ## 2026-12-16 · Step 11.9: Lighthouse pass
 - **Final scores** (Lighthouse 13.8 via `npx`, production build on `npm run preview`; 4 desktop runs, 2 mobile):
 
