@@ -2,6 +2,19 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Step 11.7: Accessibility audit
+- **Lighthouse accessibility: 100 desktop, 100 mobile.** Run with `npx lighthouse@13.8.0 … --only-categories=accessibility` against the preview build.
+- **axe-core 4.14** (the engine inside Lighthouse; a temporary test copy, not added to the project) with WCAG 2.0/2.1/2.2 A and AA plus best-practice rules, run five times: once with each 3D section live and its DOM overlay mounted (hero, road, Batcomputer, belt, Trophy Room). Lighthouse alone only sees the page as it first loads. **0 violations** every time.
+- **Keyboard walk**, Tab from the top on desktop with all scenes live: 42 stops, then out of the page (no trap).
+  - Skip link → brand → 8 nav links → sound → scroll cue → Batman toggle → case file disclosure → 3 project monitors → belt tabs and items → 4 trophy cases → 4 × (profile link, flip) → Light the Signal → email, résumé, 4 profiles.
+  - Every stop has a visible focus ring and is scrolled into view, and the order never jumps backwards.
+- **Every 3D interaction has a DOM twin:**
+  - Monitors: "Open …" buttons.
+  - Belt: a tablist.
+  - Trophy cases: "Light the case" buttons.
+  - Road: every case file is in the DOM (off-screen ones `sr-only`), and focusing one drives the car to it.
+- **What I need from you:** a quick NVDA pass on your Windows laptop (I can't drive a screen reader here). Start NVDA, open the site, press H to hop headings, then Tab through once. Listen for anything read twice or not at all.
+
 ## 2026-12-16 · Step 11.6: Reduced-motion audit
 - **Passed; no fixes needed.** Headless Chrome, preview build, 1366×900, `prefers-reduced-motion: reduce` emulated. A spy logged every CSS or Web animation that ran with a non-zero length, every 25 ms, and counted animation frames.
 - **Scrolling the whole page with the wheel:**

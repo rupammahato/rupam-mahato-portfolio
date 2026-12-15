@@ -1060,7 +1060,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: DevTools Rendering → emulate reduced motion, then scroll the full page.
 
 ### Step 11.7: Accessibility audit
-- Status: [ ] todo
+- Status: [x] done (Lighthouse 100 / 100, axe 0 violations with every 3D section live, keyboard walk clean; no fixes needed. NVDA pass left for you, see PROGRESS)
 - Goal: Keyboard, screen reader, contrast and focus checks across the finished site.
 - Builds: fixes only
 - Assets needed: none
