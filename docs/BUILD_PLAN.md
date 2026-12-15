@@ -1051,7 +1051,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: mobile emulation plus Network panel; reduced motion; CHECK.
 
 ### Step 11.6: Reduced-motion audit
-- Status: [ ] todo
+- Status: [x] done (audit passed; no fixes needed)
 - Goal: Every animation respects `prefers-reduced-motion`.
 - Builds: fixes only
 - Assets needed: none

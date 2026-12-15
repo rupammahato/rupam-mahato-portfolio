@@ -2,6 +2,26 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Step 11.6: Reduced-motion audit
+- **Passed; no fixes needed.** Headless Chrome, preview build, 1366×900, `prefers-reduced-motion: reduce` emulated. A spy logged every CSS or Web animation that ran with a non-zero length, every 25 ms, and counted animation frames.
+- **Scrolling the whole page with the wheel:**
+  - It reaches the bottom on native scroll (no Lenis, `scroll-behavior: auto`).
+  - No 3D canvas, no video (poster only), and static role list in place of the typewriter.
+  - Nothing waits for a reveal and no text is stuck invisible. Stat counters show their final numbers.
+- **Every interactive effect, triggered:**
+  - The Wayne ⇄ Batman toggle swaps without the type-in.
+  - The poster flip is an instant swap (no 3D spin, no tilt).
+  - Case files open.
+  - Konami gives the toast only, no bat swarm.
+  - Light the Signal goes straight to the form.
+- **Movement:** zero animations or transitions with a real duration, and **0 animation frames in 2 s** idle.
+- The one thing that changes over time is a 150 ms colour fade on the toggle's border, like the hover colours on links. Colour and opacity changes are allowed under reduced motion (WCAG 2.3.3 is about movement), so it stays.
+- How this holds together:
+  1. The duration tokens drop to 0 under reduce.
+  2. Every `animate-*` class is `motion-safe:`.
+  3. `wants3D` keeps every canvas (lightning, parallax, flips) away.
+  4. JS effects check `reducedMotion` (Lenis, reveal, stat counters, swarm, typewriter, the signal sequence).
+
 ## 2026-12-16 · Step 11.5: Mobile hero video fallback
 - **The loop:** 8 s of our own hero scene, rain, signal, searchlights and skyline. Recorded off the canvas on the real GPU at high quality, portrait.
   - It's a seamless loop: the last second cross-fades into the first, and the jump from last to first frame measures the same as an ordinary frame step (PSNR 32.7 vs 32.6 dB).
