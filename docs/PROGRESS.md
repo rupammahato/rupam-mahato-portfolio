@@ -2,6 +2,25 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Step 10.3: Section transitions
+- **`useReveal`** (`src/lib/motion.ts`), used once in `SectionShell`, so all seven sections below the hero share one transition:
+  - The kicker, title and content fade up 1.5 rem in turn (0 / 80 / 180 ms), with the motion tokens (`--duration-slow`, `--ease-noir`).
+  - The title also clears through a fog wipe: a soft mask edge sweeps left to right.
+  - CSS lives in `index.css`.
+- **Progressive enhancement:** the HTML has everything visible. Only after hydration is a section still below the fold hidden, so nothing on screen ever blinks out.
+  - It reveals once, when it scrolls in or focus moves into it (Tab can't land in invisible content).
+  - About a second later the attribute is removed, so the reveal styles can't override the section's own transitions.
+  - Reduced motion and JS off: nothing is hidden.
+- **IntersectionObserver instead of ScrollTrigger:** nothing else on the site uses ScrollTrigger, and loading GSAP for this would add weight for no gain. Main chunk +0.2 kB gzip.
+- **Verified** in headless Chrome (real Intel GPU), production build, 7 checks:
+  - All 7 sections wait after hydration, then reveal in page order while scrolling.
+  - Afterwards everything is fully visible and the attributes are gone.
+  - Focus into a hidden section reveals it.
+  - On a `#projects` deep link, neither the target nor anything above it is hidden.
+  - Reduced motion and JS off: nothing is hidden.
+  - A screenshot mid-reveal looked right.
+- Need from you: nothing.
+
 ## 2026-12-16 · Step 10.2: Lenis smooth scroll
 - **`SmoothScroll.tsx`:** Lenis, loaded after hydration as its own chunk (6.2 kB gzip; main chunk +0.3 kB). Only on mouse/trackpad devices without reduced motion. Touch keeps native scrolling, and Lenis also follows a later reduced-motion change by itself.
 - **No GSAP ticker or ScrollTrigger sync**, though the plan named them: nothing on the site uses ScrollTrigger. The road, nav and observers read the real window scroll, which Lenis moves. So Lenis runs on its own `autoRaf`, and GSAP stays out of the main chunk.

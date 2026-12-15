@@ -146,6 +146,31 @@
   animation-delay: 2.8s;
 }
 
+/* Section reveal (10.3, src/lib/motion.ts): kicker, title, then content fade up in turn; the title also clears through a
+   fog wipe (a soft mask edge sweeping left to right). Durations are 0 under reduced motion, where nothing is hidden. */
+[data-reveal] > * {
+  transition:
+    opacity var(--duration-slow) var(--ease-noir),
+    translate var(--duration-slow) var(--ease-noir);
+}
+[data-reveal] > :nth-child(2) {
+  transition-delay: 80ms;
+  -webkit-mask: linear-gradient(to right, #000 40%, transparent 60%) 0 0 / 250% 100% no-repeat;
+  mask: linear-gradient(to right, #000 40%, transparent 60%) 0 0 / 250% 100% no-repeat;
+  transition-property: opacity, translate, -webkit-mask-position, mask-position;
+}
+[data-reveal] > :nth-child(n + 3) {
+  transition-delay: 180ms;
+}
+[data-reveal='pending'] > * {
+  opacity: 0;
+  translate: 0 1.5rem;
+}
+[data-reveal='pending'] > :nth-child(2) {
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+}
+
 /* Boot loader (10.1): shown only when the head script adds `boot`; fades out when React marks it done, or by 2.5 s
    regardless (no JS, or the hero scene never draws). */
 .boot-loader {

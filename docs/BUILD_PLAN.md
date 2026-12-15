@@ -966,7 +966,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: scroll the whole page with mouse wheel, keyboard and trackpad; CHECK.
 
 ### Step 10.3: Section transitions
-- Status: [ ] todo
+- Status: [x] done (IntersectionObserver + CSS in `src/lib/motion.ts`, applied once in SectionShell; no ScrollTrigger, which nothing else uses)
 - Goal: Consistent enter transitions between sections (fog wipe / fade-up) using the motion tokens.
 - Builds: `src/lib/motion.ts` (one shared ScrollTrigger reveal helper), applied in each section
 - Assets needed: none
