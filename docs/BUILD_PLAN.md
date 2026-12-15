@@ -993,7 +993,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: desktop hover; mobile emulation; CHECK.
 
 ### Step 10.6: Konami easter egg
-- Status: [ ] todo
+- Status: [x] done
 - Goal: Typing ↑↑↓↓←→←→BA triggers a hidden moment (a bat swarm across the screen and a signal flicker).
 - Builds: `src/components/ui/KonamiEgg.tsx` (key-sequence listener, lazy-loaded effect, copy from `ui` data)
 - Assets needed: emblem (1.14)

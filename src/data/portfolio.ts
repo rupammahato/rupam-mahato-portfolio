@@ -151,6 +151,10 @@ export const ui = {
   },
   // DRAFT: boot-sequence loader lines (10.1). The first shows at once, the middle ones once the page is interactive,
   // the last when the hero scene draws its first frame.
+  // DRAFT: the Konami easter egg's message (10.6), shown with the bat swarm, or alone under reduced motion.
+  easterEgg: {
+    toast: "Signal received. Gotham sleeps a little easier tonight.",
+  },
   boot: {
     lines: ["BATCOMPUTER // cold boot", "Mounting case archive", "Patching into the Gotham grid", "Signal online"],
   },

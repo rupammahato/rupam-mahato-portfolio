@@ -2,6 +2,24 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Step 10.6: Konami easter egg (Phase 10 complete)
+- **`KonamiEgg.tsx`** (main chunk, +0.4 kB gzip): listens for ↑↑↓↓←→←→BA anywhere except text fields (a field resets the sequence, so the form is unaffected). An extra ↑ at the start (↑↑↑↓↓…) still counts.
+  - It fires once per press-through, and entering the code again while it plays is ignored.
+  - The message, `ui.easterEgg.toast` (DRAFT), shows for 4 s in a `role=status` live region at the bottom of the screen.
+- **`BatSwarm.tsx`** (lazy, 0.95 kB gzip), loaded only when the code is entered:
+  - 28 emblem bats sweep left to right at random heights, sizes and speeds, flapping, rimmed in signal yellow so they read on the night sky.
+  - A Bat-Signal top right flickers on twice (inside WCAG 2.3.1), holds, then fades.
+  - It uses Web Animations only, is click-through and `aria-hidden`, and is gone after about 3.5 s.
+- **Reduced motion:** the message only, no swarm.
+- **Fixed on the way:** the first pass drew black bats that vanished into the sky (only their faint glow showed), so they got a lighter fill and a sharper rim. Also, a stray extra ↑ restarted the sequence.
+- **Verified** in headless Chrome, production build, 8 checks:
+  - Nine of ten keys do nothing; the full code shows the swarm and message.
+  - Re-entering during play still shows one swarm; everything is gone after about 4.5 s; ↑↑↑↓↓… triggers.
+  - Typed in the form textarea: no trigger, and the text lands in the field.
+  - Reduced motion: message only. The message is in a live region.
+  - A screenshot at 1.5 s shows the swarm mid-flight, the signal and the message.
+- Need from you: approve or reword the DRAFT message ("Signal received. Gotham sleeps a little easier tonight.").
+
 ## 2026-12-16 · Step 10.5: Bat cursor
 - **CSS only** (`src/index.css`, base layer), inside `@media (pointer: fine)`: `<html>` gets `url(/cursor/bat.svg) 16 16, auto` (the 1.16 asset, hotspot at its centre).
 - Links, enabled buttons, `<summary>`, labels, selects and `role=button|tab` keep the hand; text inputs and the textarea keep the I-beam.

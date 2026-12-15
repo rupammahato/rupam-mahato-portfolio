@@ -6,6 +6,7 @@ import RoguesGallery from './components/sections/RoguesGallery.tsx'
 import Skills from './components/sections/Skills.tsx'
 import TrophyRoom from './components/sections/TrophyRoom.tsx'
 import WayneFile from './components/sections/WayneFile.tsx'
+import KonamiEgg from './components/ui/KonamiEgg.tsx'
 import Loader from './components/ui/Loader.tsx'
 import SiteNav from './components/ui/SiteNav.tsx'
 import SmoothScroll from './components/ui/SmoothScroll.tsx'
@@ -34,6 +35,7 @@ export default function App() {
         <RoguesGallery />
       </main>
       <Footer />
+      <KonamiEgg />
     </>
   )
 }
