@@ -2,6 +2,24 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Step 9.2: Contact form submission
+- **Endpoint:** `profile.contactForm` = `https://formspree.io/f/mdezdekg` (public in the HTML anyway, so not a secret).
+- **`ContactForm.tsx`:**
+  - With JavaScript, the message is sent in the background: the button reads "Sending…", the visitor stays on the page, and the form clears on success.
+  - Field errors from Formspree are listed. Any failure (Formspree error, offline) shows "That didn't go through. Email me instead:" with your email as a link.
+  - The status sits in an `aria-live` region, so screen readers announce it.
+  - Without JavaScript it is still a plain POST to Formspree.
+  - A hidden `_gotcha` honeypot field makes Formspree drop bot submissions.
+- **New texts, DRAFT:** "Sending…", "Signal received. I'll get back to you soon.", "That didn't go through. Email me instead:".
+- **Verified** (headless Chrome, preview build, Formspree's replies simulated, so no email was sent; 7/7 pass):
+  - The form becomes usable after Light the Signal.
+  - The browser blocks an empty form, a bad email and a message under 10 characters, with clear messages, and nothing is sent.
+  - Success: sent as JSON in the background, stays on the page, form cleared.
+  - Formspree rejecting a field: its message plus the email fallback.
+  - Network failure: error plus email fallback, and the button works again.
+- **What I need from you:** send one real test message (see below) and check that it reaches your inbox. Formspree's first submission may also send a one-time "confirm this form" email; confirm it.
+- `node scripts/list-todos.ts` now lists only the 2 Membition items.
+
 ## 2026-12-16 · Draft approvals (round 2)
 - You approved the rest as written:
   - the hero one-liner;

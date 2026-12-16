@@ -19,7 +19,7 @@ export const profile = {
     "I build the backend, the AI and the product behind it, from RAG pipelines and SLA engines to the unit economics that keep them alive.",
   location: "Jamshedpur · IIT Kharagpur",
   email: "rupammahato593@gmail.com",
-  contactForm: "TODO", // TODO: Formspree endpoint, e.g. https://formspree.io/f/<id> (step 9.2)
+  contactForm: "https://formspree.io/f/mdezdekg", // Formspree endpoint (9.2); public in the HTML anyway
   resumes: {
     tech: "https://drive.google.com/file/d/1kZjDYSPWgXuaxUoIqsTbVDlVQ_pSzC_2/view?usp=sharing",
   },
@@ -141,6 +141,10 @@ export const ui = {
       message: "Message",
       submit: "Send",
       pending: "The form opens soon.", // shown while profile.contactForm is TODO (until 9.2)
+      // DRAFT: submission states (9.2). The error line is followed by your email address as a link.
+      sending: "Sending…",
+      sent: "Signal received. I'll get back to you soon.",
+      error: "That didn't go through. Email me instead:",
     },
   },
   nav: {

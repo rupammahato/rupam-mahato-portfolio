@@ -21,7 +21,7 @@ One row per component. Type: **3D canvas** (R3F, lazy chunk, mounts after hydrat
 | `ExternalLink` | UI | `href`, `children`, `className?` | URLs in data | 2.1 | done |
 | `StatCounter` | UI | `value`, `suffix`, `label` | `counters` | 2.3 | done |
 | `WantedPoster` | UI | `profile`, `stats?` | `profiles` | 2.9 | done (printed poster when `profile.poster` is set, 1.26; placeholder otherwise) |
-| `ContactForm` | UI | none | `ui`, `profile.email`, `profile.contactForm` | 2.10, 9.2 | done (markup; submit in 9.2) |
+| `ContactForm` | UI | none | `ui`, `profile.email`, `profile.contactForm` | 2.10, 9.2 | done (background send with states, honeypot, email fallback) |
 | `ContributionGraph` | UI | `weeks` | GitHub stats | 8.5 | todo |
 | `Sparkline` | UI | `points` | Codeforces rating history | 8.5 | todo |
 | `Loader` | UI | none | `ui.boot` | 10.1 | done |

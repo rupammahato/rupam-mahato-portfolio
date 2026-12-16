@@ -926,7 +926,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 - How to verify: Footer: click and keyboard; JS disabled; CHECK.
 
 ### Step 9.2: Contact form submission
-- Status: [ ] todo
+- Status: [~] built and tested with simulated Formspree replies; waiting on your real test message to arrive
 - Goal: Working submission through Formspree (D2) with good states.
 - Builds: `src/components/ui/ContactForm.tsx` (native POST to Formspree as the no-JS path; `fetch` enhancement with sending/success/error states, honeypot field, `aria-live` status); the Formspree endpoint lives in data as `profile.contactForm` (it is public in the HTML anyway, so no env var)
 - Assets needed: Formspree form ID from you (goes into `profile.contactForm`)
@@ -1100,7 +1100,7 @@ Plain, responsive HTML/CSS from the data file, with no WebGL. This is also the p
 ## Phase 12: Launch
 
 ### Step 12.1: TODO sweep
-- Status: [ ] blocked on you: Formspree endpoint (9.2), Membition screenshot (1.32) and Membition GitHub URL
+- Status: [ ] blocked on you: Membition screenshot (1.32) and Membition GitHub URL (Formspree done 2026-12-16)
 - Goal: Every TODO in the data is filled or consciously left as a placeholder.
 - Builds: `src/data/portfolio.ts` updates from your inputs; PLAN.md Decisions and Open items updated
 - Assets needed: everything still marked "awaiting user" in ASSETS.md
