@@ -2,6 +2,14 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Draft approvals (round 2)
+- You approved the rest as written:
+  - the hero one-liner;
+  - the About / Wayne File text (both sides);
+  - the Joker, Riddler and Two-Face poster alt texts;
+  - all section titles and UI labels, including the contact intro.
+- `src/data/portfolio.ts` now has **no DRAFT markers left**. No visible text changed.
+
 ## 2026-12-16 · Draft approvals (round 1)
 - You approved 4 drafts as written: the Penguin poster alt text, the boot-screen lines, the Konami easter-egg message and the link-preview image alt. Their DRAFT markers are gone from `src/data/portfolio.ts`. No visible text changed.
 - **Still marked DRAFT, for a second round:**
