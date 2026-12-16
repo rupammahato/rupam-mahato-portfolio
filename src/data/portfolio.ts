@@ -49,7 +49,7 @@ export const about = {
 export const ui = {
   // Browser tab and search-result title (keep under ~60 chars). The description is profile.oneLiner.
   // url: the canonical address (D11); link previews, the sitemap and robots.txt are built from it (11.8).
-  // ogImageAlt: describes public/og.jpg, the link-preview card (DRAFT).
+  // ogImageAlt: describes public/og.jpg, the link-preview card (approved 2026-12-16).
   meta: {
     title: "Rupam Mahato | Full Stack & AI Engineer, Aspiring PM",
     url: "https://rupam-mahato-portfolio.vercel.app/",
@@ -155,9 +155,9 @@ export const ui = {
     screenReader: "Not yet available",
     noSignal: "No signal", // project screen placeholder status line (1.19)
   },
-  // DRAFT: boot-sequence loader lines (10.1). The first shows at once, the middle ones once the page is interactive,
+  // Boot-sequence loader lines (10.1; approved 2026-12-16). The first shows at once, the middle ones once the page is interactive,
   // the last when the hero scene draws its first frame.
-  // DRAFT: the Konami easter egg's message (10.6), shown with the bat swarm, or alone under reduced motion.
+  // The Konami easter egg's message (10.6; approved 2026-12-16), shown with the bat swarm, or alone under reduced motion.
   easterEgg: {
     toast: "Signal received. Gotham sleeps a little easier tonight.",
   },
@@ -508,7 +508,7 @@ export const profiles: Profile[] = [
   { platform: "GitHub", villain: "Joker", handle: "rupammahato", url: "https://github.com/rupammahato", slug: "github", stats: "github", poster: { src: "/posters/joker.webp", alt: "Aged wanted poster: a cracked joker playing card with a jester's cap and a wide red grin." } }, // DRAFT: poster alt text
   { platform: "LeetCode", villain: "Riddler", handle: "DarkKnight_05", url: "https://leetcode.com/u/DarkKnight_05/", slug: "leetcode", stats: "leetcode", poster: { src: "/posters/riddler.webp", alt: "Aged wanted poster: a green question mark spray-painted on a brick wall, dripping, beside an evidence marker." } }, // DRAFT: poster alt text
   { platform: "Codeforces", villain: "Two-Face", handle: "DarkKnight05", url: "https://codeforces.com/profile/DarkKnight05", slug: "codeforces", stats: "codeforces", poster: { src: "/posters/two-face.webp", alt: "Aged wanted poster: a coin with a pair of scales, one half clean and the other burnt and gouged, beside a spent match." } }, // DRAFT: poster alt text
-  { platform: "LinkedIn", villain: "Penguin", handle: "rupammahato", url: "https://www.linkedin.com/in/rupammahato/", slug: "linkedin", poster: { src: "/posters/penguin.webp", alt: "Aged wanted poster: an open black umbrella in the rain under a street lamp, a cracked monocle hanging from its handle on a chain." } }, // icon via react-icons/Devicon; DRAFT: poster alt text
+  { platform: "LinkedIn", villain: "Penguin", handle: "rupammahato", url: "https://www.linkedin.com/in/rupammahato/", slug: "linkedin", poster: { src: "/posters/penguin.webp", alt: "Aged wanted poster: an open black umbrella in the rain under a street lamp, a cracked monocle hanging from its handle on a chain." } }, // icon via react-icons/Devicon; poster alt text approved 2026-12-16
 ];
 
 // ---------- Asset credits ----------

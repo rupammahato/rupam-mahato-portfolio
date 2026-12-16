@@ -2,6 +2,14 @@
 
 Newest first. One entry per step: date · step · what changed · what I need from you.
 
+## 2026-12-16 · Draft approvals (round 1)
+- You approved 4 drafts as written: the Penguin poster alt text, the boot-screen lines, the Konami easter-egg message and the link-preview image alt. Their DRAFT markers are gone from `src/data/portfolio.ts`. No visible text changed.
+- **Still marked DRAFT, for a second round:**
+  - the hero one-liner (`profile.oneLiner`);
+  - the About / Wayne File text;
+  - the section titles and UI labels (`ui`);
+  - the Joker, Riddler and Two-Face poster alt texts.
+
 ## 2026-12-16 · Step 12.5: Verify production
 - Pushed `dark-knight-v2` and fast-forwarded `main` to `53941ad` (steps 11.1–11.9 plus Phase 12 notes). Vercel served it about 60 s later.
 - **Live checks on https://rupam-mahato-portfolio.vercel.app/:**
